@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/melki-son-of-jannai",
+  "title": "Melki - Son of Jannai",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Levi - son of Melki](entry://person/levi-son-of-melki)\nSon of [Jannai](entry://person/jannai)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 24
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Levi - son of Melki",
+      "label": "Levi - son of Melki",
+      "entryId": "person/levi-son-of-melki"
+    },
+    {
+      "target": "Jannai",
+      "label": "Jannai",
+      "entryId": "person/jannai"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Melki - Son of Jannai.md"
+}

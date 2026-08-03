@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "event/resurrection-of-the-dead",
+  "title": "Resurrection of the dead",
+  "type": "event",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 20:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 36
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Events/Resurrection of the dead.md"
+}

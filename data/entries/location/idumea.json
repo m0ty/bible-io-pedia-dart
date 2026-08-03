@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "location/idumea",
+  "title": "Idumea",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 3:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 8
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Idumea.md"
+}

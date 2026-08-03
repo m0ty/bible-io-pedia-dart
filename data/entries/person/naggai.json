@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/naggai",
+  "title": "Naggai",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Esli](entry://person/esli)\nSon of [Maath](entry://person/maath)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 25
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Esli",
+      "label": "Esli",
+      "entryId": "person/esli"
+    },
+    {
+      "target": "Maath",
+      "label": "Maath",
+      "entryId": "person/maath"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Naggai.md"
+}

@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/temple",
+  "title": "Temple",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "house of God"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 12:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:61",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 61
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 27:51",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 51
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 2:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 21
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Temple.md"
+}

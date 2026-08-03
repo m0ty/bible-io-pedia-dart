@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "location/gennesaret",
+  "title": "Gennesaret",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "Sea of Galilee"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 14:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 14,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:53",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 53
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 1
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Sea of Galilee",
+      "label": "Sea of Galilee",
+      "entryId": "location/sea-of-galilee"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Gennesaret.md"
+}

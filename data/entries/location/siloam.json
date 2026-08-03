@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "location/siloam",
+  "title": "Siloam",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 13:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 4
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Siloam.md"
+}

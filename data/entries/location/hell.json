@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "id": "location/hell",
+  "title": "Hell",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "Hades",
+    "The Abyss"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 5:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 5,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 5:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 5,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 5:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 5,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 10:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 18:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 18,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 23:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 23,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 15
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 23
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Hell.md"
+}

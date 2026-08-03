@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "id": "person/david-king",
+  "title": "David (King)",
+  "type": "person",
+  "descriptionMarkdown": "King David\n\nFather of [Nathan](entry://person/nathan)\nSon of [Jesse](entry://person/jesse)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 9:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 9,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 15:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 15,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 20:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 20,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 20:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 20,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 21:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 21,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 21:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 21,
+            "verse": 15
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 42
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 2:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 36
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:69",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 69
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 42
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 44
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 42
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Nathan",
+      "label": "Nathan",
+      "entryId": "person/nathan"
+    },
+    {
+      "target": "Jesse",
+      "label": "Jesse",
+      "entryId": "person/jesse"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/David (King).md"
+}

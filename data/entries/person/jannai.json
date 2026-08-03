@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jannai",
+  "title": "Jannai",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Melki - Son of Jannai](entry://person/melki-son-of-jannai)\nSon of [Joseph - son of Mattathias](entry://person/joseph-son-of-mattathias)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 24
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Melki - Son of Jannai",
+      "label": "Melki - Son of Jannai",
+      "entryId": "person/melki-son-of-jannai"
+    },
+    {
+      "target": "Joseph - son of Mattathias",
+      "label": "Joseph - son of Mattathias",
+      "entryId": "person/joseph-son-of-mattathias"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jannai.md"
+}

@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "id": "person/abraham",
+  "title": "Abraham",
+  "type": "person",
+  "descriptionMarkdown": "Abraham was son of [Terah](entry://person/terah) (תֶּרַח)\nAbraham had **at least 8 sons** mentioned by name:\n#### **1) By Sarah (his wife)**\n\n- [Isaac](entry://person/isaac) (יִצְחָק) — the main “covenant” son in Genesis.\n\n#### **2) By Hagar (Sarah’s servant)**\n\n- [Ishmael](entry://person/ishmael) (יִשְׁמָעֵאל)\n\n#### **3) By Keturah (later wife/concubine after Sarah)**\n\nGenesis 25 lists 6 sons:\n\n- **Zimran**\n- **Jokshan**\n- **Medan**\n- **Midian**\n- **Ishbak**\n- **Shuah**",
+  "aliases": [
+    "Abram"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 3:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 3,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 8:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:55",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 55
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:73",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 73
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 13:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 13:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:52",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 52
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:53",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 53
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:56",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 56
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:57",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 57
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:58",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 58
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Terah",
+      "label": "Terah",
+      "entryId": "person/terah"
+    },
+    {
+      "target": "Isaac",
+      "label": "Isaac",
+      "entryId": "person/isaac"
+    },
+    {
+      "target": "Ishmael",
+      "label": "Ishmael",
+      "entryId": "person/ishmael"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Abraham.md"
+}

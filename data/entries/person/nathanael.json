@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "person/nathanael",
+  "title": "Nathanael",
+  "type": "person",
+  "descriptionMarkdown": "possible same person as [Bartholomew - Apostle](entry://person/bartholomew-apostle)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 1:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:49",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 49
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Bartholomew - Apostle",
+      "label": "Bartholomew - Apostle",
+      "entryId": "person/bartholomew-apostle"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Nathanael.md"
+}

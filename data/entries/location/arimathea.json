@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "location/arimathea",
+  "title": "Arimathea",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 27:57",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 57
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 15:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:51",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 51
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Arimathea.md"
+}

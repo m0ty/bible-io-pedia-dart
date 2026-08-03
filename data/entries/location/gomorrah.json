@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "location/gomorrah",
+  "title": "Gomorrah",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 10:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 15
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Gomorrah.md"
+}

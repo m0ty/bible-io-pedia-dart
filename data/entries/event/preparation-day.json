@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "event/preparation-day",
+  "title": "Preparation Day",
+  "type": "event",
+  "descriptionMarkdown": "The day before the [Sabbath](entry://concept/sabbath)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 27:62",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 62
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 15:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 42
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:54",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 54
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Sabbath",
+      "label": "Sabbath",
+      "entryId": "concept/sabbath"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Events/Preparation Day.md"
+}

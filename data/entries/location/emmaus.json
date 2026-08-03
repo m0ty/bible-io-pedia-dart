@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "location/emmaus",
+  "title": "Emmaus",
+  "type": "location",
+  "descriptionMarkdown": "village about 11.27 km from [Jerusalem](entry://location/jerusalem)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 24:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 13
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jerusalem",
+      "label": "Jerusalem",
+      "entryId": "location/jerusalem"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Emmaus.md"
+}

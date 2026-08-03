@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/methuselah",
+  "title": "Methuselah",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Lamech](entry://person/lamech)\nSon of [Enoch](entry://person/enoch)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Lamech",
+      "label": "Lamech",
+      "entryId": "person/lamech"
+    },
+    {
+      "target": "Enoch",
+      "label": "Enoch",
+      "entryId": "person/enoch"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Methuselah.md"
+}

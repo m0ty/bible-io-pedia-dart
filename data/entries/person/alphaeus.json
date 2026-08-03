@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "person/alphaeus",
+  "title": "Alphaeus",
+  "type": "person",
+  "descriptionMarkdown": "Father of Levi",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 2:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 14
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Alphaeus.md"
+}

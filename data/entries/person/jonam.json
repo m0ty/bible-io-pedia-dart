@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jonam",
+  "title": "Jonam",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joseph - son of Jonam](entry://person/joseph-son-of-jonam)\nSon of [Eliakim](entry://person/eliakim)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 30
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joseph - son of Jonam",
+      "label": "Joseph - son of Jonam",
+      "entryId": "person/joseph-son-of-jonam"
+    },
+    {
+      "target": "Eliakim",
+      "label": "Eliakim",
+      "entryId": "person/eliakim"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jonam.md"
+}

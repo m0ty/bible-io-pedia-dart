@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "person/noah",
+  "title": "Noah",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Shem](entry://person/shem)\nSon of [Lamech](entry://person/lamech)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 24:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 24,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 24:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 24,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 36
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Shem",
+      "label": "Shem",
+      "entryId": "person/shem"
+    },
+    {
+      "target": "Lamech",
+      "label": "Lamech",
+      "entryId": "person/lamech"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Noah.md"
+}

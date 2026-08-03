@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mattatha",
+  "title": "Mattatha",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Menna](entry://person/menna)\nSon of [Nathan](entry://person/nathan)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Menna",
+      "label": "Menna",
+      "entryId": "person/menna"
+    },
+    {
+      "target": "Nathan",
+      "label": "Nathan",
+      "entryId": "person/nathan"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mattatha.md"
+}

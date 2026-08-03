@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "id": "person/moses",
+  "title": "Moses",
+  "type": "person",
+  "descriptionMarkdown": "Brother of [Aaron](entry://person/aaron) and Miriam\nWas a [Prophet](entry://concept/prophet)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 8:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 17:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 17,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 17:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 17,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 19:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 19,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 19:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 19,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 23:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 23,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 44
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 9:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 9,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 9:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 9,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 16:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 16,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 44
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 3:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 3,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 5:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 5,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 5:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 5,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 5
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Aaron",
+      "label": "Aaron",
+      "entryId": "person/aaron"
+    },
+    {
+      "target": "Miriam",
+      "label": "Miriam"
+    },
+    {
+      "target": "Prophet",
+      "label": "Prophet",
+      "entryId": "concept/prophet"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Moses.md"
+}

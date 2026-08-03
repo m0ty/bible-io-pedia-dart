@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "location/nineveh",
+  "title": "Nineveh",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 12:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Nineveh.md"
+}

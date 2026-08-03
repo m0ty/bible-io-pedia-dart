@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jacob-israel",
+  "title": "Jacob (Israel)",
+  "type": "person",
+  "descriptionMarkdown": "Son of [Isaac](entry://person/isaac)\nJacob (Israel) had **12 sons** — they become the **12 tribes of Israel**.\n\n#### **By Leah**\n- **Reuben**\n- **Simeon**\n- **Levi**\n- [Judah](entry://person/judah)\n- **Issachar**\n- **Zebulun**\n#### **By Rachel**\n- [Joseph - son of Jacob](entry://person/joseph-son-of-jacob)\n- **Benjamin**\n#### **By Bilhah (Rachel’s servant)**\n- **Dan**\n- **Naphtali**\n#### **By Zilpah (Leah’s servant)**\n- **Gad**\n- **Asher**",
+  "aliases": [
+    "Israel (יִשְׂרָאֵל)"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 8:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 13:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 4:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 4,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 4:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 4,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 4:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 4,
+            "verse": 12
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Isaac",
+      "label": "Isaac",
+      "entryId": "person/isaac"
+    },
+    {
+      "target": "Judah",
+      "label": "Judah",
+      "entryId": "person/judah"
+    },
+    {
+      "target": "Joseph - son of Jacob",
+      "label": "Joseph - son of Jacob",
+      "entryId": "person/joseph-son-of-jacob"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jacob (Israel).md"
+}

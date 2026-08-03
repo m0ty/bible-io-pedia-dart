@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "location/babylon",
+  "title": "Babylon",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 12
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Babylon.md"
+}

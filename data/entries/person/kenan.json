@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/kenan",
+  "title": "Kenan",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Mahalalel](entry://person/mahalalel)\nSon of [Enosh](entry://person/enosh)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Mahalalel",
+      "label": "Mahalalel",
+      "entryId": "person/mahalalel"
+    },
+    {
+      "target": "Enosh",
+      "label": "Enosh",
+      "entryId": "person/enosh"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Kenan.md"
+}

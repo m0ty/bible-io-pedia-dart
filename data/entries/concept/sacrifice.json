@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/sacrifice",
+  "title": "Sacrifice",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "Corban"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 12:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 44
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 13:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 1
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Sacrifice.md"
+}

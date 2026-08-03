@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "person/nicodemus",
+  "title": "Nicodemus",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 3:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 3,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 3:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 3,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 3:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 3,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 50
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Nicodemus.md"
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/prophecy",
+  "title": "Prophecy",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 26:68",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 68
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:65",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 65
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:64",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 64
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Prophecy.md"
+}

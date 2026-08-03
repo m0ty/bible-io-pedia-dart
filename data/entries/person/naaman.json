@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "person/naaman",
+  "title": "Naaman",
+  "type": "person",
+  "descriptionMarkdown": "The [Syria](entry://location/syria)n\nWas healed of [Leprosy](entry://concept/leprosy) by [Elisha](entry://person/elisha)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 4:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Syria",
+      "label": "Syria",
+      "entryId": "location/syria"
+    },
+    {
+      "target": "Leprosy",
+      "label": "Leprosy",
+      "entryId": "concept/leprosy"
+    },
+    {
+      "target": "Elisha",
+      "label": "Elisha",
+      "entryId": "person/elisha"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Naaman.md"
+}

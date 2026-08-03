@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "person/salome",
+  "title": "Salome",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 15:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 16:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 1
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Salome.md"
+}

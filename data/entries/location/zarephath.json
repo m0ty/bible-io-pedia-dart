@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "location/zarephath",
+  "title": "Zarephath",
+  "type": "location",
+  "descriptionMarkdown": "Town in the region of [Sidon](entry://location/sidon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 4:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Sidon",
+      "label": "Sidon",
+      "entryId": "location/sidon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Zarephath.md"
+}

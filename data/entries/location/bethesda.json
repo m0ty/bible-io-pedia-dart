@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "location/bethesda",
+  "title": "Bethesda",
+  "type": "location",
+  "descriptionMarkdown": "Aramaic name of the pool located near the [Sheep Gate](entry://location/sheep-gate)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 5:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 5,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Sheep Gate",
+      "label": "Sheep Gate",
+      "entryId": "location/sheep-gate"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Bethesda.md"
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "location/sidon",
+  "title": "Sidon",
+  "type": "location",
+  "descriptionMarkdown": "A region",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 11:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 15:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 15,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 14
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Sidon.md"
+}

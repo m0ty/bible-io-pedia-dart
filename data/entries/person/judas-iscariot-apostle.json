@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "person/judas-iscariot-apostle",
+  "title": "Judas Iscariot - Apostle",
+  "type": "person",
+  "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)\nSon of [Simon Iscariot](entry://person/simon-iscariot)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 10:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:49",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 49
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 27:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 27:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:71",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 71
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "12 disciples",
+      "label": "12 disciples",
+      "entryId": "concept/12-disciples"
+    },
+    {
+      "target": "Simon Iscariot",
+      "label": "Simon Iscariot",
+      "entryId": "person/simon-iscariot"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Judas Iscariot - Apostle.md"
+}

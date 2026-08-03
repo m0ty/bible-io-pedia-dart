@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/shelah",
+  "title": "Shelah",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Eber](entry://person/eber)\nSon of [Cainan](entry://person/cainan)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 35
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Eber",
+      "label": "Eber",
+      "entryId": "person/eber"
+    },
+    {
+      "target": "Cainan",
+      "label": "Cainan",
+      "entryId": "person/cainan"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Shelah.md"
+}

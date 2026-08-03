@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "person/simon-from-cyrene",
+  "title": "Simon from Cyrene",
+  "type": "person",
+  "descriptionMarkdown": "Lived in [Cyrene](entry://location/cyrene)\nFather of [Alexander son of Simon](entry://person/alexander-son-of-simon) and [Rufus son of Simon](entry://person/rufus-son-of-simon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 27:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 15:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Cyrene",
+      "label": "Cyrene",
+      "entryId": "location/cyrene"
+    },
+    {
+      "target": "Alexander son of Simon",
+      "label": "Alexander son of Simon",
+      "entryId": "person/alexander-son-of-simon"
+    },
+    {
+      "target": "Rufus son of Simon",
+      "label": "Rufus son of Simon",
+      "entryId": "person/rufus-son-of-simon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Simon from Cyrene.md"
+}

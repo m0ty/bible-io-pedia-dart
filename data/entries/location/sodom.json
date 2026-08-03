@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "location/sodom",
+  "title": "Sodom",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 10:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 15
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 29
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Sodom.md"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "person/simon-the-pharisee",
+  "title": "Simon the Pharisee",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 7:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 7:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 7:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 44
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Simon the Pharisee.md"
+}

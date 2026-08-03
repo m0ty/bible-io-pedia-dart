@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "person/eve",
+  "title": "Eve",
+  "type": "person",
+  "descriptionMarkdown": "Wife of [Adam](entry://person/adam)\nCreated from his rib",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [],
+  "relatedEntries": [
+    {
+      "target": "Adam",
+      "label": "Adam",
+      "entryId": "person/adam"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Eve.md"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "person/bartimaeus",
+  "title": "Bartimaeus",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 10:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 46
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Bartimaeus.md"
+}

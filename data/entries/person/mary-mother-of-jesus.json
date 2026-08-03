@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mary-mother-of-jesus",
+  "title": "Mary - Mother of Jesus",
+  "type": "person",
+  "descriptionMarkdown": "Wife of [Joseph](entry://person/joseph)\nMother of [Jesus Christ](entry://person/jesus-christ)\nAlso mother of [James - brother of Jesus](entry://person/james-brother-of-jesus), [Joseph - brother of Jesus](entry://person/joseph-brother-of-jesus), [Judas - brother of Jesus](entry://person/judas-brother-of-jesus) and [Simon - brother of Jesus](entry://person/simon-brother-of-jesus)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 2:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 2,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:49",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 49
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 50
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 13:55",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 13,
+            "verse": 55
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:56",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 56
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 12
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joseph",
+      "label": "Joseph",
+      "entryId": "person/joseph"
+    },
+    {
+      "target": "Jesus Christ",
+      "label": "Jesus Christ",
+      "entryId": "person/jesus-christ"
+    },
+    {
+      "target": "James - brother of Jesus",
+      "label": "James - brother of Jesus",
+      "entryId": "person/james-brother-of-jesus"
+    },
+    {
+      "target": "Joseph - brother of Jesus",
+      "label": "Joseph - brother of Jesus",
+      "entryId": "person/joseph-brother-of-jesus"
+    },
+    {
+      "target": "Judas - brother of Jesus",
+      "label": "Judas - brother of Jesus",
+      "entryId": "person/judas-brother-of-jesus"
+    },
+    {
+      "target": "Simon - brother of Jesus",
+      "label": "Simon - brother of Jesus",
+      "entryId": "person/simon-brother-of-jesus"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mary - Mother of Jesus.md"
+}

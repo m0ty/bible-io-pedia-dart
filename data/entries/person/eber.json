@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/eber",
+  "title": "Eber",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Peleg](entry://person/peleg)\nSon of [Shelah](entry://person/shelah)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 35
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Peleg",
+      "label": "Peleg",
+      "entryId": "person/peleg"
+    },
+    {
+      "target": "Shelah",
+      "label": "Shelah",
+      "entryId": "person/shelah"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Eber.md"
+}

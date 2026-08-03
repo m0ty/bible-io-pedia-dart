@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/semein",
+  "title": "Semein",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Mattathias - Son of Semein](entry://person/mattathias-son-of-semein)\nSon of [Josek](entry://person/josek)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Mattathias - Son of Semein",
+      "label": "Mattathias - Son of Semein",
+      "entryId": "person/mattathias-son-of-semein"
+    },
+    {
+      "target": "Josek",
+      "label": "Josek",
+      "entryId": "person/josek"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Semein.md"
+}

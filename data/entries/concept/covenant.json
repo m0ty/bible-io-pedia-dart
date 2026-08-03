@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/covenant",
+  "title": "Covenant",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 26:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:72",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 72
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Covenant.md"
+}

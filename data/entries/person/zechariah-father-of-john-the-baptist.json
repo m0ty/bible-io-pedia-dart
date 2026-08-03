@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "person/zechariah-father-of-john-the-baptist",
+  "title": "Zechariah - Father of John the Baptist",
+  "type": "person",
+  "descriptionMarkdown": "A priest in [Abijah - priestly division](entry://concept/abijah-priestly-division)\nLived in the time of [Herod the Great](entry://person/herod-the-great)\nHusband of [Elizabeth](entry://person/elizabeth)\nFather of [John the Baptist](entry://person/john-the-baptist)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 1:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:59",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 59
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:67",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 67
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Abijah - priestly division",
+      "label": "Abijah - priestly division",
+      "entryId": "concept/abijah-priestly-division"
+    },
+    {
+      "target": "Herod the Great",
+      "label": "Herod the Great",
+      "entryId": "person/herod-the-great"
+    },
+    {
+      "target": "Elizabeth",
+      "label": "Elizabeth",
+      "entryId": "person/elizabeth"
+    },
+    {
+      "target": "John the Baptist",
+      "label": "John the Baptist",
+      "entryId": "person/john-the-baptist"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Zechariah - Father of John the Baptist.md"
+}

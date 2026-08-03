@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/eliezer",
+  "title": "Eliezer",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joshua](entry://person/joshua)\nSon of [Jorim](entry://person/jorim)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 29
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joshua",
+      "label": "Joshua",
+      "entryId": "person/joshua"
+    },
+    {
+      "target": "Jorim",
+      "label": "Jorim",
+      "entryId": "person/jorim"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Eliezer.md"
+}

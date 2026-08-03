@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/aaron",
+  "title": "Aaron",
+  "type": "person",
+  "descriptionMarkdown": "Brother of [Moses](entry://person/moses)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 1:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 5
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Moses",
+      "label": "Moses",
+      "entryId": "person/moses"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Aaron.md"
+}

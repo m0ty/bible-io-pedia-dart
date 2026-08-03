@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/josek",
+  "title": "Josek",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Semein](entry://person/semein)\nSon of [Joda](entry://person/joda)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Semein",
+      "label": "Semein",
+      "entryId": "person/semein"
+    },
+    {
+      "target": "Joda",
+      "label": "Joda",
+      "entryId": "person/joda"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Josek.md"
+}

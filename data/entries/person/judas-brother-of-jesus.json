@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "person/judas-brother-of-jesus",
+  "title": "Judas - brother of Jesus",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 13:55",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 13,
+            "verse": 55
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 21
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Judas - brother of Jesus.md"
+}

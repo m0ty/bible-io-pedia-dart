@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "person/lot",
+  "title": "Lot",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 17:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Lot.md"
+}

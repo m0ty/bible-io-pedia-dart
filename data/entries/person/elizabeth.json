@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "person/elizabeth",
+  "title": "Elizabeth",
+  "type": "person",
+  "descriptionMarkdown": "Wife of [Zechariah - Father of John the Baptist](entry://person/zechariah-father-of-john-the-baptist)\nDescendant of [Aaron](entry://person/aaron)\nMother of [John the Baptist](entry://person/john-the-baptist)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 1:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 36
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:56",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 56
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:57",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 57
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Zechariah - Father of John the Baptist",
+      "label": "Zechariah - Father of John the Baptist",
+      "entryId": "person/zechariah-father-of-john-the-baptist"
+    },
+    {
+      "target": "Aaron",
+      "label": "Aaron",
+      "entryId": "person/aaron"
+    },
+    {
+      "target": "John the Baptist",
+      "label": "John the Baptist",
+      "entryId": "person/john-the-baptist"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Elizabeth.md"
+}

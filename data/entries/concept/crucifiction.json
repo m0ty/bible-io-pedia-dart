@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/crucifiction",
+  "title": "Crucifiction",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 24:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 20
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Crucifiction.md"
+}

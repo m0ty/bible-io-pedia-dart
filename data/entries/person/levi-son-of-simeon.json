@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/levi-son-of-simeon",
+  "title": "Levi - son of Simeon",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Matthat - son of Levi - son of Simeon](entry://person/matthat-son-of-levi-son-of-simeon)\nSon of [Simeon - son of Judah](entry://person/simeon-son-of-judah)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 29
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Matthat - son of Levi - son of Simeon",
+      "label": "Matthat - son of Levi - son of Simeon",
+      "entryId": "person/matthat-son-of-levi-son-of-simeon"
+    },
+    {
+      "target": "Simeon - son of Judah",
+      "label": "Simeon - son of Judah",
+      "entryId": "person/simeon-son-of-judah"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Levi - son of Simeon.md"
+}

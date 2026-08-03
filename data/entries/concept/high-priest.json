@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/high-priest",
+  "title": "High priest",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "chief priest"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 50
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:54",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 54
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:66",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 66
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 45
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/High priest.md"
+}

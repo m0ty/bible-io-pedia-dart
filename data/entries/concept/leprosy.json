@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/leprosy",
+  "title": "Leprosy",
+  "type": "concept",
+  "descriptionMarkdown": "Leprosy (Leprosy) is a chronic infectious disease caused by bacteria that primarily damages the skin, nerves, and mucous membranes, leading to disfiguring sores, nerve damage, and loss of sensation if untreated.",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 8:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 8:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 10:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 42
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 7:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 12
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Leprosy.md"
+}

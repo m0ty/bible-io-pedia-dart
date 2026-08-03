@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jared",
+  "title": "Jared",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Enoch](entry://person/enoch)\nSon of [Mahalalel](entry://person/mahalalel)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Enoch",
+      "label": "Enoch",
+      "entryId": "person/enoch"
+    },
+    {
+      "target": "Mahalalel",
+      "label": "Mahalalel",
+      "entryId": "person/mahalalel"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jared.md"
+}

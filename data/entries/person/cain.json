@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "person/cain",
+  "title": "Cain",
+  "type": "person",
+  "descriptionMarkdown": "Son of [Adam](entry://person/adam)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [],
+  "relatedEntries": [
+    {
+      "target": "Adam",
+      "label": "Adam",
+      "entryId": "person/adam"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Cain.md"
+}

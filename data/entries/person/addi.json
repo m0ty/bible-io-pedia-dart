@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/addi",
+  "title": "Addi",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Melki - Son of Addi](entry://person/melki-son-of-addi)\nSon of [Cosam](entry://person/cosam)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 28
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Melki - Son of Addi",
+      "label": "Melki - Son of Addi",
+      "entryId": "person/melki-son-of-addi"
+    },
+    {
+      "target": "Cosam",
+      "label": "Cosam",
+      "entryId": "person/cosam"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Addi.md"
+}

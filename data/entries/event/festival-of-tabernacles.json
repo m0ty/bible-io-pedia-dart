@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "event/festival-of-tabernacles",
+  "title": "Festival of Tabernacles",
+  "type": "event",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 7:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Events/Festival of Tabernacles.md"
+}

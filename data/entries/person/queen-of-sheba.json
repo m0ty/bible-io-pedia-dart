@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "person/queen-of-sheba",
+  "title": "Queen of Sheba",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "Queen of South"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 12:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 42
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Queen of Sheba.md"
+}

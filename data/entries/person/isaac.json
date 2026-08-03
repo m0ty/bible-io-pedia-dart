@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "person/isaac",
+  "title": "Isaac",
+  "type": "person",
+  "descriptionMarkdown": "Isaac was the son of [Abraham](entry://person/abraham)\nIsaac had **two sons**, twins, with **Rebekah**:\n\n- [Esau](entry://person/esau) (עֵשָׂו)\n- [Jacob (Israel)](entry://person/jacob-israel) (יַעֲקֹב) — later renamed **Israel** (יִשְׂרָאֵל)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 8:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 26
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 13:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 13,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Abraham",
+      "label": "Abraham",
+      "entryId": "person/abraham"
+    },
+    {
+      "target": "Esau",
+      "label": "Esau",
+      "entryId": "person/esau"
+    },
+    {
+      "target": "Jacob (Israel)",
+      "label": "Jacob (Israel)",
+      "entryId": "person/jacob-israel"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Isaac.md"
+}

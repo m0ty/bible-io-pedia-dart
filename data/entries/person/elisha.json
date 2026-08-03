@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/elisha",
+  "title": "Elisha",
+  "type": "person",
+  "descriptionMarkdown": "A [Prophet](entry://concept/prophet)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 4:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Prophet",
+      "label": "Prophet",
+      "entryId": "concept/prophet"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Elisha.md"
+}

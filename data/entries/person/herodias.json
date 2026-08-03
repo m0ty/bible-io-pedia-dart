@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "person/herodias",
+  "title": "Herodias",
+  "type": "person",
+  "descriptionMarkdown": "wife of [Philip - brother of Herod Antipas](entry://person/philip-brother-of-herod-antipas)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 14:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 14,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 14:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 14,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 19
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Philip - brother of Herod Antipas",
+      "label": "Philip - brother of Herod Antipas",
+      "entryId": "person/philip-brother-of-herod-antipas"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Herodias.md"
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "id": "location/bethany",
+  "title": "Bethany",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 21:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 21,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 50
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 28
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Bethany.md"
+}

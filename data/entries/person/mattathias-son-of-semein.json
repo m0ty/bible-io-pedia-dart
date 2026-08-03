@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mattathias-son-of-semein",
+  "title": "Mattathias - Son of Semein",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Maath](entry://person/maath)\nSon of [Semein](entry://person/semein)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Maath",
+      "label": "Maath",
+      "entryId": "person/maath"
+    },
+    {
+      "target": "Semein",
+      "label": "Semein",
+      "entryId": "person/semein"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mattathias - Son of Semein.md"
+}

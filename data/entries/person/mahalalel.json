@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mahalalel",
+  "title": "Mahalalel",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Jared](entry://person/jared)\nSon of [Kenan](entry://person/kenan)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 37
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jared",
+      "label": "Jared",
+      "entryId": "person/jared"
+    },
+    {
+      "target": "Kenan",
+      "label": "Kenan",
+      "entryId": "person/kenan"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mahalalel.md"
+}

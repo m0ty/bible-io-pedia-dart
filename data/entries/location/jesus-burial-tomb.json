@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "location/jesus-burial-tomb",
+  "title": "Jesus' burial tomb",
+  "type": "location",
+  "descriptionMarkdown": "#TODO - check Matthew for this",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 16:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 16:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 16:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 16:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 8
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Jesus' burial tomb.md"
+}

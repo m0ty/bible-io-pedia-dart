@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jonah",
+  "title": "Jonah",
+  "type": "person",
+  "descriptionMarkdown": "the [Prophet](entry://concept/prophet)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 12:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 12:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 12,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 30
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Prophet",
+      "label": "Prophet",
+      "entryId": "concept/prophet"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jonah.md"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/anna",
+  "title": "Anna",
+  "type": "person",
+  "descriptionMarkdown": "a [Prophet](entry://concept/prophet)ess",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 2:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 36
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Prophet",
+      "label": "Prophet",
+      "entryId": "concept/prophet"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Anna.md"
+}

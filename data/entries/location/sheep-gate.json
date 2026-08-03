@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "location/sheep-gate",
+  "title": "Sheep Gate",
+  "type": "location",
+  "descriptionMarkdown": "one of the games of [Jerusalem](entry://location/jerusalem)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 5:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 5,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jerusalem",
+      "label": "Jerusalem",
+      "entryId": "location/jerusalem"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Sheep Gate.md"
+}

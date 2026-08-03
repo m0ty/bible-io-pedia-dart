@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/maath",
+  "title": "Maath",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Naggai](entry://person/naggai)\nSon of [Mattathias - Son of Semein](entry://person/mattathias-son-of-semein)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Naggai",
+      "label": "Naggai",
+      "entryId": "person/naggai"
+    },
+    {
+      "target": "Mattathias - Son of Semein",
+      "label": "Mattathias - Son of Semein",
+      "entryId": "person/mattathias-son-of-semein"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Maath.md"
+}

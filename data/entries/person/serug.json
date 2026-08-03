@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/serug",
+  "title": "Serug",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Nahor](entry://person/nahor)\nSon of [Reu](entry://person/reu)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 35
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Nahor",
+      "label": "Nahor",
+      "entryId": "person/nahor"
+    },
+    {
+      "target": "Reu",
+      "label": "Reu",
+      "entryId": "person/reu"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Serug.md"
+}

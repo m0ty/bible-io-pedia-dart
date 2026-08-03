@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/the-holy-trinity",
+  "title": "The Holy Trinity",
+  "type": "concept",
+  "descriptionMarkdown": "[God the Father](entry://person/god-the-father)\n[Jesus Christ](entry://person/jesus-christ)\n[Holy Spirit](entry://person/holy-spirit)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [],
+  "relatedEntries": [
+    {
+      "target": "God the Father",
+      "label": "God the Father",
+      "entryId": "person/god-the-father"
+    },
+    {
+      "target": "Jesus Christ",
+      "label": "Jesus Christ",
+      "entryId": "person/jesus-christ"
+    },
+    {
+      "target": "Holy Spirit",
+      "label": "Holy Spirit",
+      "entryId": "person/holy-spirit"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Concepts/The Holy Trinity.md"
+}

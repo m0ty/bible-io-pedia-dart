@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/faith",
+  "title": "Faith",
+  "type": "concept",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 9:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 9,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 9:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 9,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 5:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 5,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:52",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 52
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 7:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 50
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 17:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 17,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 8
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 42
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Faith.md"
+}

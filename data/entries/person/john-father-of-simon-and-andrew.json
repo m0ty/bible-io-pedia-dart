@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/john-father-of-simon-and-andrew",
+  "title": "John - father of Simon and Andrew",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Peter Simon - Apostle](entry://person/peter-simon-apostle) and [Andrew - Apostle](entry://person/andrew-apostle)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 1:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 42
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Peter Simon - Apostle",
+      "label": "Peter Simon - Apostle",
+      "entryId": "person/peter-simon-apostle"
+    },
+    {
+      "target": "Andrew - Apostle",
+      "label": "Andrew - Apostle",
+      "entryId": "person/andrew-apostle"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/John - father of Simon and Andrew.md"
+}

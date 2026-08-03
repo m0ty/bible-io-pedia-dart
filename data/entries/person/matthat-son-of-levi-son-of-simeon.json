@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/matthat-son-of-levi-son-of-simeon",
+  "title": "Matthat - son of Levi - son of Simeon",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Jorim](entry://person/jorim)\nSon of [Levi - son of Simeon](entry://person/levi-son-of-simeon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 29
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jorim",
+      "label": "Jorim",
+      "entryId": "person/jorim"
+    },
+    {
+      "target": "Levi - son of Simeon",
+      "label": "Levi - son of Simeon",
+      "entryId": "person/levi-son-of-simeon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Matthat - son of Levi - son of Simeon.md"
+}

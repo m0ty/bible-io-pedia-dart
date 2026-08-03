@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "location/capernaum",
+  "title": "Capernaum",
+  "type": "location",
+  "descriptionMarkdown": "a town in [Galilee](entry://location/galilee)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 4:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 4,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 8:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 8,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 11:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 11,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 17:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 17,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 2:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 7:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 7,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 15
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 4:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 4,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:59",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 59
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Galilee",
+      "label": "Galilee",
+      "entryId": "location/galilee"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Capernaum.md"
+}

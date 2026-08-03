@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/rhesa",
+  "title": "Rhesa",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joanan](entry://person/joanan)\nSon of [Zerubbabel](entry://person/zerubbabel)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joanan",
+      "label": "Joanan",
+      "entryId": "person/joanan"
+    },
+    {
+      "target": "Zerubbabel",
+      "label": "Zerubbabel",
+      "entryId": "person/zerubbabel"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Rhesa.md"
+}

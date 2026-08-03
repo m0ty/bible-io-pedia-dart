@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/reu",
+  "title": "Reu",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Serug](entry://person/serug)\nSon of [Peleg](entry://person/peleg)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 35
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Serug",
+      "label": "Serug",
+      "entryId": "person/serug"
+    },
+    {
+      "target": "Peleg",
+      "label": "Peleg",
+      "entryId": "person/peleg"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Reu.md"
+}

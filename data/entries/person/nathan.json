@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/nathan",
+  "title": "Nathan",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Mattatha](entry://person/mattatha)\nSon of [David (King)](entry://person/david-king)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Mattatha",
+      "label": "Mattatha",
+      "entryId": "person/mattatha"
+    },
+    {
+      "target": "David (King)",
+      "label": "David (King)",
+      "entryId": "person/david-king"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Nathan.md"
+}

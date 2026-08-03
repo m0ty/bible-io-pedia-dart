@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jairus",
+  "title": "Jairus",
+  "type": "person",
+  "descriptionMarkdown": "Synagogue leader",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 5:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 5,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 5:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 5,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:49",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 49
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:50",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 50
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:51",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 51
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Jairus.md"
+}

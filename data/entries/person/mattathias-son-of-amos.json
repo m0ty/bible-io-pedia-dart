@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mattathias-son-of-amos",
+  "title": "Mattathias - Son of Amos",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joseph - son of Mattathias](entry://person/joseph-son-of-mattathias)\nSon of [Amos](entry://person/amos)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 25
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joseph - son of Mattathias",
+      "label": "Joseph - son of Mattathias",
+      "entryId": "person/joseph-son-of-mattathias"
+    },
+    {
+      "target": "Amos",
+      "label": "Amos",
+      "entryId": "person/amos"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mattathias - Son of Amos.md"
+}

@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "id": "location/the-second-temple",
+  "title": "The Second Temple",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 24:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 24,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:55",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 55
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:61",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 61
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 27:51",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 51
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 15
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 41
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 13:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 13,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 13:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 13,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:49",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 49
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:58",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 58
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 15:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 29
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 15:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 21:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 21,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 21:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 21,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 21:37",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 21,
+            "verse": 37
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 21:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 21,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:53",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 53
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:53",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 53
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 5:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 5,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 7:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 7,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 8:59",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 8,
+            "verse": 59
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/The Second Temple.md"
+}

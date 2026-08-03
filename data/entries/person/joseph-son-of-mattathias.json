@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/joseph-son-of-mattathias",
+  "title": "Joseph - son of Mattathias",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Jannai](entry://person/jannai)\nSon of [Mattathias - Son of Amos](entry://person/mattathias-son-of-amos)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 24
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jannai",
+      "label": "Jannai",
+      "entryId": "person/jannai"
+    },
+    {
+      "target": "Mattathias - Son of Amos",
+      "label": "Mattathias - Son of Amos",
+      "entryId": "person/mattathias-son-of-amos"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Joseph - son of Mattathias.md"
+}

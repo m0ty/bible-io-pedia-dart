@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/commandments",
+  "title": "Commandments",
+  "type": "concept",
+  "descriptionMarkdown": "#TODO check until Mark 12:28",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 12:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Commandments.md"
+}

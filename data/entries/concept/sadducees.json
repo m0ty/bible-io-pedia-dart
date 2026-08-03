@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/sadducees",
+  "title": "Sadducees",
+  "type": "concept",
+  "descriptionMarkdown": "Believed there is no [Resurrection of the dead](entry://event/resurrection-of-the-dead)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 3:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 3,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 6
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 16:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 16,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 22:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 22,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 12:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 12,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 20:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 20,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Resurrection of the dead",
+      "label": "Resurrection of the dead",
+      "entryId": "event/resurrection-of-the-dead"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Concepts/Sadducees.md"
+}

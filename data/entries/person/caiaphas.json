@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "person/caiaphas",
+  "title": "Caiaphas",
+  "type": "person",
+  "descriptionMarkdown": "the [High priest](entry://concept/high-priest)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 26:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 26:57",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 26,
+            "verse": 57
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "High priest",
+      "label": "High priest",
+      "entryId": "concept/high-priest"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Caiaphas.md"
+}

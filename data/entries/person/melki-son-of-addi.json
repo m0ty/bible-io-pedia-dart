@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/melki-son-of-addi",
+  "title": "Melki - Son of Addi",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Neri](entry://person/neri)\nSon of [Addi](entry://person/addi)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 28
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Neri",
+      "label": "Neri",
+      "entryId": "person/neri"
+    },
+    {
+      "target": "Addi",
+      "label": "Addi",
+      "entryId": "person/addi"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Melki - Son of Addi.md"
+}

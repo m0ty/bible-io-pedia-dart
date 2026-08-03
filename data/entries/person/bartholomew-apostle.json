@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "person/bartholomew-apostle",
+  "title": "Bartholomew - Apostle",
+  "type": "person",
+  "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 10:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 14
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "12 disciples",
+      "label": "12 disciples",
+      "entryId": "concept/12-disciples"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Bartholomew - Apostle.md"
+}

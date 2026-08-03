@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/er",
+  "title": "Er",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Elmadam](entry://person/elmadam)\nSon of [Joshua](entry://person/joshua)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 28
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Elmadam",
+      "label": "Elmadam",
+      "entryId": "person/elmadam"
+    },
+    {
+      "target": "Joshua",
+      "label": "Joshua",
+      "entryId": "person/joshua"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Er.md"
+}

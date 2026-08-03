@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "event/jesus-resurrection",
+  "title": "Jesus' Resurrection",
+  "type": "event",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 27:53",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 53
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:6",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 6
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Events/Jesus' Resurrection.md"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "person/zerubbabel",
+  "title": "Zerubbabel",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Rhesa](entry://person/rhesa)\nSon of [Shealtiel](entry://person/shealtiel)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Rhesa",
+      "label": "Rhesa",
+      "entryId": "person/rhesa"
+    },
+    {
+      "target": "Shealtiel",
+      "label": "Shealtiel",
+      "entryId": "person/shealtiel"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Zerubbabel.md"
+}

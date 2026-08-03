@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/chuza",
+  "title": "Chuza",
+  "type": "person",
+  "descriptionMarkdown": "Husband of [Joanna](entry://person/joanna)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 8:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 3
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joanna",
+      "label": "Joanna",
+      "entryId": "person/joanna"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Chuza.md"
+}

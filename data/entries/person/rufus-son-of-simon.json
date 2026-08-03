@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/rufus-son-of-simon",
+  "title": "Rufus son of Simon",
+  "type": "person",
+  "descriptionMarkdown": "Son of [Simon from Cyrene](entry://person/simon-from-cyrene)\nBrother of [Alexander son of Simon](entry://person/alexander-son-of-simon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 15:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 15,
+            "verse": 21
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Simon from Cyrene",
+      "label": "Simon from Cyrene",
+      "entryId": "person/simon-from-cyrene"
+    },
+    {
+      "target": "Alexander son of Simon",
+      "label": "Alexander son of Simon",
+      "entryId": "person/alexander-son-of-simon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Rufus son of Simon.md"
+}

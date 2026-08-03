@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/matthat-son-of-levi",
+  "title": "Matthat - Son of Levi",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Heli](entry://person/heli)\nSon of [Levi - son of Melki](entry://person/levi-son-of-melki)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 24
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Heli",
+      "label": "Heli",
+      "entryId": "person/heli"
+    },
+    {
+      "target": "Levi - son of Melki",
+      "label": "Levi - son of Melki",
+      "entryId": "person/levi-son-of-melki"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Matthat - Son of Levi.md"
+}

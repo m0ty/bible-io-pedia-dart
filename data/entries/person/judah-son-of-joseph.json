@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/judah-son-of-joseph",
+  "title": "Judah - son of Joseph",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Simeon - son of Judah](entry://person/simeon-son-of-judah)\nSon of [Joseph - son of Jonam](entry://person/joseph-son-of-jonam)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 30
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Simeon - son of Judah",
+      "label": "Simeon - son of Judah",
+      "entryId": "person/simeon-son-of-judah"
+    },
+    {
+      "target": "Joseph - son of Jonam",
+      "label": "Joseph - son of Jonam",
+      "entryId": "person/joseph-son-of-jonam"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Judah - son of Joseph.md"
+}

@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "person/joseph",
+  "title": "Joseph",
+  "type": "person",
+  "descriptionMarkdown": "Step-father of [Jesus Christ](entry://person/jesus-christ)\nHusband of [Mary - Mother of Jesus](entry://person/mary-mother-of-jesus)\nDescendant of [David (King)](entry://person/david-king)\n\nSon of [Heli](entry://person/heli)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:24",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 24
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 2:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 2,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 2:19",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 2,
+            "verse": 19
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 1:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 1,
+            "verse": 27
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 2:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 4:22",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 4,
+            "verse": 22
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 42
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jesus Christ",
+      "label": "Jesus Christ",
+      "entryId": "person/jesus-christ"
+    },
+    {
+      "target": "Mary - Mother of Jesus",
+      "label": "Mary - Mother of Jesus",
+      "entryId": "person/mary-mother-of-jesus"
+    },
+    {
+      "target": "David (King)",
+      "label": "David (King)",
+      "entryId": "person/david-king"
+    },
+    {
+      "target": "Heli",
+      "label": "Heli",
+      "entryId": "person/heli"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Joseph.md"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "person/martha-sister-of-mary",
+  "title": "Martha - sister of Mary",
+  "type": "person",
+  "descriptionMarkdown": "sister of [Mary - sister of Martha](entry://person/mary-sister-of-martha)\nsister of [Lazarus](entry://person/lazarus)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 10:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 38
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:40",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 40
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:41",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 41
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Mary - sister of Martha",
+      "label": "Mary - sister of Martha",
+      "entryId": "person/mary-sister-of-martha"
+    },
+    {
+      "target": "Lazarus",
+      "label": "Lazarus",
+      "entryId": "person/lazarus"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Martha - sister of Mary.md"
+}

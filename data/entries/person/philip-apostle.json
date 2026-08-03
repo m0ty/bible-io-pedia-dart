@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "person/philip-apostle",
+  "title": "Philip - Apostle",
+  "type": "person",
+  "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 10:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 10,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:44",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 44
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:45",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 45
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 46
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 1:48",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 1,
+            "verse": 48
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 7
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "12 disciples",
+      "label": "12 disciples",
+      "entryId": "concept/12-disciples"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Philip - Apostle.md"
+}

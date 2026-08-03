@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/perez",
+  "title": "Perez",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Hezron](entry://person/hezron)\nSon of [Judah](entry://person/judah)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 33
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Hezron",
+      "label": "Hezron",
+      "entryId": "person/hezron"
+    },
+    {
+      "target": "Judah",
+      "label": "Judah",
+      "entryId": "person/judah"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Perez.md"
+}

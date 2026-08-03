@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/simeon-son-of-judah",
+  "title": "Simeon - son of Judah",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Levi - son of Simeon](entry://person/levi-son-of-simeon)\nSon of [Judah - son of Joseph](entry://person/judah-son-of-joseph)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:30",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 30
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Levi - son of Simeon",
+      "label": "Levi - son of Simeon",
+      "entryId": "person/levi-son-of-simeon"
+    },
+    {
+      "target": "Judah - son of Joseph",
+      "label": "Judah - son of Joseph",
+      "entryId": "person/judah-son-of-joseph"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Simeon - son of Judah.md"
+}

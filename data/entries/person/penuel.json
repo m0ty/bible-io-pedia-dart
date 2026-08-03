@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/penuel",
+  "title": "Penuel",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Anna](entry://person/anna)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 2:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 2,
+            "verse": 36
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Anna",
+      "label": "Anna",
+      "entryId": "person/anna"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Penuel.md"
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "person/levi-son-of-alphaeus",
+  "title": "Levi - son of Alphaeus",
+  "type": "person",
+  "descriptionMarkdown": "",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 2:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 2:15",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 15
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Levi - son of Alphaeus.md"
+}

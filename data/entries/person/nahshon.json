@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/nahshon",
+  "title": "Nahshon",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Salmon](entry://person/salmon)\nSon of [Amminadab](entry://person/amminadab)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Salmon",
+      "label": "Salmon",
+      "entryId": "person/salmon"
+    },
+    {
+      "target": "Amminadab",
+      "label": "Amminadab",
+      "entryId": "person/amminadab"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Nahshon.md"
+}

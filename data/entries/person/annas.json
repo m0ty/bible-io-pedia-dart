@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/annas",
+  "title": "Annas",
+  "type": "person",
+  "descriptionMarkdown": "a [High priest](entry://concept/high-priest)]",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "High priest",
+      "label": "High priest",
+      "entryId": "concept/high-priest"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Annas.md"
+}

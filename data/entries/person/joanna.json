@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/joanna",
+  "title": "Joanna",
+  "type": "person",
+  "descriptionMarkdown": "Wife of [Chuza](entry://person/chuza)\nManager of [Herod Antipas](entry://person/herod-antipas)'s household",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 8:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 10
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Chuza",
+      "label": "Chuza",
+      "entryId": "person/chuza"
+    },
+    {
+      "target": "Herod Antipas",
+      "label": "Herod Antipas",
+      "entryId": "person/herod-antipas"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Joanna.md"
+}

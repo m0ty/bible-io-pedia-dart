@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/joda",
+  "title": "Joda",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Josek](entry://person/josek)\nSon of [Joanan](entry://person/joanan)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Josek",
+      "label": "Josek",
+      "entryId": "person/josek"
+    },
+    {
+      "target": "Joanan",
+      "label": "Joanan",
+      "entryId": "person/joanan"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Joda.md"
+}

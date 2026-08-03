@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/terah",
+  "title": "Terah",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Abraham](entry://person/abraham)\nSon of [Nahor](entry://person/nahor)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 34
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Abraham",
+      "label": "Abraham",
+      "entryId": "person/abraham"
+    },
+    {
+      "target": "Nahor",
+      "label": "Nahor",
+      "entryId": "person/nahor"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Terah.md"
+}

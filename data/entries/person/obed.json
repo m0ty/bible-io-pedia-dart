@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/obed",
+  "title": "Obed",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Jesse](entry://person/jesse)\nSon of [Boaz](entry://person/boaz)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jesse",
+      "label": "Jesse",
+      "entryId": "person/jesse"
+    },
+    {
+      "target": "Boaz",
+      "label": "Boaz",
+      "entryId": "person/boaz"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Obed.md"
+}

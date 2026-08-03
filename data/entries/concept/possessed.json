@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/possessed",
+  "title": "Possessed",
+  "type": "concept",
+  "descriptionMarkdown": "#TODO  - check book of Matthew for this word\nsomeone who is possessed by demons",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 1:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 23
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 17
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Possessed.md"
+}

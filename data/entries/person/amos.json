@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/amos",
+  "title": "Amos",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Mattathias - Son of Amos](entry://person/mattathias-son-of-amos)\nSon of [Nahum](entry://person/nahum)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 25
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Mattathias - Son of Amos",
+      "label": "Mattathias - Son of Amos",
+      "entryId": "person/mattathias-son-of-amos"
+    },
+    {
+      "target": "Nahum",
+      "label": "Nahum",
+      "entryId": "person/nahum"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Amos.md"
+}

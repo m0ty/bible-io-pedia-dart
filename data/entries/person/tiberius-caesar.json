@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/tiberius-caesar",
+  "title": "Tiberius Caesar",
+  "type": "person",
+  "descriptionMarkdown": "Roman emperor\nWas in power during the execution of [Jesus Christ](entry://person/jesus-christ)\nReigned from **14 AD to 37 AD**\nSuccessor of [Augustus Caesar](entry://person/augustus-caesar)\nKnown as a more reserved and less publicly active ruler compared to [Augustus Caesar](entry://person/augustus-caesar)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 23:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 23,
+            "verse": 2
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jesus Christ",
+      "label": "Jesus Christ",
+      "entryId": "person/jesus-christ"
+    },
+    {
+      "target": "Augustus Caesar",
+      "label": "Augustus Caesar",
+      "entryId": "person/augustus-caesar"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Tiberius Caesar.md"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "location/decapolis",
+  "title": "Decapolis",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "the Ten Cities"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 4:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 4,
+            "verse": 25
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 5:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 5,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Decapolis.md"
+}

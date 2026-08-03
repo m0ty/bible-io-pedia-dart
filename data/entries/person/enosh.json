@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/enosh",
+  "title": "Enosh",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Kenan](entry://person/kenan)\nSon of [Seth](entry://person/seth)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 38
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Kenan",
+      "label": "Kenan",
+      "entryId": "person/kenan"
+    },
+    {
+      "target": "Seth",
+      "label": "Seth",
+      "entryId": "person/seth"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Enosh.md"
+}

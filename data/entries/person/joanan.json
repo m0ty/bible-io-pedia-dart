@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/joanan",
+  "title": "Joanan",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joda](entry://person/joda)\nSon of [Rhesa](entry://person/rhesa)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joda",
+      "label": "Joda",
+      "entryId": "person/joda"
+    },
+    {
+      "target": "Rhesa",
+      "label": "Rhesa",
+      "entryId": "person/rhesa"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Joanan.md"
+}

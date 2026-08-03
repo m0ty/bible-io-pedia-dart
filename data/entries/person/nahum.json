@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/nahum",
+  "title": "Nahum",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Amos](entry://person/amos)\nSon of [Esli](entry://person/esli)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 25
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Amos",
+      "label": "Amos",
+      "entryId": "person/amos"
+    },
+    {
+      "target": "Esli",
+      "label": "Esli",
+      "entryId": "person/esli"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Nahum.md"
+}

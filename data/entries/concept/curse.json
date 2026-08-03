@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/curse",
+  "title": "Curse",
+  "type": "concept",
+  "descriptionMarkdown": "#TODO - check Matthew and Mark",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 6:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 28
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Curse.md"
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/disciple-s",
+  "title": "Disciple(s)",
+  "type": "concept",
+  "descriptionMarkdown": "#TODO - check up until Mark 8:34",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 8:34",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 8,
+            "verse": 34
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:18",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 18
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:28",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 28
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 31
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Concepts/Disciple(s).md"
+}

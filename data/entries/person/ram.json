@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "person/ram",
+  "title": "Ram",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Amminadab](entry://person/amminadab)\nSon of [Hezron](entry://person/hezron)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 33
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Amminadab",
+      "label": "Amminadab",
+      "entryId": "person/amminadab"
+    },
+    {
+      "target": "Hezron",
+      "label": "Hezron",
+      "entryId": "person/hezron"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Ram.md"
+}

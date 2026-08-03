@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "person/lazarus",
+  "title": "Lazarus",
+  "type": "person",
+  "descriptionMarkdown": "brother of [Mary - sister of Martha](entry://person/mary-sister-of-martha) and [Martha - sister of Mary](entry://person/martha-sister-of-mary)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [],
+  "relatedEntries": [
+    {
+      "target": "Mary - sister of Martha",
+      "label": "Mary - sister of Martha",
+      "entryId": "person/mary-sister-of-martha"
+    },
+    {
+      "target": "Martha - sister of Mary",
+      "label": "Martha - sister of Mary",
+      "entryId": "person/martha-sister-of-mary"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Lazarus.md"
+}

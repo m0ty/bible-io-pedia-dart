@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "location/sea-of-galilee",
+  "title": "Sea of Galilee",
+  "type": "location",
+  "descriptionMarkdown": "",
+  "aliases": [
+    "Sea of Tiberias"
+  ],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 1:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 7:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 7,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 1
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Locations/Sea of Galilee.md"
+}

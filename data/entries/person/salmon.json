@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "person/salmon",
+  "title": "Salmon",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Boaz](entry://person/boaz)\nSon of [Nahshon](entry://person/nahshon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:4",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 4
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 1:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 32
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Boaz",
+      "label": "Boaz",
+      "entryId": "person/boaz"
+    },
+    {
+      "target": "Nahshon",
+      "label": "Nahshon",
+      "entryId": "person/nahshon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Salmon.md"
+}

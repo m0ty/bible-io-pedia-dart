@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "person/zebedee",
+  "title": "Zebedee",
+  "type": "person",
+  "descriptionMarkdown": "Father of [John son of Zebedee - Apostle](entry://person/john-son-of-zebedee-apostle) and [James son of Zebedee- Apostle](entry://person/james-son-of-zebedee-apostle)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 4:21",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 4,
+            "verse": 21
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Matthew 27:56",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 27,
+            "verse": 56
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 1:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 1,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 5:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 5,
+            "verse": 10
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "John son of Zebedee - Apostle",
+      "label": "John son of Zebedee - Apostle",
+      "entryId": "person/john-son-of-zebedee-apostle"
+    },
+    {
+      "target": "James son of Zebedee- Apostle",
+      "label": "James son of Zebedee- Apostle",
+      "entryId": "person/james-son-of-zebedee-apostle"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Zebedee.md"
+}

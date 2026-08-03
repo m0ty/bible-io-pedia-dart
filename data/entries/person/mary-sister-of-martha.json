@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "person/mary-sister-of-martha",
+  "title": "Mary - sister of Martha",
+  "type": "person",
+  "descriptionMarkdown": "sister of [Martha - sister of Mary](entry://person/martha-sister-of-mary)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 10:39",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 39
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 10:42",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 10,
+            "verse": 42
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Martha - sister of Mary",
+      "label": "Martha - sister of Mary",
+      "entryId": "person/martha-sister-of-mary"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Mary - sister of Martha.md"
+}

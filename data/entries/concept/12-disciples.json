@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/12-disciples",
+  "title": "12 disciples",
+  "type": "concept",
+  "descriptionMarkdown": "[Peter Simon - Apostle](entry://person/peter-simon-apostle)\n[James son of Zebedee- Apostle](entry://person/james-son-of-zebedee-apostle)\n[John son of Zebedee - Apostle](entry://person/john-son-of-zebedee-apostle)\n[Andrew - Apostle](entry://person/andrew-apostle)\n[Philip - Apostle](entry://person/philip-apostle)\n[Bartholomew - Apostle](entry://person/bartholomew-apostle)\n[Matthew - Apostle](entry://person/matthew-apostle)\n[Thomas  - Apostle](entry://person/thomas-apostle)\n[James son of Alphaeus - Apostle](entry://person/james-son-of-alphaeus-apostle)\n[Judas son of James (Thaddaeus) - Apostle](entry://person/judas-son-of-james-thaddaeus-apostle)\n[Simon the Zealot - Apostle](entry://person/simon-the-zealot-apostle)\n[Judas Iscariot - Apostle](entry://person/judas-iscariot-apostle)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 3:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 3:16",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 3,
+            "verse": 16
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 4:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 4,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 6:7",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 6,
+            "verse": 7
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 9:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 9,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 10:32",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 10,
+            "verse": 32
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 11:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 11,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:10",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 10
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:17",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 17
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:20",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 20
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 14:43",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 43
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Mark 16:14",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 16,
+            "verse": 14
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 6:13",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 6,
+            "verse": 13
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 8:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 8,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 9:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 9,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 9:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 9,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 18:31",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 18,
+            "verse": 31
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:3",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 3
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 22:47",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 22,
+            "verse": 47
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:9",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 9
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 24:33",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 24,
+            "verse": 33
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:67",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 67
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:70",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 70
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 6:71",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 71
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Peter Simon - Apostle",
+      "label": "Peter Simon - Apostle",
+      "entryId": "person/peter-simon-apostle"
+    },
+    {
+      "target": "James son of Zebedee- Apostle",
+      "label": "James son of Zebedee- Apostle",
+      "entryId": "person/james-son-of-zebedee-apostle"
+    },
+    {
+      "target": "John son of Zebedee - Apostle",
+      "label": "John son of Zebedee - Apostle",
+      "entryId": "person/john-son-of-zebedee-apostle"
+    },
+    {
+      "target": "Andrew - Apostle",
+      "label": "Andrew - Apostle",
+      "entryId": "person/andrew-apostle"
+    },
+    {
+      "target": "Philip - Apostle",
+      "label": "Philip - Apostle",
+      "entryId": "person/philip-apostle"
+    },
+    {
+      "target": "Bartholomew - Apostle",
+      "label": "Bartholomew - Apostle",
+      "entryId": "person/bartholomew-apostle"
+    },
+    {
+      "target": "Matthew - Apostle",
+      "label": "Matthew - Apostle",
+      "entryId": "person/matthew-apostle"
+    },
+    {
+      "target": "Thomas  - Apostle",
+      "label": "Thomas  - Apostle",
+      "entryId": "person/thomas-apostle"
+    },
+    {
+      "target": "James son of Alphaeus - Apostle",
+      "label": "James son of Alphaeus - Apostle",
+      "entryId": "person/james-son-of-alphaeus-apostle"
+    },
+    {
+      "target": "Judas son of James (Thaddaeus) - Apostle",
+      "label": "Judas son of James (Thaddaeus) - Apostle",
+      "entryId": "person/judas-son-of-james-thaddaeus-apostle"
+    },
+    {
+      "target": "Simon the Zealot - Apostle",
+      "label": "Simon the Zealot - Apostle",
+      "entryId": "person/simon-the-zealot-apostle"
+    },
+    {
+      "target": "Judas Iscariot - Apostle",
+      "label": "Judas Iscariot - Apostle",
+      "entryId": "person/judas-iscariot-apostle"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Concepts/12 disciples.md"
+}

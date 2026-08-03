@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/jorim",
+  "title": "Jorim",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Eliezer](entry://person/eliezer)\nSon of [Matthat - son of Levi - son of Simeon](entry://person/matthat-son-of-levi-son-of-simeon)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:29",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 29
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Eliezer",
+      "label": "Eliezer",
+      "entryId": "person/eliezer"
+    },
+    {
+      "target": "Matthat - son of Levi - son of Simeon",
+      "label": "Matthat - son of Levi - son of Simeon",
+      "entryId": "person/matthat-son-of-levi-son-of-simeon"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Jorim.md"
+}

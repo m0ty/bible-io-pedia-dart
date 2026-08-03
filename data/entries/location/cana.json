@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "location/cana",
+  "title": "Cana",
+  "type": "location",
+  "descriptionMarkdown": "City located in [Galilee](entry://location/galilee)\nCity where [Jesus Christ](entry://person/jesus-christ) turned water into wine",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 2:1",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 1
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 2:11",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 2,
+            "verse": 11
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "John 4:46",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 4,
+            "verse": 46
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Galilee",
+      "label": "Galilee",
+      "entryId": "location/galilee"
+    },
+    {
+      "target": "Jesus Christ",
+      "label": "Jesus Christ",
+      "entryId": "person/jesus-christ"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Locations/Cana.md"
+}

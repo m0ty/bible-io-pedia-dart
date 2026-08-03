@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "person/zacchaeus",
+  "title": "Zacchaeus",
+  "type": "person",
+  "descriptionMarkdown": "Chief tax collector in [Jericho](entry://location/jericho)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 19:2",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 2
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:5",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 5
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 19:8",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 19,
+            "verse": 8
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Jericho",
+      "label": "Jericho",
+      "entryId": "location/jericho"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Zacchaeus.md"
+}

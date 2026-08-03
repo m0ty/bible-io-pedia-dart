@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "person/adam",
+  "title": "Adam",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Cain](entry://person/cain), [Abel](entry://person/abel), [Seth](entry://person/seth)\nFirst created human\nHusband of [Eve](entry://person/eve)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:38",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 38
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Cain",
+      "label": "Cain",
+      "entryId": "person/cain"
+    },
+    {
+      "target": "Abel",
+      "label": "Abel",
+      "entryId": "person/abel"
+    },
+    {
+      "target": "Seth",
+      "label": "Seth",
+      "entryId": "person/seth"
+    },
+    {
+      "target": "Eve",
+      "label": "Eve",
+      "entryId": "person/eve"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Adam.md"
+}

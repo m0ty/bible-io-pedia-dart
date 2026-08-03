@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "person/abiathar",
+  "title": "Abiathar",
+  "type": "person",
+  "descriptionMarkdown": "High priest\nHe was a priest in the days of King **David** (around 1000 BC).",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 2:26",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 2,
+            "verse": 26
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [],
+  "tags": [],
+  "sourcePath": "Persons/Abiathar.md"
+}

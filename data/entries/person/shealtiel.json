@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/shealtiel",
+  "title": "Shealtiel",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Zerubbabel](entry://person/zerubbabel)\nSon of [Neri](entry://person/neri)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 1:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 1,
+            "verse": 12
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 3:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Zerubbabel",
+      "label": "Zerubbabel",
+      "entryId": "person/zerubbabel"
+    },
+    {
+      "target": "Neri",
+      "label": "Neri",
+      "entryId": "person/neri"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Shealtiel.md"
+}

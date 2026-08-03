@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/neri",
+  "title": "Neri",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Shealtiel](entry://person/shealtiel)\nSon of [Melki - Son of Addi](entry://person/melki-son-of-addi)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:27",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 27
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Shealtiel",
+      "label": "Shealtiel",
+      "entryId": "person/shealtiel"
+    },
+    {
+      "target": "Melki - Son of Addi",
+      "label": "Melki - Son of Addi",
+      "entryId": "person/melki-son-of-addi"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Neri.md"
+}

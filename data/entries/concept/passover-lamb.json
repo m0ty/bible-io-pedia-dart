@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "concept/passover-lamb",
+  "title": "Passover lamb",
+  "type": "concept",
+  "descriptionMarkdown": "Lamb which was sacrificed on [Passover](entry://event/passover)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Mark 14:12",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mk",
+            "chapter": 14,
+            "verse": 12
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Passover",
+      "label": "Passover",
+      "entryId": "event/passover"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Concepts/Passover lamb.md"
+}

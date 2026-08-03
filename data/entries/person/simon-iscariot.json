@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "person/simon-iscariot",
+  "title": "Simon Iscariot",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Judas Iscariot - Apostle](entry://person/judas-iscariot-apostle)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "John 6:71",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "jo",
+            "chapter": 6,
+            "verse": 71
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Judas Iscariot - Apostle",
+      "label": "Judas Iscariot - Apostle",
+      "entryId": "person/judas-iscariot-apostle"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Simon Iscariot.md"
+}

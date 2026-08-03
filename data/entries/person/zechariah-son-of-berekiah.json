@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "person/zechariah-son-of-berekiah",
+  "title": "Zechariah - son of Berekiah",
+  "type": "person",
+  "descriptionMarkdown": "son of Berekiah / son of Jehoiada\na [Priest](entry://concept/priest) and a [Prophet](entry://concept/prophet)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Matthew 23:35",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "mt",
+            "chapter": 23,
+            "verse": 35
+          }
+        ]
+      }
+    },
+    {
+      "sourceText": "Luke 11:51",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 11,
+            "verse": 51
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Priest",
+      "label": "Priest",
+      "entryId": "concept/priest"
+    },
+    {
+      "target": "Prophet",
+      "label": "Prophet",
+      "entryId": "concept/prophet"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Zechariah - son of Berekiah.md"
+}

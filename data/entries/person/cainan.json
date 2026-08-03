@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/cainan",
+  "title": "Cainan",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Shelah](entry://person/shelah)\nSon of [Arphaxad](entry://person/arphaxad)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:36",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 36
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Shelah",
+      "label": "Shelah",
+      "entryId": "person/shelah"
+    },
+    {
+      "target": "Arphaxad",
+      "label": "Arphaxad",
+      "entryId": "person/arphaxad"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Cainan.md"
+}

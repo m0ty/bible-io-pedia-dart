@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/esli",
+  "title": "Esli",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Nahum](entry://person/nahum)\nSon of [Naggai](entry://person/naggai)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:25",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 25
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Nahum",
+      "label": "Nahum",
+      "entryId": "person/nahum"
+    },
+    {
+      "target": "Naggai",
+      "label": "Naggai",
+      "entryId": "person/naggai"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Esli.md"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "person/heli",
+  "title": "Heli",
+  "type": "person",
+  "descriptionMarkdown": "Father of [Joseph](entry://person/joseph)\nSon of [Matthat - Son of Levi](entry://person/matthat-son-of-levi)",
+  "aliases": [],
+  "images": [],
+  "bibleReferences": [
+    {
+      "sourceText": "Luke 3:23",
+      "passage": {
+        "type": "verses",
+        "selections": [
+          {
+            "type": "verse",
+            "book": "lk",
+            "chapter": 3,
+            "verse": 23
+          }
+        ]
+      }
+    }
+  ],
+  "relatedEntries": [
+    {
+      "target": "Joseph",
+      "label": "Joseph",
+      "entryId": "person/joseph"
+    },
+    {
+      "target": "Matthat - Son of Levi",
+      "label": "Matthat - Son of Levi",
+      "entryId": "person/matthat-son-of-levi"
+    }
+  ],
+  "tags": [],
+  "sourcePath": "Persons/Heli.md"
+}
