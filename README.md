@@ -32,7 +32,7 @@ Install dependencies and run the importer from this directory:
 ```powershell
 dart pub get
 dart run bible_pedia_dart import `
-  --vault "C:\Users\MotyF\OneDrive\Obsidian-Notes\BibleFaceBook" `
+  --vault "C:\Path\To\BibleFaceBook" `
   --output data `
   --content-language en `
   --content-version 1.0.0
