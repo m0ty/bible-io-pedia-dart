@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "concept/curse",
+  "legacyIds": [],
   "title": "Curse",
   "type": "concept",
-  "descriptionMarkdown": "#TODO - check Matthew and Mark",
+  "categoryId": "concept",
+  "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
   "bibleReferences": [
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

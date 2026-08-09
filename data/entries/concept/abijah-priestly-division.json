@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/abijah-priestly-division",
+  "legacyIds": [],
   "title": "Abijah - priestly division",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

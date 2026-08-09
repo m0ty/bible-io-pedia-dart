@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/gethsemane",
+  "legacyIds": [],
   "title": "Gethsemane",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:32",
@@ -33,7 +36,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/emmaus",
+  "legacyIds": [],
   "title": "Emmaus",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "village about 11.27 km from [Jerusalem](entry://location/jerusalem)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

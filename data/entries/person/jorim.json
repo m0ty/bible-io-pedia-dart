@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jorim",
+  "legacyIds": [],
   "title": "Jorim",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Eliezer](entry://person/eliezer)\nSon of [Matthat - son of Levi - son of Simeon](entry://person/matthat-son-of-levi-son-of-simeon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/zarephath",
+  "legacyIds": [],
   "title": "Zarephath",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "Town in the region of [Sidon](entry://location/sidon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

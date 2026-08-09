@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/ram",
+  "legacyIds": [],
   "title": "Ram",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Amminadab](entry://person/amminadab)\nSon of [Hezron](entry://person/hezron)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:4",
@@ -33,7 +36,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:33",
@@ -47,7 +51,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

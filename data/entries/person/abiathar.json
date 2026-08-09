@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/abiathar",
+  "legacyIds": [],
   "title": "Abiathar",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "High priest\nHe was a priest in the days of King **David** (around 1000 BC).",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

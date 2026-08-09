@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/enosh",
+  "legacyIds": [],
   "title": "Enosh",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Kenan](entry://person/kenan)\nSon of [Seth](entry://person/seth)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

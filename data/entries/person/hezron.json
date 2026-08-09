@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/hezron",
+  "legacyIds": [],
   "title": "Hezron",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Ram](entry://person/ram)\nSon of [Perez](entry://person/perez)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:33",
@@ -33,7 +36,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

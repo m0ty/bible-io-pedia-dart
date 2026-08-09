@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/mount-of-olives",
+  "legacyIds": [],
   "title": "Mount of olives",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 24:3",
@@ -33,7 +36,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:30",
@@ -47,7 +51,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 11:1",
@@ -61,7 +66,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 13:3",
@@ -75,7 +81,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:25",
@@ -89,7 +96,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:29",
@@ -103,7 +111,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:37",
@@ -117,7 +126,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 21:37",
@@ -131,7 +141,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:39",
@@ -145,7 +156,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:1",
@@ -159,7 +171,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

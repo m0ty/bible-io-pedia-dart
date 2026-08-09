@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/hezekiah",
+  "legacyIds": [],
   "title": "Hezekiah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:10",
@@ -33,7 +36,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

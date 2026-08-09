@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/nathanael",
+  "legacyIds": [],
   "title": "Nathanael",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "possible same person as [Bartholomew - Apostle](entry://person/bartholomew-apostle)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 45
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:46",
@@ -33,7 +36,8 @@
             "verse": 46
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:47",
@@ -47,7 +51,8 @@
             "verse": 47
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:48",
@@ -61,7 +66,8 @@
             "verse": 48
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:49",
@@ -75,7 +81,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

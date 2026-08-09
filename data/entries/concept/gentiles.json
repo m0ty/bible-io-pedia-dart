@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/gentiles",
+  "legacyIds": [],
   "title": "Gentiles",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [
     "The Nations",
@@ -22,7 +24,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 10:5",
@@ -36,7 +39,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 10:18",
@@ -50,7 +54,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 20:19",
@@ -64,7 +69,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 20:25",
@@ -78,7 +84,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 10:33",
@@ -92,7 +99,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 10:42",
@@ -106,7 +114,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 18:32",
@@ -120,7 +129,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 21:24",
@@ -134,7 +144,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:25",
@@ -148,7 +159,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

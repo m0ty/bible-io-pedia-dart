@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/semein",
+  "legacyIds": [],
   "title": "Semein",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Mattathias - Son of Semein](entry://person/mattathias-son-of-semein)\nSon of [Josek](entry://person/josek)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

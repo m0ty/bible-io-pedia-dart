@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/zacchaeus",
+  "legacyIds": [],
   "title": "Zacchaeus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Chief tax collector in [Jericho](entry://location/jericho)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:5",
@@ -33,7 +36,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:8",
@@ -47,7 +51,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

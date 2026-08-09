@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/adam",
+  "legacyIds": [],
   "title": "Adam",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Cain](entry://person/cain), [Abel](entry://person/abel), [Seth](entry://person/seth)\nFirst created human\nHusband of [Eve](entry://person/eve)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

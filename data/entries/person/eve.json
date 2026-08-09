@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/eve",
+  "legacyIds": [],
   "title": "Eve",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Wife of [Adam](entry://person/adam)\nCreated from his rib",
   "aliases": [],
   "images": [],

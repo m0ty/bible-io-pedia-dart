@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/praetorium",
+  "legacyIds": [],
   "title": "Praetorium",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:16",
@@ -33,7 +36,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

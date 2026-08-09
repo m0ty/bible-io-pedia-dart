@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/samaritans",
+  "legacyIds": [],
   "title": "Samaritans",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 9:52",
@@ -33,7 +36,8 @@
             "verse": 52
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 10:32",
@@ -47,7 +51,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:7",
@@ -61,7 +66,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:9",
@@ -75,7 +81,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:22",
@@ -89,7 +96,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:39",
@@ -103,7 +111,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:40",
@@ -117,7 +126,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:48",
@@ -131,7 +141,8 @@
             "verse": 48
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/args.dart';
@@ -35,6 +36,12 @@ Future<void> main(List<String> arguments) async {
         await _runImport(results.command!);
       case 'inspect':
         await _runInspect(results.command!);
+      case 'export':
+        await _runExport(results.command!);
+      case 'verify':
+        await _runVerify(results.command!);
+      case 'lint':
+        await _runLint(results.command!);
     }
   } on FormatException catch (error) {
     stderr.writeln('Invalid encyclopedia data: ${error.message}');
@@ -42,6 +49,12 @@ Future<void> main(List<String> arguments) async {
   } on ArgumentError catch (error) {
     stderr.writeln('Error: ${error.message}');
     exitCode = 64;
+  } on EncyclopediaRepositoryException catch (error) {
+    stderr.writeln('Repository error: ${error.message}');
+    if (error.path != null) {
+      stderr.writeln('Path: ${error.path}');
+    }
+    exitCode = 66;
   } on FileSystemException catch (error) {
     stderr.writeln('File error: ${error.message}');
     if (error.path != null) {
@@ -74,6 +87,12 @@ ArgParser _buildParser() {
       help: 'Bible-reference language name or code (for example en or he).',
     )
     ..addOption(
+      'dataset-id',
+      defaultsTo: BibleEncyclopediaBundle.defaultDatasetId,
+      valueHelp: 'id',
+      help: 'Stable identity shared by releases of this dataset.',
+    )
+    ..addOption(
       'content-language',
       defaultsTo: 'und',
       valueHelp: 'code',
@@ -85,10 +104,54 @@ ArgParser _buildParser() {
       valueHelp: 'version',
       help: 'Stable revision identifier for the generated content bundle.',
     )
+    ..addOption(
+      'coverage-file',
+      valueHelp: 'path',
+      help: 'JSON EditorialCoverage object, including chapter overrides.',
+    )
+    ..addMultiOption(
+      'covered-book',
+      valueHelp: 'abbr',
+      help: 'Book abbreviation with complete editorial coverage; repeatable.',
+    )
+    ..addMultiOption(
+      'partially-covered-book',
+      valueHelp: 'abbr',
+      help: 'Book abbreviation with partial editorial coverage; repeatable.',
+    )
+    ..addOption(
+      'source-revision',
+      valueHelp: 'revision',
+      help: 'Source-vault commit or revision used for this import.',
+    )
+    ..addOption(
+      'generator-revision',
+      valueHelp: 'revision',
+      help: 'bible_pedia_dart commit used for this import.',
+    )
+    ..addOption(
+      'content-license',
+      defaultsTo: 'NOASSERTION',
+      valueHelp: 'SPDX-or-name',
+      help: 'License applying to the generated encyclopedia content.',
+    )
+    ..addOption(
+      'attribution',
+      defaultsTo: 'Attribution not supplied',
+      valueHelp: 'text',
+      help: 'Attribution consumers should display for this content.',
+    )
     ..addFlag(
       'copy-images',
       defaultsTo: true,
       help: 'Copy local note images into the generated data directory.',
+    )
+    ..addFlag(
+      'require-explicit-ids',
+      defaultsTo: true,
+      help:
+          'Require every note to declare immutable id frontmatter. Disable '
+          'only for a one-time legacy migration.',
     )
     ..addFlag('pretty', defaultsTo: true, help: 'Pretty-print generated JSON.')
     ..addFlag(
@@ -126,11 +189,74 @@ ArgParser _buildParser() {
     )
     ..addFlag('help', abbr: 'h', negatable: false, help: 'Show inspect help.');
 
+  final exportParser = ArgParser()
+    ..addOption(
+      'data',
+      abbr: 'd',
+      defaultsTo: 'data',
+      valueHelp: 'path',
+      help: 'Generated encyclopedia data directory.',
+    )
+    ..addOption(
+      'output',
+      abbr: 'o',
+      defaultsTo: 'runtime',
+      valueHelp: 'path',
+      help: 'Destination for the self-contained runtime artifact.',
+    )
+    ..addFlag('help', abbr: 'h', negatable: false, help: 'Show export help.');
+
+  final verifyParser = ArgParser()
+    ..addOption(
+      'runtime',
+      abbr: 'r',
+      defaultsTo: 'runtime',
+      valueHelp: 'path',
+      help: 'Runtime artifact directory to verify.',
+    )
+    ..addFlag('help', abbr: 'h', negatable: false, help: 'Show verify help.');
+
+  final lintParser = ArgParser()
+    ..addOption(
+      'data',
+      abbr: 'd',
+      defaultsTo: 'data',
+      valueHelp: 'path',
+      help: 'Generated encyclopedia data directory.',
+    )
+    ..addOption(
+      'minimum-entries',
+      defaultsTo: '1',
+      valueHelp: 'count',
+      help: 'Required absolute number of encyclopedia entries.',
+    )
+    ..addOption(
+      'minimum-descriptions',
+      defaultsTo: '0.45',
+      valueHelp: 'ratio',
+      help: 'Required fraction of entries with non-empty descriptions.',
+    )
+    ..addOption(
+      'minimum-references',
+      defaultsTo: '0.95',
+      valueHelp: 'ratio',
+      help: 'Required fraction of entries with at least one citation.',
+    )
+    ..addFlag(
+      'require-coverage',
+      defaultsTo: true,
+      help: 'Require explicit covered or partially covered books.',
+    )
+    ..addFlag('help', abbr: 'h', negatable: false, help: 'Show lint help.');
+
   return ArgParser()
     ..addFlag('help', abbr: 'h', negatable: false, help: 'Show this help.')
     ..addFlag('version', negatable: false, help: 'Show the program version.')
     ..addCommand('import', importParser)
-    ..addCommand('inspect', inspectParser);
+    ..addCommand('inspect', inspectParser)
+    ..addCommand('export', exportParser)
+    ..addCommand('verify', verifyParser)
+    ..addCommand('lint', lintParser);
 }
 
 Future<void> _runImport(ArgResults results) async {
@@ -151,16 +277,31 @@ Future<void> _runImport(ArgResults results) async {
     );
   }
 
+  final coverage = await _readCoverage(results);
   final report =
       await ObsidianVaultImporter(
         language: language,
+        datasetId: results.option('dataset-id')!,
         contentLanguageCode: results.option('content-language')!,
         contentVersion: results.option('content-version')!,
+        requireExplicitIds: results.flag('require-explicit-ids'),
+        coverage: coverage,
+        provenance: BundleProvenance(
+          generatorName: 'bible_pedia_dart',
+          generatorVersion: version,
+          generatorRevision: _nonBlankOption(results, 'generator-revision'),
+          sourceRevision: _nonBlankOption(results, 'source-revision'),
+        ),
+        rights: ContentRights(
+          license: results.option('content-license')!,
+          attribution: results.option('attribution')!,
+        ),
       ).importVault(
         vaultDirectory: Directory(vaultPath),
         outputDirectory: Directory(results.option('output')!),
         copyImages: results.flag('copy-images'),
         prettyPrint: results.flag('pretty'),
+        failOnWarnings: results.flag('strict'),
       );
 
   final typeCounts = <EntryType, int>{};
@@ -212,6 +353,68 @@ Future<void> _runImport(ArgResults results) async {
   }
 }
 
+Future<EditorialCoverage> _readCoverage(ArgResults results) async {
+  final coveragePath = _nonBlankOption(results, 'coverage-file');
+  final coveredBooks = results.multiOption('covered-book');
+  final partiallyCoveredBooks = results.multiOption('partially-covered-book');
+  if (coveragePath != null) {
+    if (coveredBooks.isNotEmpty || partiallyCoveredBooks.isNotEmpty) {
+      throw ArgumentError(
+        '--coverage-file cannot be combined with --covered-book or '
+        '--partially-covered-book.',
+      );
+    }
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(await File(coveragePath).readAsString());
+    } on FormatException catch (error) {
+      throw FormatException(
+        'invalid editorial coverage JSON: ${error.message}',
+      );
+    }
+    if (decoded is! Map) {
+      throw const FormatException('editorial coverage JSON must be an object');
+    }
+    return EditorialCoverage.fromJson(Map<String, Object?>.from(decoded));
+  }
+
+  final books = <BookCoverage>[];
+  for (final value in coveredBooks) {
+    books.add(
+      BookCoverage(
+        book: _parseBookOption(value),
+        status: CoverageStatus.covered,
+      ),
+    );
+  }
+  for (final value in partiallyCoveredBooks) {
+    books.add(
+      BookCoverage(
+        book: _parseBookOption(value),
+        status: CoverageStatus.partiallyCovered,
+      ),
+    );
+  }
+  return EditorialCoverage(books: books);
+}
+
+BibleBookEnum _parseBookOption(String value) {
+  try {
+    return BibleBookEnum.fromStr(value);
+  } on ParseBibleBookError {
+    throw ArgumentError.value(
+      value,
+      'coverage book',
+      'must be a Bible book abbreviation such as mt, mk, lk, or jo',
+    );
+  }
+}
+
+String? _nonBlankOption(ArgResults results, String name) {
+  final value = results.option(name);
+  return value == null || value.trim().isEmpty ? null : value;
+}
+
 Future<void> _runInspect(ArgResults results) async {
   if (results.flag('help')) {
     _printCommandUsage('inspect');
@@ -253,6 +456,95 @@ Future<void> _runInspect(ArgResults results) async {
   }
 }
 
+Future<void> _runExport(ArgResults results) async {
+  if (results.flag('help')) {
+    _printCommandUsage('export');
+    return;
+  }
+  final report = await RuntimeArtifact.export(
+    sourceDirectory: Directory(results.option('data')!),
+    outputDirectory: Directory(results.option('output')!),
+  );
+  stdout.writeln(
+    'Exported ${report.bundle.datasetId} ${report.bundle.contentVersion} '
+    '(${report.bundle.languageCode}) with ${report.files.length} verified '
+    'payload files to ${report.directory.absolute.path}.',
+  );
+}
+
+Future<void> _runVerify(ArgResults results) async {
+  if (results.flag('help')) {
+    _printCommandUsage('verify');
+    return;
+  }
+  final report = await RuntimeArtifact.verify(
+    Directory(results.option('runtime')!),
+  );
+  stdout.writeln(
+    'Verified ${report.bundle.datasetId} ${report.bundle.contentVersion} '
+    '(${report.bundle.languageCode}): ${report.files.length} payload files.',
+  );
+}
+
+Future<void> _runLint(ArgResults results) async {
+  if (results.flag('help')) {
+    _printCommandUsage('lint');
+    return;
+  }
+  final dataDirectory = Directory(results.option('data')!);
+  final bundleFile = File(
+    '${dataDirectory.path}${Platform.pathSeparator}encyclopedia.bundle.json',
+  );
+  final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+    await bundleFile.readAsBytes(),
+  );
+  final report = ContentLinter(
+    thresholds: ContentQualityThresholds(
+      minimumEntryCount: _nonNegativeIntOption(results, 'minimum-entries'),
+      minimumDescriptionRatio: _ratioOption(results, 'minimum-descriptions'),
+      minimumReferenceRatio: _ratioOption(results, 'minimum-references'),
+      requireDeclaredCoverage: results.flag('require-coverage'),
+    ),
+  ).lint(bundle);
+
+  stdout.writeln(
+    'Content quality: ${report.entriesWithDescriptions}/${report.entryCount} '
+    'descriptions, ${report.entriesWithReferences}/${report.entryCount} '
+    'entries with references.',
+  );
+  if (report.isClean) {
+    stdout.writeln('Content lint passed.');
+    return;
+  }
+  stderr.writeln('Content lint failed with ${report.issues.length} issue(s):');
+  for (final issue in report.issues) {
+    stderr.writeln('  - $issue');
+  }
+  exitCode = 65;
+}
+
+double _ratioOption(ArgResults results, String name) {
+  final source = results.option(name)!;
+  final value = double.tryParse(source);
+  if (value == null || !value.isFinite || value < 0 || value > 1) {
+    throw ArgumentError.value(
+      source,
+      name,
+      'must be a number from 0 through 1',
+    );
+  }
+  return value;
+}
+
+int _nonNegativeIntOption(ArgResults results, String name) {
+  final source = results.option(name)!;
+  final value = int.tryParse(source);
+  if (value == null || value < 0) {
+    throw ArgumentError.value(source, name, 'must be a non-negative integer');
+  }
+  return value;
+}
+
 void _printUsage(ArgParser parser, {StringSink? sink}) {
   final output = sink ?? stdout;
   output.writeln('Bible Pedia importer and data inspector');
@@ -262,6 +554,11 @@ void _printUsage(ArgParser parser, {StringSink? sink}) {
   output.writeln('Commands:');
   output.writeln('  import   Convert an Obsidian vault to JSON.');
   output.writeln('  inspect  Load generated JSON into Dart objects.');
+  output.writeln('  export   Build a self-contained, hashed runtime artifact.');
+  output.writeln(
+    '  verify   Verify a runtime artifact and every payload hash.',
+  );
+  output.writeln('  lint     Enforce release-blocking content quality rules.');
   output.writeln();
   output.writeln(parser.usage);
 }

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/barabbas",
+  "legacyIds": [],
   "title": "Barabbas",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:17",
@@ -33,7 +36,8 @@
             "verse": 17
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:20",
@@ -47,7 +51,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:21",
@@ -61,7 +66,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:26",
@@ -75,7 +81,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:7",
@@ -89,7 +96,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:11",
@@ -103,7 +111,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:15",
@@ -117,7 +126,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:18",
@@ -131,7 +141,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:19",
@@ -145,7 +156,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

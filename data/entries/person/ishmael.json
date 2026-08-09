@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/ishmael",
+  "legacyIds": [],
   "title": "Ishmael",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],

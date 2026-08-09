@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/noah",
+  "legacyIds": [],
   "title": "Noah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Shem](entry://person/shem)\nSon of [Lamech](entry://person/lamech)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 24:38",
@@ -33,7 +36,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:36",
@@ -47,7 +51,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 17:26",
@@ -61,7 +66,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 17:27",
@@ -75,7 +81,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

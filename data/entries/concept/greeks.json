@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/greeks",
+  "legacyIds": [],
   "title": "Greeks",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

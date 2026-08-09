@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jonah",
+  "legacyIds": [],
   "title": "Jonah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "the [Prophet](entry://concept/prophet)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:40",
@@ -33,7 +36,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:41",
@@ -47,7 +51,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 16:4",
@@ -61,7 +66,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 11:29",
@@ -75,7 +81,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 11:30",
@@ -89,7 +96,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 11:32",
@@ -103,7 +111,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

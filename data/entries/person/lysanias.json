@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/lysanias",
+  "legacyIds": [],
   "title": "Lysanias",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "tetrarch of [Abilene](entry://location/abilene)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

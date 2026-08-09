@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/mahalalel",
+  "legacyIds": [],
   "title": "Mahalalel",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Jared](entry://person/jared)\nSon of [Kenan](entry://person/kenan)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

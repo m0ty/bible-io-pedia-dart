@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/gennesaret",
+  "legacyIds": [],
   "title": "Gennesaret",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [
     "Sea of Galilee"
@@ -21,7 +23,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 6:53",
@@ -35,7 +38,8 @@
             "verse": 53
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:1",
@@ -49,7 +53,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

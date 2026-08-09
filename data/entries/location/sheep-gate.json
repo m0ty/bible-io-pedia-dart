@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/sheep-gate",
+  "legacyIds": [],
   "title": "Sheep Gate",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "one of the games of [Jerusalem](entry://location/jerusalem)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

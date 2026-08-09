@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/sychar",
+  "legacyIds": [],
   "title": "Sychar",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "town in [Samaria](entry://location/samaria)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

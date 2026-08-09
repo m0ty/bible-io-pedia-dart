@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/cainan",
+  "legacyIds": [],
   "title": "Cainan",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Shelah](entry://person/shelah)\nSon of [Arphaxad](entry://person/arphaxad)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

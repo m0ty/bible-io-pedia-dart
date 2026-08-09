@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/angel",
+  "legacyIds": [],
   "title": "Angel",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "Messenger of God",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:24",
@@ -33,7 +36,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:13",
@@ -47,7 +51,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:19",
@@ -61,7 +66,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:6",
@@ -75,7 +81,8 @@
             "verse": 6
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:11",
@@ -89,7 +96,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 13:39",
@@ -103,7 +111,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 13:41",
@@ -117,7 +126,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 13:49",
@@ -131,7 +141,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 16:27",
@@ -145,7 +156,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 18:10",
@@ -159,7 +171,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 22:30",
@@ -173,7 +186,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 24:31",
@@ -187,7 +201,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 24:36",
@@ -201,7 +216,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 25:31",
@@ -215,7 +231,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 25:41",
@@ -229,7 +246,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:53",
@@ -243,7 +261,8 @@
             "verse": 53
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 28:2",
@@ -257,7 +276,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 28:5",
@@ -271,7 +291,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:13",
@@ -285,7 +306,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 8:38",
@@ -299,7 +321,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 12:25",
@@ -313,7 +336,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 13:27",
@@ -327,7 +351,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 13:32",
@@ -341,7 +366,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:11",
@@ -355,7 +381,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:13",
@@ -369,7 +396,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:18",
@@ -383,7 +411,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:19",
@@ -397,7 +426,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:26",
@@ -411,7 +441,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:28",
@@ -425,7 +456,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:30",
@@ -439,7 +471,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:34",
@@ -453,7 +486,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:35",
@@ -467,7 +501,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:38",
@@ -481,7 +516,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:9",
@@ -495,7 +531,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:10",
@@ -509,7 +546,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:13",
@@ -523,7 +561,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:15",
@@ -537,7 +576,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:21",
@@ -551,7 +591,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 4:10",
@@ -565,7 +606,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 9:26",
@@ -579,7 +621,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 12:8",
@@ -593,7 +636,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 12:9",
@@ -607,7 +651,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 15:10",
@@ -621,7 +666,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:22",
@@ -635,7 +681,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 20:36",
@@ -649,7 +696,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:43",
@@ -663,7 +711,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 24:23",
@@ -677,7 +726,8 @@
             "verse": 23
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:51",
@@ -691,7 +741,8 @@
             "verse": 51
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

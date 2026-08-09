@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/galilee",
+  "legacyIds": [],
   "title": "Galilee",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 3:13",
@@ -33,7 +36,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:12",
@@ -47,7 +51,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:15",
@@ -61,7 +66,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:18",
@@ -75,7 +81,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:23",
@@ -89,7 +96,8 @@
             "verse": 23
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 4:25",
@@ -103,7 +111,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 11:1",
@@ -117,7 +126,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 15:29",
@@ -131,7 +141,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 17:22",
@@ -145,7 +156,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 19:1",
@@ -159,7 +171,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 21:11",
@@ -173,7 +186,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:32",
@@ -187,7 +201,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:69",
@@ -201,7 +216,8 @@
             "verse": 69
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:55",
@@ -215,7 +231,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 28:7",
@@ -229,7 +246,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 28:10",
@@ -243,7 +261,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 28:16",
@@ -257,7 +276,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:9",
@@ -271,7 +291,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:14",
@@ -285,7 +306,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:28",
@@ -299,7 +321,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:39",
@@ -313,7 +336,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:7",
@@ -327,7 +351,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 6:21",
@@ -341,7 +366,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 9:30",
@@ -355,7 +381,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:28",
@@ -369,7 +396,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:70",
@@ -383,7 +411,8 @@
             "verse": 70
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:41",
@@ -397,7 +426,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 16:7",
@@ -411,7 +441,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:26",
@@ -425,7 +456,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:4",
@@ -439,7 +471,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:39",
@@ -453,7 +486,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:1",
@@ -467,7 +501,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 4:14",
@@ -481,7 +516,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 4:31",
@@ -495,7 +531,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:17",
@@ -509,7 +546,8 @@
             "verse": 17
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:26",
@@ -523,7 +561,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 13:1",
@@ -537,7 +576,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 13:2",
@@ -551,7 +591,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 17:11",
@@ -565,7 +606,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:59",
@@ -579,7 +621,8 @@
             "verse": 59
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:5",
@@ -593,7 +636,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:6",
@@ -607,7 +651,8 @@
             "verse": 6
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:49",
@@ -621,7 +666,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:55",
@@ -635,7 +681,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 24:6",
@@ -649,7 +696,8 @@
             "verse": 6
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:43",
@@ -663,7 +711,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 2:1",
@@ -677,7 +726,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 2:11",
@@ -691,7 +741,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:3",
@@ -705,7 +756,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:43",
@@ -719,7 +771,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:45",
@@ -733,7 +786,8 @@
             "verse": 45
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:46",
@@ -747,7 +801,8 @@
             "verse": 46
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:47",
@@ -761,7 +816,8 @@
             "verse": 47
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 4:54",
@@ -775,7 +831,8 @@
             "verse": 54
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 7:1",
@@ -789,7 +846,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 7:3",
@@ -803,7 +861,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 7:9",
@@ -817,7 +876,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 7:41",
@@ -831,7 +891,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 7:52",
@@ -845,7 +906,8 @@
             "verse": 52
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/abraham",
+  "legacyIds": [],
   "title": "Abraham",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Abraham was son of [Terah](entry://person/terah) (תֶּרַח)\nAbraham had **at least 8 sons** mentioned by name:\n#### **1) By Sarah (his wife)**\n\n- [Isaac](entry://person/isaac) (יִצְחָק) — the main “covenant” son in Genesis.\n\n#### **2) By Hagar (Sarah’s servant)**\n\n- [Ishmael](entry://person/ishmael) (יִשְׁמָעֵאל)\n\n#### **3) By Keturah (later wife/concubine after Sarah)**\n\nGenesis 25 lists 6 sons:\n\n- **Zimran**\n- **Jokshan**\n- **Medan**\n- **Midian**\n- **Ishbak**\n- **Shuah**",
   "aliases": [
     "Abram"
@@ -21,7 +23,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:2",
@@ -35,7 +38,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:17",
@@ -49,7 +53,8 @@
             "verse": 17
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 3:9",
@@ -63,7 +68,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 8:11",
@@ -77,7 +83,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 22:32",
@@ -91,7 +98,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 12:26",
@@ -105,7 +113,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:55",
@@ -119,7 +128,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:73",
@@ -133,7 +143,8 @@
             "verse": 73
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:8",
@@ -147,7 +158,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:34",
@@ -161,7 +173,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 13:16",
@@ -175,7 +188,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 13:28",
@@ -189,7 +203,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:22",
@@ -203,7 +218,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:23",
@@ -217,7 +233,8 @@
             "verse": 23
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:24",
@@ -231,7 +248,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:25",
@@ -245,7 +263,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:29",
@@ -259,7 +278,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 16:30",
@@ -273,7 +293,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:9",
@@ -287,7 +308,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 20:37",
@@ -301,7 +323,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:33",
@@ -315,7 +338,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:37",
@@ -329,7 +353,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:39",
@@ -343,7 +368,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:40",
@@ -357,7 +383,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:52",
@@ -371,7 +398,8 @@
             "verse": 52
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:53",
@@ -385,7 +413,8 @@
             "verse": 53
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:56",
@@ -399,7 +428,8 @@
             "verse": 56
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:57",
@@ -413,7 +443,8 @@
             "verse": 57
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 8:58",
@@ -427,7 +458,8 @@
             "verse": 58
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

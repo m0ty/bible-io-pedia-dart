@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jannai",
+  "legacyIds": [],
   "title": "Jannai",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Melki - Son of Jannai](entry://person/melki-son-of-jannai)\nSon of [Joseph - son of Mattathias](entry://person/joseph-son-of-mattathias)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

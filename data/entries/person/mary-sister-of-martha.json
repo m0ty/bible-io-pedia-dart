@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/mary-sister-of-martha",
+  "legacyIds": [],
   "title": "Mary - sister of Martha",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "sister of [Martha - sister of Mary](entry://person/martha-sister-of-mary)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 10:42",
@@ -33,7 +36,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

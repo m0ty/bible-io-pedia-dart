@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/melki-son-of-jannai",
+  "legacyIds": [],
   "title": "Melki - Son of Jannai",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Levi - son of Melki](entry://person/levi-son-of-melki)\nSon of [Jannai](entry://person/jannai)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

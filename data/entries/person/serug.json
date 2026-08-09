@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/serug",
+  "legacyIds": [],
   "title": "Serug",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Nahor](entry://person/nahor)\nSon of [Reu](entry://person/reu)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

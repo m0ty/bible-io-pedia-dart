@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/aaron",
+  "legacyIds": [],
   "title": "Aaron",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Brother of [Moses](entry://person/moses)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

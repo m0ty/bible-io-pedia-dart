@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/immanuel",
+  "legacyIds": [],
   "title": "Immanuel",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 23
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

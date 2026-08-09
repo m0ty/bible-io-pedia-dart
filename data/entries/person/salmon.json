@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/salmon",
+  "legacyIds": [],
   "title": "Salmon",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Boaz](entry://person/boaz)\nSon of [Nahshon](entry://person/nahshon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:5",
@@ -33,7 +36,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:32",
@@ -47,7 +51,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/elisha",
+  "legacyIds": [],
   "title": "Elisha",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "A [Prophet](entry://concept/prophet)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

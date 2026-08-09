@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/simon-brother-of-jesus",
+  "legacyIds": [],
   "title": "Simon - brother of Jesus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 6:3",
@@ -33,7 +36,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:19",
@@ -47,7 +51,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:20",
@@ -61,7 +66,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:21",
@@ -75,7 +81,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

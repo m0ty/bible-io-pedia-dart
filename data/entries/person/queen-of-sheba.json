@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/queen-of-sheba",
+  "legacyIds": [],
   "title": "Queen of Sheba",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [
     "Queen of South"
@@ -21,7 +23,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 11:31",
@@ -35,7 +38,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

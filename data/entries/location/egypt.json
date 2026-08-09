@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/egypt",
+  "legacyIds": [],
   "title": "Egypt",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:14",
@@ -33,7 +36,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:15",
@@ -47,7 +51,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:19",
@@ -61,7 +66,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

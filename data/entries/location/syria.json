@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/syria",
+  "legacyIds": [],
   "title": "Syria",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:2",
@@ -33,7 +36,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

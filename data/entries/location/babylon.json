@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/babylon",
+  "legacyIds": [],
   "title": "Babylon",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:12",
@@ -33,7 +36,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

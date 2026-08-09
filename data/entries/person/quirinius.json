@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/quirinius",
+  "legacyIds": [],
   "title": "Quirinius",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

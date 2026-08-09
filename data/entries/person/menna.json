@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/menna",
+  "legacyIds": [],
   "title": "Menna",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Melea](entry://person/melea)\nSon of [Mattatha](entry://person/mattatha)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

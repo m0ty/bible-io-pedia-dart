@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/manna",
+  "legacyIds": [],
   "title": "Manna",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 6:58",
@@ -33,7 +36,8 @@
             "verse": 58
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/tiberias",
+  "legacyIds": [],
   "title": "Tiberias",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 23
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

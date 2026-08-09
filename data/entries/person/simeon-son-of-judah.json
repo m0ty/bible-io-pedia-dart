@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/simeon-son-of-judah",
+  "legacyIds": [],
   "title": "Simeon - son of Judah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Levi - son of Simeon](entry://person/levi-son-of-simeon)\nSon of [Judah - son of Joseph](entry://person/judah-son-of-joseph)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

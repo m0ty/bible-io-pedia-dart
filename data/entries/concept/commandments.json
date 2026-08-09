@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "concept/commandments",
+  "legacyIds": [],
   "title": "Commandments",
   "type": "concept",
-  "descriptionMarkdown": "#TODO check until Mark 12:28",
+  "categoryId": "concept",
+  "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
   "bibleReferences": [
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 12:31",
@@ -33,7 +36,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

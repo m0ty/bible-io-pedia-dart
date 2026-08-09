@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/annas",
+  "legacyIds": [],
   "title": "Annas",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "a [High priest](entry://concept/high-priest)]",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

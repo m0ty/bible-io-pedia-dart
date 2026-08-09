@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "concept/gospel",
+  "legacyIds": [],
   "title": "Gospel",
   "type": "concept",
-  "descriptionMarkdown": "#TODO - check up until Mark 8:34\nthe good news",
+  "categoryId": "concept",
+  "descriptionMarkdown": "The good news.",
   "aliases": [],
   "images": [],
   "bibleReferences": [
@@ -19,7 +21,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 10:29",
@@ -33,7 +36,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 13:10",
@@ -47,7 +51,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:9",
@@ -61,7 +66,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 16:15",
@@ -75,7 +81,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

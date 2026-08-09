@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/church",
+  "legacyIds": [],
   "title": "Church",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 17
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/noah-s-arc",
-  "title": "Noah's Arc",
+  "legacyIds": [],
+  "title": "Noah's Ark",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

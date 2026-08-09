@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/judas-iscariot-apostle",
+  "legacyIds": [],
   "title": "Judas Iscariot - Apostle",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)\nSon of [Simon Iscariot](entry://person/simon-iscariot)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:14",
@@ -33,7 +36,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:16",
@@ -47,7 +51,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:25",
@@ -61,7 +66,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:47",
@@ -75,7 +81,8 @@
             "verse": 47
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:49",
@@ -89,7 +96,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:3",
@@ -103,7 +111,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:5",
@@ -117,7 +126,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:19",
@@ -131,7 +141,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:10",
@@ -145,7 +156,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:43",
@@ -159,7 +171,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:45",
@@ -173,7 +186,8 @@
             "verse": 45
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 6:16",
@@ -187,7 +201,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:3",
@@ -201,7 +216,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:4",
@@ -215,7 +231,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:47",
@@ -229,7 +246,8 @@
             "verse": 47
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 22:48",
@@ -243,7 +261,8 @@
             "verse": 48
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 6:71",
@@ -257,7 +276,8 @@
             "verse": 71
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

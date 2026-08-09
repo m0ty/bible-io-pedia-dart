@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/nahum",
+  "legacyIds": [],
   "title": "Nahum",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Amos](entry://person/amos)\nSon of [Esli](entry://person/esli)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

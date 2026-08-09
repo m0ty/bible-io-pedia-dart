@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/peleg",
+  "legacyIds": [],
   "title": "Peleg",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Reu](entry://person/reu)\nSon of [Eber](entry://person/eber)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

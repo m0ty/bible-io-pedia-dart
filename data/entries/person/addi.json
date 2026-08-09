@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/addi",
+  "legacyIds": [],
   "title": "Addi",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Melki - Son of Addi](entry://person/melki-son-of-addi)\nSon of [Cosam](entry://person/cosam)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

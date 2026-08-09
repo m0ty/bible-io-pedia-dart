@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joseph-son-of-jonam",
+  "legacyIds": [],
   "title": "Joseph - son of Jonam",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Judah - son of Joseph](entry://person/judah-son-of-joseph)\nSon of [Jonam](entry://person/jonam)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

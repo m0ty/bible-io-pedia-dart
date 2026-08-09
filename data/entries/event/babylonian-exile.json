@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "event/babylonian-exile",
+  "legacyIds": [],
   "title": "Babylonian exile",
   "type": "event",
+  "categoryId": "event",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 17
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

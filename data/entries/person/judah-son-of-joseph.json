@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/judah-son-of-joseph",
+  "legacyIds": [],
   "title": "Judah - son of Joseph",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Simeon - son of Judah](entry://person/simeon-son-of-judah)\nSon of [Joseph - son of Jonam](entry://person/joseph-son-of-jonam)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

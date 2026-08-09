@@ -1,3 +1,5 @@
+import 'encyclopedia_errors.dart';
+
 List<T> immutableList<T>(Iterable<T> values) =>
     List<T>.unmodifiable(List<T>.of(values));
 
@@ -116,6 +118,8 @@ List<T> readObjectList<T>(
 T withFormatContext<T>(String context, T Function() callback) {
   try {
     return callback();
+  } on EncyclopediaLoadException {
+    rethrow;
   } on FormatException catch (error) {
     throw FormatException('$context: ${error.message}');
   }

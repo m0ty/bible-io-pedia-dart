@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bible_io_references/bible_io_references.dart';
@@ -8,11 +9,20 @@ import 'package:test/test.dart';
 void main() {
   test('checked-in bundle matches the per-entry repository', () async {
     final dataDirectory = Directory(p.join(Directory.current.path, 'data'));
-    final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
-      await File(
-        p.join(dataDirectory.path, 'encyclopedia.bundle.json'),
-      ).readAsBytes(),
-    );
+    final bundleBytes = await File(
+      p.join(dataDirectory.path, 'encyclopedia.bundle.json'),
+    ).readAsBytes();
+    final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(bundleBytes);
+    final rawBundle = jsonDecode(utf8.decode(bundleBytes)) as Map;
+    final rawBundleEntries = rawBundle['entries'] as List;
+    final rawManifest =
+        jsonDecode(
+              await File(
+                p.join(dataDirectory.path, 'manifest.json'),
+              ).readAsString(),
+            )
+            as Map;
+    final rawManifestEntries = rawManifest['entries'] as List;
     final repository = await JsonEncyclopediaRepository.fromDirectory(
       dataDirectory,
     ).load();
@@ -20,6 +30,33 @@ void main() {
     expect(bundle.languageCode, 'en');
     expect(bundle.contentVersion, '1.0.0');
     expect(bundle.length, repository.length);
+    expect(
+      rawBundleEntries.every(
+        (value) =>
+            (value as Map).containsKey('legacyIds') &&
+            value.containsKey('categoryId') &&
+            (value['bibleReferences'] as List).every(
+              (citation) => (citation as Map).containsKey('role'),
+            ),
+      ),
+      isTrue,
+    );
+    expect(
+      rawManifestEntries.every(
+        (value) =>
+            (value as Map).containsKey('legacyIds') &&
+            value.containsKey('categoryId'),
+      ),
+      isTrue,
+    );
+    expect(
+      bundle.entries.map((entry) => entry.id),
+      orderedEquals(repository.entries.map((entry) => entry.id)),
+    );
+    expect(
+      bundle.entries.map((entry) => entry.id),
+      orderedEquals(bundle.entries.map((entry) => entry.id).toList()..sort()),
+    );
     for (final entry in bundle.entries) {
       expect(repository.entryById(entry.id), entry, reason: entry.id);
     }

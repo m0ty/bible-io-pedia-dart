@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/eliezer",
+  "legacyIds": [],
   "title": "Eliezer",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Joshua](entry://person/joshua)\nSon of [Jorim](entry://person/jorim)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

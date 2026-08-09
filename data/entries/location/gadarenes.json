@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/gadarenes",
+  "legacyIds": [],
   "title": "Gadarenes",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/boaz",
+  "legacyIds": [],
   "title": "Boaz",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Obed](entry://person/obed)\nSon of [Salmon](entry://person/salmon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:32",
@@ -33,7 +36,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

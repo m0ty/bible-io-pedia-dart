@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/terah",
+  "legacyIds": [],
   "title": "Terah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Abraham](entry://person/abraham)\nSon of [Nahor](entry://person/nahor)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

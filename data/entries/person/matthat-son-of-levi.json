@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/matthat-son-of-levi",
+  "legacyIds": [],
   "title": "Matthat - Son of Levi",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Heli](entry://person/heli)\nSon of [Levi - son of Melki](entry://person/levi-son-of-melki)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

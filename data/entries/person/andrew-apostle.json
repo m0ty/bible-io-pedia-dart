@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/andrew-apostle",
+  "legacyIds": [],
   "title": "Andrew - Apostle",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)\nBrother of [Peter Simon - Apostle](entry://person/peter-simon-apostle)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 10:2",
@@ -33,7 +36,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:16",
@@ -47,7 +51,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:29",
@@ -61,7 +66,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:18",
@@ -75,7 +81,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 13:3",
@@ -89,7 +96,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 6:14",
@@ -103,7 +111,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:40",
@@ -117,7 +126,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:41",
@@ -131,7 +141,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 1:44",
@@ -145,7 +156,8 @@
             "verse": 44
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 6:8",
@@ -159,7 +171,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

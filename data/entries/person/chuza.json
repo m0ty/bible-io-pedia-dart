@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/chuza",
+  "legacyIds": [],
   "title": "Chuza",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Husband of [Joanna](entry://person/joanna)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

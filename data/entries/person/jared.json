@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jared",
+  "legacyIds": [],
   "title": "Jared",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Enoch](entry://person/enoch)\nSon of [Mahalalel](entry://person/mahalalel)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

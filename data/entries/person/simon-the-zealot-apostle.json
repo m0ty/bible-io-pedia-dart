@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/simon-the-zealot-apostle",
+  "legacyIds": [],
   "title": "Simon the Zealot - Apostle",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:18",
@@ -33,7 +36,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 6:15",
@@ -47,7 +51,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

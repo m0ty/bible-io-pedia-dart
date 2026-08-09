@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/naaman",
+  "legacyIds": [],
   "title": "Naaman",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "The [Syria](entry://location/syria)n\nWas healed of [Leprosy](entry://concept/leprosy) by [Elisha](entry://person/elisha)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

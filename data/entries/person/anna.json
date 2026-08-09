@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/anna",
+  "legacyIds": [],
   "title": "Anna",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "a [Prophet](entry://concept/prophet)ess",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

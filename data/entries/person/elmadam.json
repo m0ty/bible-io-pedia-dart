@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/elmadam",
+  "legacyIds": [],
   "title": "Elmadam",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Cosam](entry://person/cosam)\nSon of [Er](entry://person/er)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

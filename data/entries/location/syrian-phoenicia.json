@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/syrian-phoenicia",
+  "legacyIds": [],
   "title": "Syrian Phoenicia",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

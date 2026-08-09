@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joseph-of-arimathea",
+  "legacyIds": [],
   "title": "Joseph of Arimathea",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "owner of the tomb\na member of the Council\ncame from [Arimathea](entry://location/arimathea)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 57
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 27:59",
@@ -33,7 +36,8 @@
             "verse": 59
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:43",
@@ -47,7 +51,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:45",
@@ -61,7 +66,8 @@
             "verse": 45
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:46",
@@ -75,7 +81,8 @@
             "verse": 46
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:50",
@@ -89,7 +96,8 @@
             "verse": 50
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:55",
@@ -103,7 +111,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

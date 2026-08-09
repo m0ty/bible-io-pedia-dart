@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/rufus-son-of-simon",
+  "legacyIds": [],
   "title": "Rufus son of Simon",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Son of [Simon from Cyrene](entry://person/simon-from-cyrene)\nBrother of [Alexander son of Simon](entry://person/alexander-son-of-simon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

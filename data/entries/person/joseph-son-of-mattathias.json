@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joseph-son-of-mattathias",
+  "legacyIds": [],
   "title": "Joseph - son of Mattathias",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Jannai](entry://person/jannai)\nSon of [Mattathias - Son of Amos](entry://person/mattathias-son-of-amos)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

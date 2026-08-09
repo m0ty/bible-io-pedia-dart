@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joanna",
+  "legacyIds": [],
   "title": "Joanna",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Wife of [Chuza](entry://person/chuza)\nManager of [Herod Antipas](entry://person/herod-antipas)'s household",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 24:10",
@@ -33,7 +36,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

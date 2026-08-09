@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/mary-mother-of-jesus",
+  "legacyIds": [],
   "title": "Mary - Mother of Jesus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Wife of [Joseph](entry://person/joseph)\nMother of [Jesus Christ](entry://person/jesus-christ)\nAlso mother of [James - brother of Jesus](entry://person/james-brother-of-jesus), [Joseph - brother of Jesus](entry://person/joseph-brother-of-jesus), [Judas - brother of Jesus](entry://person/judas-brother-of-jesus) and [Simon - brother of Jesus](entry://person/simon-brother-of-jesus)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:18",
@@ -33,7 +36,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:20",
@@ -47,7 +51,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:24",
@@ -61,7 +66,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 2:11",
@@ -75,7 +81,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:46",
@@ -89,7 +96,8 @@
             "verse": 46
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:47",
@@ -103,7 +111,8 @@
             "verse": 47
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:48",
@@ -117,7 +126,8 @@
             "verse": 48
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:49",
@@ -131,7 +141,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 12:50",
@@ -145,7 +156,8 @@
             "verse": 50
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 13:55",
@@ -159,7 +171,8 @@
             "verse": 55
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:31",
@@ -173,7 +186,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:32",
@@ -187,7 +201,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:33",
@@ -201,7 +216,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 6:3",
@@ -215,7 +231,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:27",
@@ -229,7 +246,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:29",
@@ -243,7 +261,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:30",
@@ -257,7 +276,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:34",
@@ -271,7 +291,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:38",
@@ -285,7 +306,8 @@
             "verse": 38
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:39",
@@ -299,7 +321,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:41",
@@ -313,7 +336,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:46",
@@ -327,7 +351,8 @@
             "verse": 46
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:56",
@@ -341,7 +366,8 @@
             "verse": 56
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:5",
@@ -355,7 +381,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:16",
@@ -369,7 +396,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:19",
@@ -383,7 +411,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:22",
@@ -397,7 +426,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:34",
@@ -411,7 +441,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:39",
@@ -425,7 +456,8 @@
             "verse": 39
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:19",
@@ -439,7 +471,8 @@
             "verse": 19
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:20",
@@ -453,7 +486,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:21",
@@ -467,7 +501,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 2:1",
@@ -481,7 +516,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 2:3",
@@ -495,7 +531,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 2:12",
@@ -509,7 +546,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

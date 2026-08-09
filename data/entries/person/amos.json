@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/amos",
+  "legacyIds": [],
   "title": "Amos",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Mattathias - Son of Amos](entry://person/mattathias-son-of-amos)\nSon of [Nahum](entry://person/nahum)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

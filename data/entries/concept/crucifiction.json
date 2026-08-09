@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/crucifiction",
-  "title": "Crucifiction",
+  "legacyIds": [],
+  "title": "Crucifixion",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 24:20",
@@ -33,7 +36,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/shem",
+  "legacyIds": [],
   "title": "Shem",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Arphaxad](entry://person/arphaxad)\nSon of [Noah](entry://person/noah)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 36
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

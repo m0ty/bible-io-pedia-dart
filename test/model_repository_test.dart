@@ -7,6 +7,28 @@ import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 void main() {
+  group('PediaEntryId', () {
+    test('accepts canonical URL-safe IDs and has value semantics', () {
+      expect(PediaEntryId('person/paul'), PediaEntryId('person/paul'));
+      expect(PediaEntryId('12-tribes').toJson(), '12-tribes');
+      expect(PediaEntryId.isValid('event/resurrection-2'), isTrue);
+    });
+
+    test('rejects non-canonical IDs', () {
+      for (final id in [
+        '',
+        'Person/paul',
+        'person paul',
+        'person//paul',
+        'person/-paul',
+        'person/paul-',
+        'person/paul_1',
+      ]) {
+        expect(() => PediaEntryId(id), throwsArgumentError, reason: id);
+      }
+    });
+  });
+
   group('BibleCitation', () {
     test('preserves source text and Passage JSON', () {
       const sourceText = 'John 3:16,18-20';
@@ -34,25 +56,102 @@ void main() {
         ),
       );
     });
+
+    test('round-trips citation roles and defaults old JSON to mention', () {
+      final citation = BibleCitation(
+        sourceText: 'John 3:16',
+        passage: Passage.parse('John 3:16'),
+        role: CitationRole.keyPassage,
+      );
+
+      expect(BibleCitation.fromJson(citation.toJson()), citation);
+      final legacyJson = citation.toJson()..remove('role');
+      expect(BibleCitation.fromJson(legacyJson).role, CitationRole.mention);
+    });
+
+    test('reports invalid citation roles separately from passages', () {
+      final json = BibleCitation.parse('John 3:16').toJson()
+        ..['role'] = 'primary';
+
+      expect(
+        () => BibleCitation.fromJson(json),
+        throwsA(
+          isA<FormatException>()
+              .having(
+                (error) => error.message,
+                'message',
+                contains('"role" is invalid'),
+              )
+              .having(
+                (error) => error.message,
+                'message',
+                isNot(contains('"passage" is invalid')),
+              ),
+        ),
+      );
+    });
   });
 
   group('EncyclopediaEntry', () {
     test('round-trips complete JSON and defensively copies lists', () {
       final aliases = <String>['The Apostle'];
+      final legacyIds = <String>['person/saul-of-tarsus'];
       final images = <EncyclopediaImage>[
         EncyclopediaImage(source: 'images/paul.jpg', altText: 'Paul'),
       ];
-      final entry = _paulEntry(aliases: aliases, images: images);
+      final entry = _paulEntry(
+        aliases: aliases,
+        legacyIds: legacyIds,
+        images: images,
+        categoryId: 'apostles',
+      );
 
       aliases.add('mutated');
+      legacyIds.clear();
       images.clear();
       final restored = EncyclopediaEntry.fromJson(entry.toJson());
 
       expect(restored, entry);
+      expect(entry.pediaId, PediaEntryId('person-paul'));
+      expect(entry.legacyIds, ['person/saul-of-tarsus']);
+      expect(entry.categoryId, 'apostles');
       expect(entry.aliases, ['The Apostle']);
       expect(entry.images, hasLength(1));
+      expect(() => entry.legacyIds.clear(), throwsUnsupportedError);
       expect(() => entry.aliases.add('blocked'), throwsUnsupportedError);
       expect(() => entry.images.clear(), throwsUnsupportedError);
+    });
+
+    test('defaults category IDs and rejects malformed identity metadata', () {
+      expect(_paulEntry().categoryId, 'person');
+      final legacyJson = _paulEntry().toJson()
+        ..remove('legacyIds')
+        ..remove('categoryId');
+      final legacyEntry = EncyclopediaEntry.fromJson(legacyJson);
+      expect(legacyEntry.legacyIds, isEmpty);
+      expect(legacyEntry.categoryId, 'person');
+
+      expect(() => _paulEntry(id: 'Person/Paul'), throwsArgumentError);
+      expect(
+        () => _paulEntry(legacyIds: const ['person-paul']),
+        throwsArgumentError,
+      );
+      expect(
+        () => _paulEntry(categoryId: 'Church Leaders'),
+        throwsArgumentError,
+      );
+
+      final json = _paulEntry().toJson()..['id'] = 'person/Bad ID';
+      expect(
+        () => EncyclopediaEntry.fromJson(json),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('invalid encyclopedia entry'),
+          ),
+        ),
+      );
     });
 
     test('requires supported schema version and typed fields', () {
@@ -61,11 +160,9 @@ void main() {
       expect(
         () => EncyclopediaEntry.fromJson(json),
         throwsA(
-          isA<FormatException>().having(
-            (error) => error.message,
-            'message',
-            contains('unsupported "schemaVersion" 2'),
-          ),
+          isA<UnsupportedEncyclopediaSchemaException>()
+              .having((error) => error.artifact, 'artifact', 'entry')
+              .having((error) => error.actualVersion, 'actualVersion', 2),
         ),
       );
     });
@@ -147,6 +244,13 @@ void main() {
       expect(encyclopedia.search('APOSTLE'), [paul]);
       expect(encyclopedia.search('city'), [jerusalem]);
       expect(encyclopedia.search('  '), [paul, jerusalem]);
+      expect(encyclopedia.outgoingLinksFrom('person-paul'), [jerusalem]);
+      expect(encyclopedia.backlinksTo('location-jerusalem'), [paul]);
+      expect(encyclopedia.neighborsOf('person-paul'), [jerusalem]);
+      expect(
+        () => encyclopedia.backlinksTo('location-jerusalem').clear(),
+        throwsUnsupportedError,
+      );
       expect(
         () => encyclopedia.entriesOfType(EntryType.person).clear(),
         throwsUnsupportedError,
@@ -158,6 +262,64 @@ void main() {
         () => BibleEncyclopedia([_paulEntry(), _paulEntry()]),
         throwsArgumentError,
       );
+    });
+
+    test('resolves legacy IDs and rejects redirect collisions', () {
+      final paul = _paulEntry(
+        legacyIds: const ['person/saul-of-tarsus', 'Person_Paul'],
+      );
+      final encyclopedia = BibleEncyclopedia([paul]);
+
+      expect(encyclopedia.entryById('person/saul-of-tarsus'), same(paul));
+      expect(encyclopedia.entryById('Person_Paul'), same(paul));
+      expect(
+        () => BibleEncyclopedia([
+          paul,
+          EncyclopediaEntry(
+            id: 'person/saul-of-tarsus',
+            title: 'Conflicting entry',
+            type: EntryType.person,
+            descriptionMarkdown: '',
+            sourcePath: 'conflict.md',
+          ),
+        ]),
+        throwsA(
+          isA<ArgumentError>().having(
+            (error) => error.message,
+            'message',
+            contains('collides'),
+          ),
+        ),
+      );
+    });
+
+    test('resolves historical IDs used by structured links', () {
+      final target = _paulEntry(
+        legacyIds: const ['Person_Paul'],
+        relatedEntries: const [],
+      );
+      final source = EncyclopediaEntry(
+        id: 'concept/source',
+        title: 'Source',
+        type: EntryType.concept,
+        descriptionMarkdown: '',
+        relatedEntries: [
+          EntryLink(target: 'Paul', label: 'Paul', entryId: 'Person_Paul'),
+        ],
+        sourcePath: 'Concepts/Source.md',
+      );
+      final bundle = BibleEncyclopediaBundle(
+        languageCode: 'en',
+        contentVersion: 'test',
+        entries: [source, target],
+      );
+      final restored = BibleEncyclopediaBundle.fromJson(bundle.toJson());
+
+      expect(
+        restored.entries.first.relatedEntries.single.entryId,
+        'Person_Paul',
+      );
+      expect(restored.encyclopedia.entryById('Person_Paul'), target);
     });
   });
 
@@ -226,6 +388,43 @@ void main() {
         );
       },
     );
+
+    test('validates optional stable identity manifest metadata', () async {
+      final entry = _paulEntry(
+        legacyIds: const ['person/saul'],
+        relatedEntries: const [],
+        categoryId: 'apostles',
+      );
+      await File(
+        p.join(root.path, 'paul.json'),
+      ).writeAsString(jsonEncode(entry.toJson()));
+      await File(p.join(root.path, 'manifest.json')).writeAsString(
+        jsonEncode({
+          'schemaVersion': 1,
+          'entries': [
+            {
+              'id': entry.id,
+              'legacyIds': ['person/old-paul'],
+              'title': entry.title,
+              'type': entry.type.name,
+              'categoryId': 'people',
+              'path': 'paul.json',
+            },
+          ],
+        }),
+      );
+
+      await expectLater(
+        JsonEncyclopediaRepository(root.path).load(),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('manifest legacyIds'),
+          ),
+        ),
+      );
+    });
 
     test('rejects a structured link to an unknown entry ID', () async {
       final entry = _paulEntry();
@@ -304,13 +503,18 @@ void main() {
 }
 
 EncyclopediaEntry _paulEntry({
+  String id = 'person-paul',
   Iterable<String> aliases = const ['The Apostle'],
+  Iterable<String> legacyIds = const [],
   Iterable<EncyclopediaImage> images = const [],
   Iterable<EntryLink>? relatedEntries,
+  String? categoryId,
 }) => EncyclopediaEntry(
-  id: 'person-paul',
+  id: id,
+  legacyIds: legacyIds,
   title: 'Paul',
   type: EntryType.person,
+  categoryId: categoryId,
   descriptionMarkdown: 'An **apostle** to the nations.',
   aliases: aliases,
   images: images,

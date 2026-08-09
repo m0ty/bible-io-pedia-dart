@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "concept/disciple-s",
+  "legacyIds": [],
   "title": "Disciple(s)",
   "type": "concept",
-  "descriptionMarkdown": "#TODO - check up until Mark 8:34",
+  "categoryId": "concept",
+  "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
   "bibleReferences": [
@@ -19,7 +21,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 9:14",
@@ -33,7 +36,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 9:18",
@@ -47,7 +51,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 9:28",
@@ -61,7 +66,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 9:31",
@@ -75,7 +81,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

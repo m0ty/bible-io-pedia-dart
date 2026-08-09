@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/zerubbabel",
+  "legacyIds": [],
   "title": "Zerubbabel",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Rhesa](entry://person/rhesa)\nSon of [Shealtiel](entry://person/shealtiel)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 1:13",
@@ -33,7 +36,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:27",
@@ -47,7 +51,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

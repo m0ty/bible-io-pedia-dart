@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/melea",
+  "legacyIds": [],
   "title": "Melea",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Eliakim](entry://person/eliakim)\nSon of [Menna](entry://person/menna)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -4,9 +4,11 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import '../model/bible_encyclopedia.dart';
+import '../model/encyclopedia_errors.dart';
 import '../model/encyclopedia_entry.dart';
 import '../model/entry_type.dart';
 import '../model/model_support.dart';
+import '../model/pedia_entry_id.dart';
 
 /// Loads a generated encyclopedia from a manifest and per-entry JSON files.
 final class JsonEncyclopediaRepository {
@@ -19,6 +21,35 @@ final class JsonEncyclopediaRepository {
 
   /// Loads `manifest.json` and every entry path declared by it.
   Future<BibleEncyclopedia> load() async {
+    try {
+      return await _load();
+    } on EncyclopediaLoadException {
+      rethrow;
+    } on FormatException catch (error) {
+      throw InvalidEncyclopediaContentException(
+        error.message,
+        artifact: 'repository',
+        cause: error,
+        source: error.source,
+        offset: error.offset,
+      );
+    } on ArgumentError catch (error) {
+      throw InvalidEncyclopediaContentException(
+        'invalid encyclopedia repository: ${error.message}',
+        artifact: 'repository',
+        cause: error,
+      );
+    } on FileSystemException catch (error) {
+      throw EncyclopediaRepositoryException(
+        message: error.message,
+        operation: 'load',
+        path: error.path,
+        cause: error,
+      );
+    }
+  }
+
+  Future<BibleEncyclopedia> _load() async {
     final rootPath = p.normalize(p.absolute(rootDirectory.path));
     final canonicalRootPath = await _resolveCanonicalPath(
       rootDirectory,
@@ -41,9 +72,10 @@ final class JsonEncyclopediaRepository {
 
     final schemaVersion = readRequiredInt(manifest, 'schemaVersion');
     if (schemaVersion != EncyclopediaEntry.currentSchemaVersion) {
-      throw FormatException(
-        'unsupported manifest "schemaVersion" $schemaVersion; '
-        'expected ${EncyclopediaEntry.currentSchemaVersion}',
+      throw UnsupportedEncyclopediaSchemaException(
+        artifact: 'manifest',
+        actualVersion: schemaVersion,
+        supportedVersion: EncyclopediaEntry.currentSchemaVersion,
       );
     }
 
@@ -133,6 +165,8 @@ final class JsonEncyclopediaRepository {
     final EncyclopediaEntry entry;
     try {
       entry = EncyclopediaEntry.fromJson(json);
+    } on EncyclopediaLoadException {
+      rethrow;
     } on FormatException catch (error) {
       throw FormatException(
         'invalid entry file "${entryFile.path}": ${error.message}',
@@ -157,6 +191,20 @@ final class JsonEncyclopediaRepository {
         '"${entry.type.name}" for ID "${entry.id}"',
       );
     }
+    if (descriptor.legacyIds != null &&
+        !listValuesEqual(entry.legacyIds, descriptor.legacyIds!)) {
+      throw FormatException(
+        'manifest legacyIds ${descriptor.legacyIds} do not match entry '
+        'legacyIds ${entry.legacyIds} for ID "${entry.id}"',
+      );
+    }
+    if (descriptor.categoryId != null &&
+        entry.categoryId != descriptor.categoryId) {
+      throw FormatException(
+        'manifest categoryId "${descriptor.categoryId}" does not match entry '
+        'categoryId "${entry.categoryId}" for ID "${entry.id}"',
+      );
+    }
 
     return entry;
   }
@@ -168,7 +216,12 @@ final class JsonEncyclopediaRepository {
     try {
       return p.normalize(await entity.resolveSymbolicLinks());
     } on FileSystemException catch (error) {
-      throw FormatException('could not resolve $description: ${error.message}');
+      throw EncyclopediaRepositoryException(
+        message: 'could not resolve $description: ${error.message}',
+        operation: 'resolve',
+        path: entity.path,
+        cause: error,
+      );
     }
   }
 
@@ -192,20 +245,56 @@ final class JsonEncyclopediaRepository {
 final class _ManifestEntry {
   const _ManifestEntry({
     required this.id,
+    required this.legacyIds,
     required this.title,
     required this.type,
+    required this.categoryId,
     required this.path,
   });
 
-  factory _ManifestEntry.fromJson(Map<String, Object?> json) => _ManifestEntry(
-    id: readRequiredString(json, 'id'),
-    title: readRequiredString(json, 'title'),
-    type: EntryType.fromJson(json['type']),
-    path: readRequiredString(json, 'path'),
-  );
+  factory _ManifestEntry.fromJson(Map<String, Object?> json) {
+    final id = readRequiredString(json, 'id');
+    if (!PediaEntryId.isValid(id)) {
+      throw FormatException(
+        '"id" ${PediaEntryId.grammarDescription}; got "$id"',
+      );
+    }
+    final legacyIds = json.containsKey('legacyIds')
+        ? readStringList(json, 'legacyIds')
+        : null;
+    if (legacyIds != null) {
+      for (var index = 0; index < legacyIds.length; index++) {
+        if (!PediaEntryId.isValidLegacy(legacyIds[index])) {
+          throw FormatException(
+            '"legacyIds[$index]" ${PediaEntryId.legacyGrammarDescription}; '
+            'got "${legacyIds[index]}"',
+          );
+        }
+      }
+    }
+    final categoryId = json.containsKey('categoryId')
+        ? readRequiredString(json, 'categoryId')
+        : null;
+    if (categoryId != null && !PediaCategoryId.isValid(categoryId)) {
+      throw FormatException(
+        '"categoryId" ${PediaCategoryId.grammarDescription}; got '
+        '"$categoryId"',
+      );
+    }
+    return _ManifestEntry(
+      id: id,
+      legacyIds: legacyIds,
+      title: readRequiredString(json, 'title'),
+      type: EntryType.fromJson(json['type']),
+      categoryId: categoryId,
+      path: readRequiredString(json, 'path'),
+    );
+  }
 
   final String id;
+  final List<String>? legacyIds;
   final String title;
   final EntryType type;
+  final String? categoryId;
   final String path;
 }

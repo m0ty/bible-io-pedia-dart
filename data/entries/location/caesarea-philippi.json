@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/caesarea-philippi",
+  "legacyIds": [],
   "title": "Caesarea Philippi",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 8:27",
@@ -33,7 +36,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

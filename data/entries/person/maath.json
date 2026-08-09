@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/maath",
+  "legacyIds": [],
   "title": "Maath",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Naggai](entry://person/naggai)\nSon of [Mattathias - Son of Semein](entry://person/mattathias-son-of-semein)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

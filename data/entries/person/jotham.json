@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jotham",
+  "legacyIds": [],
   "title": "Jotham",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 9
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

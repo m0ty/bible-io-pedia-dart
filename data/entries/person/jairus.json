@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jairus",
+  "legacyIds": [],
   "title": "Jairus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Synagogue leader",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 5:35",
@@ -33,7 +36,8 @@
             "verse": 35
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:41",
@@ -47,7 +51,8 @@
             "verse": 41
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:49",
@@ -61,7 +66,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:50",
@@ -75,7 +81,8 @@
             "verse": 50
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:51",
@@ -89,7 +96,8 @@
             "verse": 51
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

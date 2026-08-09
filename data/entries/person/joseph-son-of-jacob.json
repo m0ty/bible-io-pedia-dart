@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joseph-son-of-jacob",
+  "legacyIds": [],
   "title": "Joseph - son of Jacob",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "son of [Jacob (Israel)](entry://person/jacob-israel)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -6,11 +6,14 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 import '../model/bible_citation.dart';
+import '../model/bundle_metadata.dart';
+import '../model/editorial_coverage.dart';
 import '../model/encyclopedia_bundle.dart';
 import '../model/encyclopedia_entry.dart';
 import '../model/encyclopedia_image.dart';
 import '../model/entry_link.dart';
 import '../model/entry_type.dart';
+import '../model/pedia_entry_id.dart';
 
 const _generatedDataSentinel = '.bible-pedia-generated';
 const _bundleFileName = 'encyclopedia.bundle.json';
@@ -19,12 +22,20 @@ const _bundleFileName = 'encyclopedia.bundle.json';
 final class ObsidianVaultImporter {
   const ObsidianVaultImporter({
     this.language = BibleLanguageEnum.auto,
+    this.datasetId = BibleEncyclopediaBundle.defaultDatasetId,
     this.contentLanguageCode = 'und',
     this.contentVersion = BibleEncyclopediaBundle.defaultContentVersion,
+    this.requireExplicitIds = false,
+    this.coverage,
+    this.provenance,
+    this.rights,
   });
 
   /// Language strategy passed to `bible_io_references` while parsing citations.
   final BibleLanguageEnum language;
+
+  /// Stable identity shared by releases and translations of this dataset.
+  final String datasetId;
 
   /// Language of the encyclopedia content, independent of reference parsing.
   ///
@@ -34,6 +45,22 @@ final class ObsidianVaultImporter {
 
   /// Stable revision written to the consolidated runtime bundle.
   final String contentVersion;
+
+  /// Whether every note must declare an immutable `id` in frontmatter.
+  ///
+  /// The default preserves legacy vault imports that derive IDs from paths and
+  /// titles. Release pipelines should enable this so editorial renames cannot
+  /// accidentally change identity.
+  final bool requireExplicitIds;
+
+  /// Explicit editorial coverage. Omitted coverage defaults to not covered.
+  final EditorialCoverage? coverage;
+
+  /// Reproducible generator and source revision information.
+  final BundleProvenance? provenance;
+
+  /// Content license and display attribution.
+  final ContentRights? rights;
 
   /// Imports every Markdown note below [vaultDirectory].
   ///
@@ -45,6 +72,7 @@ final class ObsidianVaultImporter {
     required Directory outputDirectory,
     bool copyImages = true,
     bool prettyPrint = true,
+    bool failOnWarnings = false,
   }) async {
     if (!await vaultDirectory.exists()) {
       throw FileSystemException(
@@ -99,7 +127,6 @@ final class ObsidianVaultImporter {
     }
 
     final drafts = <_EntryDraft>[];
-    final usedIds = <String, int>{};
     for (final note in noteFiles) {
       final relativeSource = _portablePath(
         p.relative(note.path, from: vaultDirectory.path),
@@ -117,37 +144,33 @@ final class ObsidianVaultImporter {
         }
         final type = _entryTypeForPath(relativeSource);
         final categoryPath = _categoryPath(type, relativeSource);
-        final baseId = '$categoryPath/${_slug(parsed.title)}';
-        final occurrence = (usedIds[baseId] ?? 0) + 1;
-        usedIds[baseId] = occurrence;
-        final id = occurrence == 1 ? baseId : '$baseId-$occurrence';
-        if (occurrence > 1) {
-          warnings.add(
-            ObsidianImportWarning(
-              sourcePath: relativeSource,
-              message: 'Generated duplicate id "$baseId"; using "$id".',
-            ),
+        if (requireExplicitIds && parsed.id == null) {
+          throw FormatException(
+            '$relativeSource: missing required immutable frontmatter "id". '
+            'Add an explicit ID, or disable requireExplicitIds only for a '
+            'one-time legacy migration.',
           );
         }
+        final id = parsed.id ?? '$categoryPath/${_slug(parsed.title)}';
         drafts.add(
           _EntryDraft(
             file: note,
             id: id,
-            categoryPath: categoryPath,
+            categoryId: parsed.categoryId ?? categoryPath,
             type: type,
             sourcePath: relativeSource,
             note: parsed,
           ),
         );
       } on FileSystemException catch (error) {
-        warnings.add(
-          ObsidianImportWarning(
-            sourcePath: relativeSource,
-            message: 'Could not read note: ${error.message}',
-          ),
+        throw FileSystemException(
+          'Could not read source note "$relativeSource": ${error.message}',
+          note.path,
+          error.osError,
         );
       }
     }
+    _validateDraftIds(drafts);
 
     final entriesByTitle = <String, List<_EntryDraft>>{};
     for (final draft in drafts) {
@@ -176,8 +199,8 @@ final class ObsidianVaultImporter {
       for (final draft in drafts) {
         final citations = <BibleCitation>[];
         final seenReferences = <String>{};
-        for (final sourceText in draft.note.referenceTexts) {
-          final normalized = sourceText.trim();
+        for (final reference in draft.note.referenceTexts) {
+          final normalized = reference.sourceText.trim();
           if (normalized.isEmpty) {
             continue;
           }
@@ -201,7 +224,11 @@ final class ObsidianVaultImporter {
             continue;
           }
           citations.add(
-            BibleCitation(sourceText: normalized, passage: passage),
+            BibleCitation(
+              sourceText: normalized,
+              passage: passage,
+              role: reference.role,
+            ),
           );
         }
         referenceCount += citations.length;
@@ -270,8 +297,10 @@ final class ObsidianVaultImporter {
 
         final entry = EncyclopediaEntry(
           id: draft.id,
+          legacyIds: draft.note.legacyIds,
           title: draft.note.title,
           type: draft.type,
+          categoryId: draft.categoryId,
           descriptionMarkdown:
               _rewriteMarkdown(draft.note.descriptionMarkdown, links, {
                 for (final imported in importedImages)
@@ -287,9 +316,8 @@ final class ObsidianVaultImporter {
         );
         entries.add(entry);
 
-        final idSegment = draft.id.split('/').last;
         final relativeEntryPath = _portablePath(
-          p.join('entries', draft.categoryPath, '$idSegment.json'),
+          p.join('entries', '${draft.id}.json'),
         );
         final entryFile = File(
           p.join(stagingDirectory.path, relativeEntryPath),
@@ -302,9 +330,13 @@ final class ObsidianVaultImporter {
       entries.sort(_compareEntries);
       drafts.sort((a, b) => _compareText(a.id, b.id));
       final bundle = BibleEncyclopediaBundle(
+        datasetId: datasetId,
         languageCode: contentLanguageCode,
         contentVersion: contentVersion,
         entries: entries,
+        coverage: coverage,
+        provenance: provenance,
+        rights: rights,
       );
       await _writeJson(
         File(p.join(stagingDirectory.path, _bundleFileName)),
@@ -317,8 +349,10 @@ final class ObsidianVaultImporter {
           for (final draft in drafts)
             <String, Object?>{
               'id': draft.id,
+              'legacyIds': draft.note.legacyIds,
               'title': draft.note.title,
               'type': draft.type.name,
+              'categoryId': draft.categoryId,
               'path': draft.outputPath,
             },
         ],
@@ -331,6 +365,13 @@ final class ObsidianVaultImporter {
       await File(
         p.join(stagingDirectory.path, _generatedDataSentinel),
       ).writeAsString('bible-pedia-dart generated data v1\n', flush: true);
+
+      if (failOnWarnings && warnings.isNotEmpty) {
+        throw FormatException(
+          'strict import rejected ${warnings.length} warning(s); first: '
+          '${warnings.first}',
+        );
+      }
 
       final backupWarning = await _installStagedDirectory(
         stagingDirectory,
@@ -399,7 +440,7 @@ final class _EntryDraft {
   _EntryDraft({
     required this.file,
     required this.id,
-    required this.categoryPath,
+    required this.categoryId,
     required this.type,
     required this.sourcePath,
     required this.note,
@@ -407,16 +448,82 @@ final class _EntryDraft {
 
   final File file;
   final String id;
-  final String categoryPath;
+  final String categoryId;
   final EntryType type;
   final String sourcePath;
   final _ParsedNote note;
   String outputPath = '';
 }
 
+final class _EntryIdClaim {
+  const _EntryIdClaim({
+    required this.id,
+    required this.sourcePath,
+    required this.canonicalId,
+    required this.legacyIndex,
+  });
+
+  final String id;
+  final String sourcePath;
+  final String canonicalId;
+  final int? legacyIndex;
+
+  bool get isCanonical => legacyIndex == null;
+
+  String get description => isCanonical
+      ? 'canonical id in "$sourcePath"'
+      : 'legacyIds[$legacyIndex] for "$canonicalId" in "$sourcePath"';
+}
+
+void _validateDraftIds(List<_EntryDraft> drafts) {
+  final claims = <_EntryIdClaim>[
+    for (final draft in drafts) ...[
+      _EntryIdClaim(
+        id: draft.id,
+        sourcePath: draft.sourcePath,
+        canonicalId: draft.id,
+        legacyIndex: null,
+      ),
+      for (var index = 0; index < draft.note.legacyIds.length; index++)
+        _EntryIdClaim(
+          id: draft.note.legacyIds[index],
+          sourcePath: draft.sourcePath,
+          canonicalId: draft.id,
+          legacyIndex: index,
+        ),
+    ],
+  ];
+  claims.sort((left, right) {
+    var result = left.id.compareTo(right.id);
+    if (result != 0) return result;
+    result = _compareText(left.sourcePath, right.sourcePath);
+    if (result != 0) return result;
+    result = left.sourcePath.compareTo(right.sourcePath);
+    if (result != 0) return result;
+    if (left.isCanonical != right.isCanonical) {
+      return left.isCanonical ? -1 : 1;
+    }
+    return (left.legacyIndex ?? -1).compareTo(right.legacyIndex ?? -1);
+  });
+
+  for (var index = 1; index < claims.length; index++) {
+    final previous = claims[index - 1];
+    final current = claims[index];
+    if (previous.id != current.id) continue;
+    throw FormatException(
+      'Entry ID collision for "${current.id}": ${previous.description} and '
+      '${current.description}. Canonical IDs and legacy IDs must be globally '
+      'unique; add or correct immutable id frontmatter.',
+    );
+  }
+}
+
 final class _ParsedNote {
   const _ParsedNote({
+    required this.id,
+    required this.legacyIds,
     required this.title,
+    required this.categoryId,
     required this.descriptionMarkdown,
     required this.aliases,
     required this.images,
@@ -425,11 +532,14 @@ final class _ParsedNote {
     required this.tags,
   });
 
+  final String? id;
+  final List<String> legacyIds;
   final String title;
+  final String? categoryId;
   final String descriptionMarkdown;
   final List<String> aliases;
   final List<_ImageLink> images;
-  final List<String> referenceTexts;
+  final List<_ReferenceText> referenceTexts;
   final List<_WikiLink> links;
   final List<String> tags;
 }
@@ -439,6 +549,13 @@ final class _ImageLink {
 
   final String source;
   final String altText;
+}
+
+final class _ReferenceText {
+  const _ReferenceText({required this.sourceText, required this.role});
+
+  final String sourceText;
+  final CitationRole role;
 }
 
 final class _WikiLink {
@@ -465,9 +582,19 @@ _ParsedNote _parseNote(
   String sourcePath,
   List<ObsidianImportWarning> warnings,
 ) {
-  final split = _splitFrontMatter(source, sourcePath, warnings);
+  final split = _splitFrontMatter(source, sourcePath);
   final lines = split.body.split(RegExp(r'\r?\n'));
   final defaultTitle = p.basenameWithoutExtension(sourcePath).trim();
+  final id = _yamlEntryId(split.frontMatter, 'id', sourcePath);
+  final legacyIds = _yamlEntryIds(split.frontMatter, const [
+    'legacyId',
+    'legacyIds',
+  ], sourcePath);
+  final categoryId = _yamlCategoryId(
+    split.frontMatter,
+    'categoryId',
+    sourcePath,
+  );
   final frontMatterTitle = _yamlScalar(split.frontMatter, 'title');
   final title = frontMatterTitle?.trim().isNotEmpty == true
       ? frontMatterTitle!.trim()
@@ -522,14 +649,24 @@ _ParsedNote _parseNote(
       ? '${split.body}\n$description'
       : split.body;
 
-  final referenceTexts = <String>[
-    ..._yamlStringList(split.frontMatter, const [
+  final referenceTexts = <_ReferenceText>[
+    for (final sourceText in _yamlStringList(split.frontMatter, const [
+      'keyPassage',
+      'keyPassages',
+    ]))
+      _ReferenceText(sourceText: sourceText, role: CitationRole.keyPassage),
+    for (final sourceText in _yamlStringList(split.frontMatter, const [
       'reference',
       'references',
       'bibleReferences',
-    ]),
+    ]))
+      _ReferenceText(sourceText: sourceText, role: CitationRole.mention),
     for (final line in referenceLines)
-      if (_cleanListItem(line).isNotEmpty) _cleanListItem(line),
+      if (_cleanListItem(line).isNotEmpty)
+        _ReferenceText(
+          sourceText: _cleanListItem(line),
+          role: CitationRole.mention,
+        ),
   ];
 
   final images = <_ImageLink>[];
@@ -614,7 +751,10 @@ _ParsedNote _parseNote(
   }
 
   return _ParsedNote(
+    id: id,
+    legacyIds: legacyIds,
     title: title,
+    categoryId: categoryId,
     descriptionMarkdown: description,
     aliases: _deduplicateStrings(aliases),
     images: deduplicatedImages,
@@ -636,11 +776,7 @@ final class _FrontMatterSplit {
   final String body;
 }
 
-_FrontMatterSplit _splitFrontMatter(
-  String source,
-  String sourcePath,
-  List<ObsidianImportWarning> warnings,
-) {
+_FrontMatterSplit _splitFrontMatter(String source, String sourcePath) {
   final lines = source.split(RegExp(r'\r?\n'));
   if (lines.isEmpty || lines.first.trim() != '---') {
     return _FrontMatterSplit(null, source);
@@ -650,43 +786,23 @@ _FrontMatterSplit _splitFrontMatter(
       .toList()
       .indexWhere((line) => line.trim() == '---');
   if (closingIndex < 0) {
-    warnings.add(
-      ObsidianImportWarning(
-        sourcePath: sourcePath,
-        message: 'Frontmatter starts with --- but has no closing delimiter.',
-      ),
+    throw FormatException(
+      '$sourcePath: frontmatter starts with --- but has no closing delimiter.',
     );
-    return _FrontMatterSplit(null, source);
   }
   final actualClosingIndex = closingIndex + 1;
   try {
     final yaml = loadYaml(lines.sublist(1, actualClosingIndex).join('\n'));
     if (yaml != null && yaml is! YamlMap) {
-      warnings.add(
-        ObsidianImportWarning(
-          sourcePath: sourcePath,
-          message: 'Frontmatter is not a YAML mapping and was ignored.',
-        ),
-      );
-      return _FrontMatterSplit(
-        null,
-        lines.skip(actualClosingIndex + 1).join('\n'),
-      );
+      throw FormatException('$sourcePath: frontmatter must be a YAML mapping.');
     }
     return _FrontMatterSplit(
       yaml as YamlMap?,
       lines.skip(actualClosingIndex + 1).join('\n'),
     );
   } on YamlException catch (error) {
-    warnings.add(
-      ObsidianImportWarning(
-        sourcePath: sourcePath,
-        message: 'Invalid YAML frontmatter: ${error.message}',
-      ),
-    );
-    return _FrontMatterSplit(
-      null,
-      lines.skip(actualClosingIndex + 1).join('\n'),
+    throw FormatException(
+      '$sourcePath: invalid YAML frontmatter: ${error.message}',
     );
   }
 }
@@ -694,6 +810,79 @@ _FrontMatterSplit _splitFrontMatter(
 String? _yamlScalar(YamlMap? yaml, String key) {
   final value = yaml?[key];
   return value is String ? value : value?.toString();
+}
+
+String? _yamlEntryId(YamlMap? yaml, String key, String sourcePath) {
+  final value = _yamlStrictOptionalString(yaml, key, sourcePath);
+  if (value == null) return null;
+  if (!PediaEntryId.isValid(value)) {
+    throw FormatException(
+      '$sourcePath: frontmatter "$key" ${PediaEntryId.grammarDescription}; '
+      'found "$value".',
+    );
+  }
+  return value;
+}
+
+List<String> _yamlEntryIds(
+  YamlMap? yaml,
+  List<String> keys,
+  String sourcePath,
+) {
+  final result = <String>[];
+  for (final key in keys) {
+    if (yaml == null || !yaml.containsKey(key)) continue;
+    final value = yaml[key];
+    final values = value is YamlList || value is List<Object?>
+        ? value as Iterable<Object?>
+        : <Object?>[value];
+    var index = 0;
+    for (final item in values) {
+      if (item is! String || item.trim().isEmpty) {
+        throw FormatException(
+          '$sourcePath: frontmatter "$key[$index]" must be a non-blank '
+          'string.',
+        );
+      }
+      final id = item.trim();
+      if (!PediaEntryId.isValidLegacy(id)) {
+        throw FormatException(
+          '$sourcePath: frontmatter "$key[$index]" '
+          '${PediaEntryId.legacyGrammarDescription}; found "$id".',
+        );
+      }
+      result.add(id);
+      index++;
+    }
+  }
+  return List<String>.unmodifiable(result);
+}
+
+String? _yamlCategoryId(YamlMap? yaml, String key, String sourcePath) {
+  final value = _yamlStrictOptionalString(yaml, key, sourcePath);
+  if (value == null) return null;
+  if (!PediaCategoryId.isValid(value)) {
+    throw FormatException(
+      '$sourcePath: frontmatter "$key" '
+      '${PediaCategoryId.grammarDescription}; found "$value".',
+    );
+  }
+  return value;
+}
+
+String? _yamlStrictOptionalString(
+  YamlMap? yaml,
+  String key,
+  String sourcePath,
+) {
+  if (yaml == null || !yaml.containsKey(key)) return null;
+  final value = yaml[key];
+  if (value is! String || value.trim().isEmpty) {
+    throw FormatException(
+      '$sourcePath: frontmatter "$key" must be a non-blank string.',
+    );
+  }
+  return value.trim();
 }
 
 List<String> _yamlStringList(YamlMap? yaml, List<String> keys) {
@@ -1195,7 +1384,5 @@ String _portablePath(String value) => value.replaceAll('\\', '/');
 int _compareText(String a, String b) =>
     a.toLowerCase().compareTo(b.toLowerCase());
 
-int _compareEntries(EncyclopediaEntry a, EncyclopediaEntry b) {
-  final title = _compareText(a.title, b.title);
-  return title != 0 ? title : _compareText(a.id, b.id);
-}
+int _compareEntries(EncyclopediaEntry a, EncyclopediaEntry b) =>
+    _compareText(a.id, b.id);

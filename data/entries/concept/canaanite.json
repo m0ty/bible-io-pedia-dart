@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/canaanite",
+  "legacyIds": [],
   "title": "Canaanite",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

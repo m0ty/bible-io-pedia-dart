@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "event/preparation-day",
+  "legacyIds": [],
   "title": "Preparation Day",
   "type": "event",
+  "categoryId": "event",
   "descriptionMarkdown": "The day before the [Sabbath](entry://concept/sabbath)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 62
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:42",
@@ -33,7 +36,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:54",
@@ -47,7 +51,8 @@
             "verse": 54
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

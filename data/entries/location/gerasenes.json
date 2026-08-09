@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/gerasenes",
+  "legacyIds": [],
   "title": "Gerasenes",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:26",
@@ -33,7 +36,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 8:37",
@@ -47,7 +51,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

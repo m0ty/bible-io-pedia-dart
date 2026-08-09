@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/levi-son-of-simeon",
+  "legacyIds": [],
   "title": "Levi - son of Simeon",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Matthat - son of Levi - son of Simeon](entry://person/matthat-son-of-levi-son-of-simeon)\nSon of [Simeon - son of Judah](entry://person/simeon-son-of-judah)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

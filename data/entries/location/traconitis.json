@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/traconitis",
+  "legacyIds": [],
   "title": "Traconitis",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

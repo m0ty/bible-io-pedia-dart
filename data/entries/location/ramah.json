@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/ramah",
+  "legacyIds": [],
   "title": "Ramah",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "**Ramah** was a town in **Benjamin’s territory**, near Jerusalem.",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

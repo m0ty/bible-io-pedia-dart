@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/sacrifice",
+  "legacyIds": [],
   "title": "Sacrifice",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [
     "Corban"
@@ -21,7 +23,8 @@
             "verse": 7
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:44",
@@ -35,7 +38,8 @@
             "verse": 44
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 7:11",
@@ -49,7 +53,8 @@
             "verse": 11
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 2:24",
@@ -63,7 +68,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:14",
@@ -77,7 +83,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 13:1",
@@ -91,7 +98,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/simon-from-cyrene",
+  "legacyIds": [],
   "title": "Simon from Cyrene",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Lived in [Cyrene](entry://location/cyrene)\nFather of [Alexander son of Simon](entry://person/alexander-son-of-simon) and [Rufus son of Simon](entry://person/rufus-son-of-simon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:21",
@@ -33,7 +36,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:26",
@@ -47,7 +51,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

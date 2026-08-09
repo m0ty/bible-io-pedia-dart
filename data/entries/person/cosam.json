@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/cosam",
+  "legacyIds": [],
   "title": "Cosam",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Addi](entry://person/addi)\nSon of [Elmadam](entry://person/elmadam)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

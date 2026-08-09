@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/siloam",
+  "legacyIds": [],
   "title": "Siloam",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 4
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

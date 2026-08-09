@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/the-scriptures",
+  "legacyIds": [],
   "title": "The Scriptures",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 22:29",
@@ -33,7 +36,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:54",
@@ -47,7 +51,8 @@
             "verse": 54
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 14:49",
@@ -61,7 +66,8 @@
             "verse": 49
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

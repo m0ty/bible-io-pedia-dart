@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/leprosy",
+  "legacyIds": [],
   "title": "Leprosy",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "Leprosy (Leprosy) is a chronic infectious disease caused by bacteria that primarily damages the skin, nerves, and mucous membranes, leading to disfiguring sores, nerve damage, and loss of sensation if untreated.",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 8:3",
@@ -33,7 +36,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 10:8",
@@ -47,7 +51,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 11:5",
@@ -61,7 +66,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:40",
@@ -75,7 +81,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 1:42",
@@ -89,7 +96,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 4:27",
@@ -103,7 +111,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:12",
@@ -117,7 +126,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:13",
@@ -131,7 +141,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 5:14",
@@ -145,7 +156,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 7:22",
@@ -159,7 +171,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 17:12",
@@ -173,7 +186,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

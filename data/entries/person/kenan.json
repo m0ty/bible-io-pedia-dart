@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/kenan",
+  "legacyIds": [],
   "title": "Kenan",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Mahalalel](entry://person/mahalalel)\nSon of [Enosh](entry://person/enosh)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/manasseh",
+  "legacyIds": [],
   "title": "Manasseh",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 10
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

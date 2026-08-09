@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/uriah",
+  "legacyIds": [],
   "title": "Uriah",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 6
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

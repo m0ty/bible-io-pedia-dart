@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/nahor",
+  "legacyIds": [],
   "title": "Nahor",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Terah](entry://person/terah)\nSon of [Serug](entry://person/serug)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 34
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

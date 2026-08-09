@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/zechariah-father-of-john-the-baptist",
+  "legacyIds": [],
   "title": "Zechariah - Father of John the Baptist",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "A priest in [Abijah - priestly division](entry://concept/abijah-priestly-division)\nLived in the time of [Herod the Great](entry://person/herod-the-great)\nHusband of [Elizabeth](entry://person/elizabeth)\nFather of [John the Baptist](entry://person/john-the-baptist)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:8",
@@ -33,7 +36,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:12",
@@ -47,7 +51,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:13",
@@ -61,7 +66,8 @@
             "verse": 13
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:18",
@@ -75,7 +81,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:21",
@@ -89,7 +96,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:40",
@@ -103,7 +111,8 @@
             "verse": 40
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:59",
@@ -117,7 +126,8 @@
             "verse": 59
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 1:67",
@@ -131,7 +141,8 @@
             "verse": 67
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:2",
@@ -145,7 +156,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

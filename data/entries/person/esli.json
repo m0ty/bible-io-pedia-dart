@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/esli",
+  "legacyIds": [],
   "title": "Esli",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Nahum](entry://person/nahum)\nSon of [Naggai](entry://person/naggai)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

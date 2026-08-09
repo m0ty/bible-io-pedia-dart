@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/mourning",
+  "legacyIds": [],
   "title": "Mourning",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 15
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

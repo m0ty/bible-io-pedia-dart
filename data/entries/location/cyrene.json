@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/cyrene",
+  "legacyIds": [],
   "title": "Cyrene",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:21",
@@ -33,7 +36,8 @@
             "verse": 21
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

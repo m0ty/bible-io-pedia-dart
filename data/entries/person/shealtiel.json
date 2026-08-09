@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/shealtiel",
+  "legacyIds": [],
   "title": "Shealtiel",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Zerubbabel](entry://person/zerubbabel)\nSon of [Neri](entry://person/neri)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:27",
@@ -33,7 +36,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/cain",
+  "legacyIds": [],
   "title": "Cain",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Son of [Adam](entry://person/adam)",
   "aliases": [],
   "images": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joshua",
+  "legacyIds": [],
   "title": "Joshua",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father or [Er](entry://person/er)\nSon of [Eliezer](entry://person/eliezer)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

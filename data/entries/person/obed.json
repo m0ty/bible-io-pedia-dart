@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/obed",
+  "legacyIds": [],
   "title": "Obed",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Jesse](entry://person/jesse)\nSon of [Boaz](entry://person/boaz)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 5
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:32",
@@ -33,7 +36,8 @@
             "verse": 32
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

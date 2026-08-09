@@ -2,17 +2,22 @@ import 'package:bible_io_references/bible_io_references.dart';
 
 import 'chapter_entry_match.dart';
 import 'encyclopedia_entry.dart';
+import 'encyclopedia_query.dart';
+import 'encyclopedia_search_index.dart';
 import 'entry_type.dart';
 import 'model_support.dart';
+import 'passage_entry_match.dart';
+import 'passage_traversal.dart';
+import 'search_hit.dart';
 
 /// An immutable, searchable collection of encyclopedia entries.
 final class BibleEncyclopedia {
   factory BibleEncyclopedia(Iterable<EncyclopediaEntry> entries) {
     final copiedEntries = immutableList(entries);
-    final entriesById = <String, EncyclopediaEntry>{};
+    final canonicalEntriesById = <String, EncyclopediaEntry>{};
 
     for (final entry in copiedEntries) {
-      final previous = entriesById[entry.id];
+      final previous = canonicalEntriesById[entry.id];
       if (previous != null) {
         throw ArgumentError.value(
           entry.id,
@@ -20,25 +25,68 @@ final class BibleEncyclopedia {
           'contains duplicate entry ID',
         );
       }
-      entriesById[entry.id] = entry;
+      canonicalEntriesById[entry.id] = entry;
     }
+
+    final entriesById = <String, EncyclopediaEntry>{...canonicalEntriesById};
+    for (final entry in copiedEntries) {
+      for (final legacyId in entry.legacyIds) {
+        final previous = entriesById[legacyId];
+        if (previous != null) {
+          throw ArgumentError.value(
+            legacyId,
+            'entries',
+            'legacy entry ID collides with entry "${previous.id}"',
+          );
+        }
+        entriesById[legacyId] = entry;
+      }
+    }
+
+    final graph = _buildEntryGraph(copiedEntries, entriesById);
 
     return BibleEncyclopedia._(
       copiedEntries,
       Map<String, EncyclopediaEntry>.unmodifiable(entriesById),
+      EncyclopediaSearchIndex(copiedEntries),
+      graph.outgoingById,
+      graph.backlinksById,
+      graph.neighborsById,
     );
   }
 
-  const BibleEncyclopedia._(this.entries, this._entriesById);
+  BibleEncyclopedia._(
+    this.entries,
+    this._entriesById,
+    this._searchIndex,
+    this._outgoingById,
+    this._backlinksById,
+    this._neighborsById,
+  );
 
   final List<EncyclopediaEntry> entries;
   final Map<String, EncyclopediaEntry> _entriesById;
+  final EncyclopediaSearchIndex _searchIndex;
+  final Map<String, List<EncyclopediaEntry>> _outgoingById;
+  final Map<String, List<EncyclopediaEntry>> _backlinksById;
+  final Map<String, List<EncyclopediaEntry>> _neighborsById;
 
   int get length => entries.length;
   bool get isEmpty => entries.isEmpty;
   bool get isNotEmpty => entries.isNotEmpty;
 
-  /// Returns the entry with exactly matching [id], or `null` if none exists.
+  /// Cached entry totals by broad type.
+  Map<EntryType, int> get typeCounts => _searchIndex.typeCounts;
+
+  /// Cached entry totals by stable, content-defined category ID.
+  Map<String, int> get categoryCounts => _searchIndex.categoryCounts;
+
+  /// Cached entry totals by lowercase tag.
+  Map<String, int> get tagCounts => _searchIndex.tagCounts;
+
+  /// Returns the entry matching a canonical or legacy [id].
+  ///
+  /// Returns `null` when neither kind of ID exists.
   EncyclopediaEntry? entryById(String id) => _entriesById[id];
 
   /// Alias for [entryById].
@@ -46,6 +94,30 @@ final class BibleEncyclopedia {
 
   /// Shorthand for [entryById].
   EncyclopediaEntry? operator [](String id) => entryById(id);
+
+  /// Resolved entries linked from [id], in encyclopedia source order.
+  List<EncyclopediaEntry> outgoingLinksFrom(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _outgoingById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
+
+  /// Entries that link to [id], in encyclopedia source order.
+  List<EncyclopediaEntry> backlinksTo(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _backlinksById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
+
+  /// Unique outgoing and incoming graph neighbors for [id].
+  List<EncyclopediaEntry> neighborsOf(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _neighborsById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
 
   /// Returns entries of [type] in their original manifest order.
   List<EncyclopediaEntry> entriesOfType(EntryType type) =>
@@ -79,11 +151,7 @@ final class BibleEncyclopedia {
       if (type != null && entry.type != type) continue;
 
       final matchingCitations = entry.bibleReferences.where(
-        (citation) => _passageOverlapsChapter(
-          citation.passage,
-          targetBook: book,
-          targetChapter: chapter,
-        ),
+        (citation) => citation.overlapsChapter(book: book, chapter: chapter),
       );
       if (matchingCitations.isEmpty) continue;
 
@@ -95,28 +163,64 @@ final class BibleEncyclopedia {
     return List<ChapterEntryMatch>.unmodifiable(matches);
   }
 
+  /// Returns entries whose citations overlap any part of [passage].
+  ///
+  /// Entries and their citations preserve source order and appear only once.
+  List<PassageEntryMatch> entriesForPassage(
+    Passage passage, {
+    EntryType? type,
+  }) {
+    final matches = <PassageEntryMatch>[];
+    for (final entry in entries) {
+      if (type != null && entry.type != type) continue;
+
+      final matchingCitations = entry.bibleReferences.where(
+        (citation) => citation.overlapsPassage(passage),
+      );
+      if (matchingCitations.isEmpty) continue;
+
+      matches.add(
+        PassageEntryMatch(entry: entry, matchingCitations: matchingCitations),
+      );
+    }
+    return List<PassageEntryMatch>.unmodifiable(matches);
+  }
+
+  /// Returns entries whose citations include one exact verse.
+  List<PassageEntryMatch> entriesForVerse({
+    required BibleBookEnum book,
+    required int chapter,
+    required int verse,
+    EntryType? type,
+  }) => entriesForVerseReference(
+    VerseRef.checked(book: book, chapter: chapter, verse: verse),
+    type: type,
+  );
+
+  /// [entriesForVerse] variant for an existing [VerseRef].
+  List<PassageEntryMatch> entriesForVerseReference(
+    VerseRef reference, {
+    EntryType? type,
+  }) => entriesForPassage(VersePassage([reference]), type: type);
+
   /// Searches IDs, titles, aliases, tags, and descriptions case-insensitively.
   ///
   /// An empty or whitespace-only query returns every entry.
   List<EncyclopediaEntry> search(String query) {
-    final needle = query.trim().toLowerCase();
-    if (needle.isEmpty) return entries;
-
+    final hits = searchHits(EncyclopediaQuery(text: query));
+    if (query.trim().isEmpty) return entries;
+    final matchingIds = {for (final hit in hits) hit.entry.id};
     return List<EncyclopediaEntry>.unmodifiable(
-      entries.where((entry) {
-        final searchableValues = <String>[
-          entry.id,
-          entry.title,
-          entry.descriptionMarkdown,
-          ...entry.aliases,
-          ...entry.tags,
-        ];
-        return searchableValues.any(
-          (value) => value.toLowerCase().contains(needle),
-        );
-      }),
+      entries.where((entry) => matchingIds.contains(entry.id)),
     );
   }
+
+  /// Performs cached, plain-text, ranked search with structured filters.
+  List<SearchHit> searchHits(EncyclopediaQuery query) =>
+      _searchIndex.search(query);
+
+  /// Concise alias for [searchHits].
+  List<SearchHit> query(EncyclopediaQuery query) => searchHits(query);
 
   @override
   bool operator ==(Object other) =>
@@ -127,53 +231,48 @@ final class BibleEncyclopedia {
   int get hashCode => Object.hashAll(entries);
 }
 
-bool _passageOverlapsChapter(
-  Passage passage, {
-  required BibleBookEnum targetBook,
-  required int targetChapter,
-}) => switch (passage) {
-  BookPassage(:final book) => book == targetBook,
-  ChapterPassage(:final book, :final startChapter, :final endChapter) =>
-    book == targetBook &&
-        targetChapter >= startChapter &&
-        targetChapter <= (endChapter ?? startChapter),
-  VersePassage(:final selections) => selections.any(
-    (reference) => _referenceOverlapsChapter(
-      reference,
-      targetBook: targetBook,
-      targetChapter: targetChapter,
-    ),
-  ),
-  PassageSequence(:final passages) => passages.any(
-    (nestedPassage) => _passageOverlapsChapter(
-      nestedPassage,
-      targetBook: targetBook,
-      targetChapter: targetChapter,
-    ),
-  ),
-};
-
-bool _referenceOverlapsChapter(
-  Reference reference, {
-  required BibleBookEnum targetBook,
-  required int targetChapter,
-}) => switch (reference) {
-  VerseRef(:final book, :final chapter) =>
-    book == targetBook && chapter == targetChapter,
-  VerseRangeRef(:final start, :final end) =>
-    _compareChapters(targetBook, targetChapter, start.book, start.chapter) >=
-            0 &&
-        _compareChapters(targetBook, targetChapter, end.book, end.chapter) <= 0,
-};
-
-int _compareChapters(
-  BibleBookEnum leftBook,
-  int leftChapter,
-  BibleBookEnum rightBook,
-  int rightChapter,
+({
+  Map<String, List<EncyclopediaEntry>> outgoingById,
+  Map<String, List<EncyclopediaEntry>> backlinksById,
+  Map<String, List<EncyclopediaEntry>> neighborsById,
+})
+_buildEntryGraph(
+  List<EncyclopediaEntry> entries,
+  Map<String, EncyclopediaEntry> entriesById,
 ) {
-  final bookComparison = leftBook.index.compareTo(rightBook.index);
-  return bookComparison != 0
-      ? bookComparison
-      : leftChapter.compareTo(rightChapter);
+  final outgoingIds = <String, Set<String>>{};
+  final backlinkIds = <String, Set<String>>{};
+  for (final source in entries) {
+    final targets = outgoingIds.putIfAbsent(source.id, () => <String>{});
+    for (final link in source.relatedEntries) {
+      final targetId = link.entryId;
+      if (targetId == null) continue;
+      final target = entriesById[targetId];
+      if (target == null || target.id == source.id || !targets.add(target.id)) {
+        continue;
+      }
+      backlinkIds.putIfAbsent(target.id, () => <String>{}).add(source.id);
+    }
+  }
+
+  List<EncyclopediaEntry> select(Set<String> ids) =>
+      List<EncyclopediaEntry>.unmodifiable(
+        entries.where((entry) => ids.contains(entry.id)),
+      );
+
+  final outgoingById = <String, List<EncyclopediaEntry>>{};
+  final backlinksById = <String, List<EncyclopediaEntry>>{};
+  final neighborsById = <String, List<EncyclopediaEntry>>{};
+  for (final entry in entries) {
+    final outgoing = outgoingIds[entry.id] ?? const <String>{};
+    final backlinks = backlinkIds[entry.id] ?? const <String>{};
+    outgoingById[entry.id] = select(outgoing);
+    backlinksById[entry.id] = select(backlinks);
+    neighborsById[entry.id] = select({...outgoing, ...backlinks});
+  }
+  return (
+    outgoingById: Map.unmodifiable(outgoingById),
+    backlinksById: Map.unmodifiable(backlinksById),
+    neighborsById: Map.unmodifiable(neighborsById),
+  );
 }

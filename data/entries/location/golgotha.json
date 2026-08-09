@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/golgotha",
+  "legacyIds": [],
   "title": "Golgotha",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "means “the place of the skull”",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:22",
@@ -33,7 +36,8 @@
             "verse": 22
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:33",
@@ -47,7 +51,8 @@
             "verse": 33
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

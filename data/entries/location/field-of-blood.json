@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/field-of-blood",
+  "legacyIds": [],
   "title": "Field of Blood",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 8
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

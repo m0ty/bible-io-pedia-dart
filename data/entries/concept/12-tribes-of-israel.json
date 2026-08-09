@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/12-tribes-of-israel",
+  "legacyIds": [],
   "title": "12 tribes of Israel",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

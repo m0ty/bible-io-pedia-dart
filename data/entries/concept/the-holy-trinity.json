@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/the-holy-trinity",
+  "legacyIds": [],
   "title": "The Holy Trinity",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "[God the Father](entry://person/god-the-father)\n[Jesus Christ](entry://person/jesus-christ)\n[Holy Spirit](entry://person/holy-spirit)",
   "aliases": [],
   "images": [],

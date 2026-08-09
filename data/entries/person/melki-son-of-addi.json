@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/melki-son-of-addi",
+  "legacyIds": [],
   "title": "Melki - Son of Addi",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Neri](entry://person/neri)\nSon of [Addi](entry://person/addi)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

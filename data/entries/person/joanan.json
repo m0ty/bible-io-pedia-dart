@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/joanan",
+  "legacyIds": [],
   "title": "Joanan",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Joda](entry://person/joda)\nSon of [Rhesa](entry://person/rhesa)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

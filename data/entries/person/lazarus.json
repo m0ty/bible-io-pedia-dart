@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/lazarus",
+  "legacyIds": [],
   "title": "Lazarus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "brother of [Mary - sister of Martha](entry://person/mary-sister-of-martha) and [Martha - sister of Mary](entry://person/martha-sister-of-mary)",
   "aliases": [],
   "images": [],

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/judas-son-of-james-thaddaeus-apostle",
+  "legacyIds": [],
   "title": "Judas son of James (Thaddaeus) - Apostle",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "One of [12 disciples](entry://concept/12-disciples)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 3:18",
@@ -33,7 +36,8 @@
             "verse": 18
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 6:16",
@@ -47,7 +51,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

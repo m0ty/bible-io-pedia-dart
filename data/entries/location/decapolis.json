@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/decapolis",
+  "legacyIds": [],
   "title": "Decapolis",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [
     "the Ten Cities"
@@ -21,7 +23,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 5:20",
@@ -35,7 +38,8 @@
             "verse": 20
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 7:31",
@@ -49,7 +53,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

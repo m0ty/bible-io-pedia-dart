@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/alphaeus",
+  "legacyIds": [],
   "title": "Alphaeus",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of Levi",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 14
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

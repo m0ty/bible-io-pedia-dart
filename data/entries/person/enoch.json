@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/enoch",
+  "legacyIds": [],
   "title": "Enoch",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Methuselah](entry://person/methuselah)\nSon of [Jared](entry://person/jared)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 37
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/simon-iscariot",
+  "legacyIds": [],
   "title": "Simon Iscariot",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Judas Iscariot - Apostle](entry://person/judas-iscariot-apostle)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 71
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/mattathias-son-of-semein",
+  "legacyIds": [],
   "title": "Mattathias - Son of Semein",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Maath](entry://person/maath)\nSon of [Semein](entry://person/semein)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 26
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

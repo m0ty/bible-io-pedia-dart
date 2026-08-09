@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/sea-of-galilee",
+  "legacyIds": [],
   "title": "Sea of Galilee",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [
     "Sea of Tiberias"
@@ -21,7 +23,8 @@
             "verse": 16
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 7:31",
@@ -35,7 +38,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "John 6:1",
@@ -49,7 +53,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

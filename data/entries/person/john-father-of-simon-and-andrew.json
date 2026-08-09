@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/john-father-of-simon-and-andrew",
+  "legacyIds": [],
   "title": "John - father of Simon and Andrew",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Peter Simon - Apostle](entry://person/peter-simon-apostle) and [Andrew - Apostle](entry://person/andrew-apostle)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 42
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

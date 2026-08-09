@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/caiaphas",
+  "legacyIds": [],
   "title": "Caiaphas",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "the [High priest](entry://concept/high-priest)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 3
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Matthew 26:57",
@@ -33,7 +36,8 @@
             "verse": 57
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 3:2",
@@ -47,7 +51,8 @@
             "verse": 2
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

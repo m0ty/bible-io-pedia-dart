@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/nathan",
+  "legacyIds": [],
   "title": "Nathan",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Mattatha](entry://person/mattatha)\nSon of [David (King)](entry://person/david-king)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 31
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/naggai",
+  "legacyIds": [],
   "title": "Naggai",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Esli](entry://person/esli)\nSon of [Maath](entry://person/maath)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

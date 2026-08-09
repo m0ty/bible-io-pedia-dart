@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/passover-lamb",
+  "legacyIds": [],
   "title": "Passover lamb",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "Lamb which was sacrificed on [Passover](entry://event/passover)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 12
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/mattathias-son-of-amos",
+  "legacyIds": [],
   "title": "Mattathias - Son of Amos",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Joseph - son of Mattathias](entry://person/joseph-son-of-mattathias)\nSon of [Amos](entry://person/amos)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 25
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

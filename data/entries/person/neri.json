@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/neri",
+  "legacyIds": [],
   "title": "Neri",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Shealtiel](entry://person/shealtiel)\nSon of [Melki - Son of Addi](entry://person/melki-son-of-addi)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

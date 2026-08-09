@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/er",
+  "legacyIds": [],
   "title": "Er",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Elmadam](entry://person/elmadam)\nSon of [Joshua](entry://person/joshua)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 28
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

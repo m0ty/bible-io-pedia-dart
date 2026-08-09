@@ -291,5 +291,317 @@ Genesis 12:1
         isTrue,
       );
     });
+
+    test('keeps explicit identity when a note title and path change', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      final original = File(
+        '${people.path}${Platform.pathSeparator}Saul of Tarsus.md',
+      );
+      await original.writeAsString('''
+---
+id: person/paul-apostle
+legacyIds:
+  - person/saul-apostle
+categoryId: apostles
+title: Saul of Tarsus
+---
+An apostle.
+''');
+
+      const importer = ObsidianVaultImporter();
+      final first = await importer.importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+      expect(first.entries.single.id, 'person/paul-apostle');
+
+      final movedDirectory = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}People'
+        '${Platform.pathSeparator}Biographies',
+      );
+      await movedDirectory.create(recursive: true);
+      final moved = await original.rename(
+        '${movedDirectory.path}${Platform.pathSeparator}Paul the Apostle.md',
+      );
+      await moved.writeAsString('''
+---
+id: person/paul-apostle
+legacyIds: [person/saul-apostle]
+categoryId: apostles
+title: Paul the Apostle
+---
+An apostle to the nations.
+''');
+
+      final second = await importer.importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+      final entry = second.entries.single;
+      final encyclopedia = await JsonEncyclopediaRepository.fromDirectory(
+        outputDirectory,
+      ).load();
+
+      expect(entry.id, 'person/paul-apostle');
+      expect(entry.legacyIds, ['person/saul-apostle']);
+      expect(entry.categoryId, 'apostles');
+      expect(entry.title, 'Paul the Apostle');
+      expect(entry.sourcePath, 'People/Biographies/Paul the Apostle.md');
+      expect(encyclopedia.entryById('person/paul-apostle'), entry);
+      expect(
+        encyclopedia.entryById('person/saul-apostle'),
+        same(encyclopedia.entryById('person/paul-apostle')),
+      );
+      expect(
+        await File(
+          '${outputDirectory.path}${Platform.pathSeparator}entries'
+          '${Platform.pathSeparator}person${Platform.pathSeparator}'
+          'paul-apostle.json',
+        ).exists(),
+        isTrue,
+      );
+    });
+
+    test('derives a stable category slug from an unknown folder', () async {
+      final organizations = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Organizations',
+      );
+      await organizations.create();
+      await File(
+        '${organizations.path}${Platform.pathSeparator}Sanhedrin.md',
+      ).writeAsString('A council.');
+
+      final report = await const ObsidianVaultImporter().importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+
+      expect(report.entries.single.type, EntryType.other);
+      expect(report.entries.single.categoryId, 'organizations');
+      final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+        await File(
+          '${outputDirectory.path}${Platform.pathSeparator}'
+          'encyclopedia.bundle.json',
+        ).readAsBytes(),
+      );
+      expect(bundle.categoryById('organizations')?.label, 'Organizations');
+      expect(bundle.categoryById('organizations')?.entryType, EntryType.other);
+    });
+
+    test('imports curated key passages with citation roles', () async {
+      final concepts = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Concepts',
+      );
+      await concepts.create();
+      await File(
+        '${concepts.path}${Platform.pathSeparator}Grace.md',
+      ).writeAsString('''
+---
+id: concept/grace
+keyPassages:
+  - John 1:16
+references:
+  - John 1:17
+---
+Grace.
+''');
+
+      final report = await const ObsidianVaultImporter().importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+
+      expect(
+        report.entries.single.bibleReferences.map((citation) => citation.role),
+        [CitationRole.keyPassage, CitationRole.mention],
+      );
+    });
+
+    test('rejects invalid explicit IDs without replacing output', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      final note = File('${people.path}${Platform.pathSeparator}Paul.md');
+      await note.writeAsString('''
+---
+id: person/paul
+---
+Description.
+''');
+      const importer = ObsidianVaultImporter();
+      await importer.importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+      final bundleFile = File(
+        '${outputDirectory.path}${Platform.pathSeparator}'
+        'encyclopedia.bundle.json',
+      );
+      final originalBundle = await bundleFile.readAsBytes();
+
+      await note.writeAsString('''
+---
+id: Person/Paul the Apostle
+---
+Description.
+''');
+
+      await expectLater(
+        importer.importVault(
+          vaultDirectory: vaultDirectory,
+          outputDirectory: outputDirectory,
+        ),
+        throwsA(
+          isA<FormatException>()
+              .having(
+                (error) => error.message,
+                'message',
+                contains('Persons/Paul.md'),
+              )
+              .having(
+                (error) => error.message,
+                'message',
+                contains('frontmatter "id"'),
+              ),
+        ),
+      );
+      expect(await bundleFile.readAsBytes(), originalBundle);
+    });
+
+    test('strict identity mode rejects notes without explicit IDs', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      await File(
+        '${people.path}${Platform.pathSeparator}Paul.md',
+      ).writeAsString('Description.');
+
+      await expectLater(
+        const ObsidianVaultImporter(requireExplicitIds: true).importVault(
+          vaultDirectory: vaultDirectory,
+          outputDirectory: outputDirectory,
+        ),
+        throwsA(
+          isA<FormatException>()
+              .having(
+                (error) => error.message,
+                'message',
+                contains('Persons/Paul.md'),
+              )
+              .having(
+                (error) => error.message,
+                'message',
+                contains('missing required immutable frontmatter "id"'),
+              ),
+        ),
+      );
+      expect(await outputDirectory.exists(), isFalse);
+    });
+
+    test('invalid frontmatter never falls back to a generated ID', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      await File(
+        '${people.path}${Platform.pathSeparator}Paul.md',
+      ).writeAsString('---\nid: [broken\n---\nDescription.');
+
+      await expectLater(
+        const ObsidianVaultImporter().importVault(
+          vaultDirectory: vaultDirectory,
+          outputDirectory: outputDirectory,
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('invalid YAML frontmatter'),
+          ),
+        ),
+      );
+      expect(await outputDirectory.exists(), isFalse);
+    });
+
+    test('strict warnings do not replace the last good output', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      final note = File('${people.path}${Platform.pathSeparator}Paul.md');
+      await note.writeAsString('Mentioned in:\nJohn 1:1\n');
+      const importer = ObsidianVaultImporter();
+      await importer.importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+      final bundleFile = File(
+        '${outputDirectory.path}${Platform.pathSeparator}'
+        'encyclopedia.bundle.json',
+      );
+      final originalBundle = await bundleFile.readAsBytes();
+      await note.writeAsString('Mentioned in:\nJohn 1:1\nJohn 1:1\n');
+
+      await expectLater(
+        importer.importVault(
+          vaultDirectory: vaultDirectory,
+          outputDirectory: outputDirectory,
+          failOnWarnings: true,
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('strict import rejected 1 warning'),
+          ),
+        ),
+      );
+      expect(await bundleFile.readAsBytes(), originalBundle);
+    });
+
+    test('rejects generated ID collisions deterministically', () async {
+      final people = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Persons',
+      );
+      await people.create();
+      await File(
+        '${people.path}${Platform.pathSeparator}Zeta.md',
+      ).writeAsString('---\ntitle: Shared Name\n---\nSecond.');
+      await File(
+        '${people.path}${Platform.pathSeparator}Alpha.md',
+      ).writeAsString('---\ntitle: Shared Name\n---\nFirst.');
+
+      Future<String> importError() async {
+        try {
+          await const ObsidianVaultImporter().importVault(
+            vaultDirectory: vaultDirectory,
+            outputDirectory: outputDirectory,
+          );
+        } on FormatException catch (error) {
+          return error.message;
+        }
+        fail('Expected a generated ID collision.');
+      }
+
+      final firstError = await importError();
+      final secondError = await importError();
+      expect(secondError, firstError);
+      expect(
+        firstError,
+        contains('Entry ID collision for "person/shared-name"'),
+      );
+      expect(firstError, contains('Persons/Alpha.md'));
+      expect(firstError, contains('Persons/Zeta.md'));
+      expect(
+        firstError.indexOf('Persons/Alpha.md'),
+        lessThan(firstError.indexOf('Persons/Zeta.md')),
+      );
+      expect(await outputDirectory.exists(), isFalse);
+    });
   });
 }

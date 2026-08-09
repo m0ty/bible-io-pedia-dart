@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/rhesa",
+  "legacyIds": [],
   "title": "Rhesa",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Joanan](entry://person/joanan)\nSon of [Zerubbabel](entry://person/zerubbabel)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 27
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

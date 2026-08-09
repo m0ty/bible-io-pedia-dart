@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/jonam",
+  "legacyIds": [],
   "title": "Jonam",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Joseph - son of Jonam](entry://person/joseph-son-of-jonam)\nSon of [Eliakim](entry://person/eliakim)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 30
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

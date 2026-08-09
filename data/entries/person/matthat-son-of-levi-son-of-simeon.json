@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "person/matthat-son-of-levi-son-of-simeon",
+  "legacyIds": [],
   "title": "Matthat - son of Levi - son of Simeon",
   "type": "person",
+  "categoryId": "person",
   "descriptionMarkdown": "Father of [Jorim](entry://person/jorim)\nSon of [Levi - son of Simeon](entry://person/levi-son-of-simeon)",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [

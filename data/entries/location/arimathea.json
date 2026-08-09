@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/arimathea",
+  "legacyIds": [],
   "title": "Arimathea",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 57
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 15:43",
@@ -33,7 +36,8 @@
             "verse": 43
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 23:51",
@@ -47,7 +51,8 @@
             "verse": 51
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

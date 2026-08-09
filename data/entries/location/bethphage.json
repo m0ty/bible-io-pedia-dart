@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "location/bethphage",
+  "legacyIds": [],
   "title": "Bethphage",
   "type": "location",
+  "categoryId": "location",
   "descriptionMarkdown": "בֵּית פַּגֵּי\n\na small village on the Mount of Olives just outside Jerusalem",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Mark 11:1",
@@ -33,7 +36,8 @@
             "verse": 1
           }
         ]
-      }
+      },
+      "role": "mention"
     },
     {
       "sourceText": "Luke 19:29",
@@ -47,7 +51,8 @@
             "verse": 29
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],

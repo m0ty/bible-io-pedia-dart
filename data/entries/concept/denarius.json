@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "concept/denarius",
+  "legacyIds": [],
   "title": "Denarius",
   "type": "concept",
+  "categoryId": "concept",
   "descriptionMarkdown": "",
   "aliases": [],
   "images": [],
@@ -19,7 +21,8 @@
             "verse": 24
           }
         ]
-      }
+      },
+      "role": "mention"
     }
   ],
   "relatedEntries": [],
