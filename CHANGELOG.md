@@ -29,6 +29,8 @@
 - Add a package-owned parsed Markdown block/inline document tree and link/image
   extraction API so platform renderers share the same parser as canonical
   plain text and search.
+- Fix local image discovery for percent-encoded extensions and trailing
+  whitespace, including query and fragment suffixes in authored links.
 
 ## 0.1.0
 

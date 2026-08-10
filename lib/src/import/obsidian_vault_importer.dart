@@ -1642,9 +1642,9 @@ Future<File?> _resolveLocalImage(
   required Map<String, List<File>> imagesByName,
 }) async {
   var cleaned = source.trim();
-  final fragment = cleaned.indexOf('#');
-  if (fragment >= 0) {
-    cleaned = cleaned.substring(0, fragment);
+  final suffix = cleaned.indexOf(RegExp(r'[?#]'));
+  if (suffix >= 0) {
+    cleaned = cleaned.substring(0, suffix);
   }
   cleaned = _decodePath(cleaned.replaceAll('/', p.separator));
   final candidates = <String>[
@@ -2200,7 +2200,9 @@ bool _isImagePath(String value) {
   final pathWithoutSuffix = suffixIndex < 0
       ? trimmed
       : trimmed.substring(0, suffixIndex);
-  final path = pathWithoutSuffix.replaceFirst(RegExp(r'[. ]+$'), '');
+  final path = _decodePath(
+    pathWithoutSuffix,
+  ).replaceFirst(RegExp(r'[. ]+$'), '');
   return RegExp(
     r'\.(?:png|jpe?g|gif|webp|svg|bmp|avif)$',
     caseSensitive: false,

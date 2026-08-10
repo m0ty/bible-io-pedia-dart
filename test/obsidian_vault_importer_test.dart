@@ -179,6 +179,44 @@ id: con/lpt1
       expect(restored['con/lpt1'], entry);
     });
 
+    test('decodes local image paths before classifying extensions', () async {
+      final concepts = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Concepts',
+      );
+      await concepts.create();
+      await File(
+        '${vaultDirectory.path}${Platform.pathSeparator}portrait.png',
+      ).writeAsBytes([1, 2, 3]);
+      await File(
+        '${concepts.path}${Platform.pathSeparator}Encoded.md',
+      ).writeAsString('''
+---
+id: concept/encoded
+---
+![Portrait](portrait%2Epng?cache=1#hero)
+''');
+
+      final report = await const ObsidianVaultImporter().importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+
+      final entry = report.entries.single;
+      expect(entry.images.single.source, 'images/concept/encoded/portrait.png');
+      expect(
+        entry.descriptionMarkdown,
+        '![Portrait](images/concept/encoded/portrait.png)',
+      );
+      expect(
+        await File(
+          '${outputDirectory.path}${Platform.pathSeparator}images'
+          '${Platform.pathSeparator}concept${Platform.pathSeparator}encoded'
+          '${Platform.pathSeparator}portrait.png',
+        ).exists(),
+        isTrue,
+      );
+    });
+
     test(
       'sanitizes reserved, trailing, and C0 image basename characters',
       () async {
