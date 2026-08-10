@@ -126,6 +126,14 @@ Read [proof].
       );
     });
 
+    test('preserves whitespace decoded inside local image filenames', () {
+      const markdown = '![Trailing](trailing.png.%20)';
+      final image = BiblePediaMarkdown.parse(markdown).images.single;
+
+      expect(image.source, 'trailing.png. ');
+      expect(image.sourceSpan!.textIn(markdown), markdown);
+    });
+
     test('produces canonical visible text without destinations or markup', () {
       const markdown = '''
 # **Witnesses**

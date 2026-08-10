@@ -217,6 +217,46 @@ id: concept/encoded
       );
     });
 
+    test('preserves decoded filename whitespace until sanitization', () async {
+      final concepts = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Concepts',
+      );
+      await concepts.create();
+      await File(
+        '${vaultDirectory.path}${Platform.pathSeparator}'
+        'trailing.png.\u00a0',
+      ).writeAsBytes([1, 2, 3]);
+      await File(
+        '${concepts.path}${Platform.pathSeparator}EncodedWhitespace.md',
+      ).writeAsString('''
+---
+id: concept/encoded-whitespace
+---
+![Trailing](trailing.png.%C2%A0)
+''');
+
+      final report = await const ObsidianVaultImporter().importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+
+      final entry = report.entries.single;
+      expect(
+        entry.images.single.source,
+        'images/concept/encoded-whitespace/trailing.png',
+      );
+      expect(
+        entry.descriptionMarkdown,
+        '![Trailing](images/concept/encoded-whitespace/trailing.png)',
+      );
+      expect(
+        report.warnings.where(
+          (warning) => warning.message.contains('Could not resolve image'),
+        ),
+        isEmpty,
+      );
+    });
+
     test(
       'sanitizes reserved, trailing, and C0 image basename characters',
       () async {
@@ -246,11 +286,24 @@ id: concept/reserved
           outputDirectory: outputDirectory,
         );
 
-        expect(report.entries.single.images.map((image) => image.source), [
+        final entry = report.entries.single;
+        expect(entry.images.map((image) => image.source), [
           'images/concept/reserved/_CON.png',
           'images/concept/reserved/trailing.png',
           'images/concept/reserved/control-.png',
         ]);
+        expect(
+          entry.descriptionMarkdown,
+          '![Reserved](images/concept/reserved/_CON.png)\n'
+          '![Trailing](images/concept/reserved/trailing.png)\n'
+          '![Control](images/concept/reserved/control-.png)',
+        );
+        expect(
+          report.warnings.where(
+            (warning) => warning.message.contains('Could not resolve image'),
+          ),
+          isEmpty,
+        );
         for (final basename in ['_CON.png', 'trailing.png', 'control-.png']) {
           expect(
             await File(

@@ -955,7 +955,11 @@ _ParsedNote _parseNote(
   }
 
   for (final match in _parsedMarkdownImages(contentForLinksAndImages)) {
-    final imageSource = _markdownDestination(match.destination);
+    // The compiled Markdown document has already removed destination syntax
+    // (angle brackets and titles) and decoded local path escapes. Preserve the
+    // resulting logical source exactly: trailing whitespace may have been
+    // authored as `%20` and can be part of a valid POSIX filename.
+    final imageSource = match.destination;
     if (_isImagePath(imageSource) || _isRemoteImageUri(imageSource)) {
       images.add(
         _ImageLink(source: imageSource, altText: match.altText.trim()),
@@ -1639,7 +1643,11 @@ Future<File?> _resolveLocalImage(
   required String resolvedVaultPath,
   required Map<String, List<File>> imagesByName,
 }) async {
-  var cleaned = source.trim();
+  // All authoring inputs are normalized at their parsing boundary. In
+  // particular, compiled Markdown destinations may contain significant
+  // leading or trailing whitespace decoded from `%20`; trimming here changes
+  // the filename and prevents the source from resolving on POSIX filesystems.
+  var cleaned = source;
   final suffix = cleaned.indexOf(RegExp(r'[?#]'));
   if (suffix >= 0) {
     cleaned = cleaned.substring(0, suffix);
@@ -1873,7 +1881,7 @@ String _rewriteMarkdown(
 ) {
   var rewritten = _replaceMarkdownImages(markdown, (match) {
     final alt = match.altText.trim();
-    final source = _markdownDestination(match.destination);
+    final source = match.destination;
     final image = imagesByOriginalSource[_imageSourceKey(source)];
     return image == null
         ? (alt.isEmpty ? p.basenameWithoutExtension(source) : alt)
@@ -2084,18 +2092,6 @@ bool _isMarkdownAsciiPunctuation(int code) =>
 String _markdownImagePath(String source) =>
     RegExp(r'[\s()]').hasMatch(source) ? '<$source>' : source;
 
-String _markdownDestination(String value) {
-  var result = value.trim();
-  if (result.startsWith('<') && result.contains('>')) {
-    return result.substring(1, result.indexOf('>')).trim();
-  }
-  final title = RegExp(r'''^(.+?)\s+["'].*["']\s*$''').firstMatch(result);
-  if (title != null) {
-    result = title.group(1)!.trim();
-  }
-  return result;
-}
-
 String _cleanListItem(String line) =>
     line.trim().replaceFirst(RegExp(r'^(?:[-*+]\s+|\d+[.)]\s+)'), '').trim();
 
@@ -2149,9 +2145,10 @@ bool _isRemoteImageUri(String value) {
 
 String _imageSourceKey(String value) {
   // URL paths, data payloads, and POSIX filenames can all be case-sensitive.
-  // Deduplicating different spellings is less harmful than conflating two
-  // distinct authored images, so source identity is exact after trimming.
-  return value.trim();
+  // Parsing boundaries already remove syntactic whitespace, while decoded
+  // whitespace inside a Markdown destination is significant. Keep source
+  // identity exact so `image.png` and `image.png%20` cannot be conflated.
+  return value;
 }
 
 String _safeFileName(String value) {
