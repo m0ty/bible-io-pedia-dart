@@ -29,6 +29,15 @@ void main() {
 
     expect(bundle.languageCode, 'en');
     expect(bundle.contentVersion, '1.0.0');
+    expect(
+      bundle.provenance.generatorRevision,
+      'a29da7b7a7e834ed9a293805dbc21d6a1a87fd96',
+    );
+    expect(
+      bundle.provenance.sourceRevision,
+      'sha256-tree:'
+      '4b33075f9cf67fdec1995434e93f660431cc8aa618d07f89ac14328b39df6cec',
+    );
     expect(bundle.length, repository.length);
     expect(
       rawBundleEntries.every(
@@ -61,16 +70,13 @@ void main() {
       expect(repository.entryById(entry.id), entry, reason: entry.id);
     }
 
-    final john3 = bundle.encyclopedia.entriesForChapter(
+    final john3 = bundle.entriesForChapter(
       book: BibleBookEnum.john,
       chapter: 3,
     );
     expect(john3, isNotEmpty);
     expect(
-      bundle.encyclopedia.entriesForChapter(
-        book: BibleBookEnum.genesis,
-        chapter: 1,
-      ),
+      bundle.entriesForChapter(book: BibleBookEnum.genesis, chapter: 1),
       isEmpty,
     );
   });

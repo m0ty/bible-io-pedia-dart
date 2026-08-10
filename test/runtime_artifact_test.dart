@@ -120,6 +120,35 @@ void main() {
     );
   });
 
+  test('export rejects image metadata with a false SHA-256 digest', () async {
+    final bundleFile = File(p.join(source.path, 'encyclopedia.bundle.json'));
+    final bundleJson = jsonDecode(await bundleFile.readAsString()) as Map;
+    final bundleEntries = bundleJson['entries'] as List;
+    final bundleImage =
+        ((bundleEntries.single as Map)['images'] as List).single as Map;
+    bundleImage['sha256'] = '0' * 64;
+    await bundleFile.writeAsString(jsonEncode(bundleJson));
+
+    final entryFile = File(
+      p.join(source.path, 'entries', 'person', 'test.json'),
+    );
+    final entryJson = jsonDecode(await entryFile.readAsString()) as Map;
+    final entryImage = (entryJson['images'] as List).single as Map;
+    entryImage['sha256'] = '0' * 64;
+    await entryFile.writeAsString(jsonEncode(entryJson));
+
+    await expectLater(
+      RuntimeArtifact.export(sourceDirectory: source, outputDirectory: runtime),
+      throwsA(
+        isA<FormatException>().having(
+          (error) => error.message,
+          'message',
+          contains('declared SHA-256'),
+        ),
+      ),
+    );
+  });
+
   test('export rejects a stale bundle before replacing output', () async {
     await RuntimeArtifact.export(
       sourceDirectory: source,
@@ -282,6 +311,7 @@ void main() {
       'images/question?.png',
       'images/trailing-dot.',
       'images/trailing-space ',
+      'images/control\u{7f}.png',
     ]) {
       expect(
         () => RuntimeArtifactFile(path: path, sha256: '0' * 64, byteLength: 0),

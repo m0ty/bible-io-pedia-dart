@@ -1,0 +1,255 @@
+import 'package:bible_pedia_dart/bible_pedia.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('BiblePediaMarkdown', () {
+    test('produces canonical visible text without destinations or markup', () {
+      const markdown = '''
+# **Witnesses**
+
+See [Abraham](entry://person/abraham), ![portrait](images/abraham.png).
+> `covenant` &amp; <em>promise</em>
+
+[hidden]: entry://person/hidden
+''';
+
+      expect(
+        BiblePediaMarkdown.toPlainText(markdown),
+        'Witnesses See Abraham, portrait. covenant & promise',
+      );
+      expect(markdownToPlainText(markdown), isNot(contains('entry://')));
+    });
+
+    test('retains labels for nested link destinations', () {
+      expect(
+        markdownToPlainText(
+          '[Visible](https://example.test/a_(hidden)) and '
+          '![Alt](<images/a)b.png>)',
+        ),
+        'Visible and Alt',
+      );
+    });
+
+    test('retains escaped and code punctuation as visible text', () {
+      expect(
+        markdownToPlainText(
+          r'\*literal\*, `a*b`, snake_case, and a*b but **strong**',
+        ),
+        '*literal*, a*b, snake_case, and a*b but strong',
+      );
+      expect(
+        markdownToPlainText('''
+~~~text
+a_b | c*d
+~~~
+'''),
+        'a_b | c*d',
+      );
+      expect(markdownToPlainText('`a\n*b*`'), 'a *b*');
+      expect(
+        markdownToPlainText('''
+```text
+a_b | c*d
+'''),
+        'a_b | c*d',
+      );
+      expect(
+        markdownToPlainText('''
+```text
+a_b
+~~~
+'''),
+        'a_b ~~~',
+      );
+    });
+
+    test('supports escaped, nested, and shortcut reference labels', () {
+      expect(
+        markdownToPlainText(r'''
+[Promise [kept]](entry://concept/promise)
+[A \] label][proof], [Shortcut], and [Escaped \*name\*].
+
+[proof]: https://example.test/proof
+[shortcut]: entry://concept/shortcut
+[escaped \*name\*]: entry://concept/escaped
+'''),
+        'Promise [kept] A ] label, Shortcut, and Escaped *name*.',
+      );
+    });
+
+    test('gives inline links precedence over matching reference labels', () {
+      expect(
+        markdownToPlainText('''
+[Visible](https://inline.test/path)
+[visible]: https://reference.test/path
+'''),
+        'Visible',
+      );
+    });
+
+    test('recursively reduces images nested inside links to alt text', () {
+      expect(
+        markdownToPlainText(r'''
+[![Inline portrait](images/portrait.png)](entry://person/abraham)
+[![Reference portrait][portrait]][profile]
+
+[portrait]: images/portrait.png
+[profile]: entry://person/abraham
+'''),
+        'Inline portrait Reference portrait',
+      );
+    });
+
+    test('round-trips authored text that resembles protection tokens', () {
+      const tokenLikeText = '\u{e000}0\u{e001} and \u{e000}999\u{e001}';
+      expect(
+        markdownToPlainText('$tokenLikeText, `a*b`, and \\*literal\\*'),
+        '$tokenLikeText, a*b, and *literal*',
+      );
+      expect(
+        markdownToPlainText('\u{e000}[](hidden)\u{e000}0\u{e001} and `code`'),
+        '\u{e000}\u{e000}0\u{e001} and code',
+      );
+      expect(
+        markdownToPlainText('&#xE000;0&#xE001; and `code`'),
+        '\u{e000}0\u{e001} and code',
+      );
+    });
+  });
+
+  group('PediaEntryUri', () {
+    final entry = EncyclopediaEntry(
+      id: 'person/abraham',
+      legacyIds: const ['Person_Abraham'],
+      title: 'Abraham',
+      type: EntryType.person,
+      descriptionMarkdown: '',
+      sourcePath: 'People/Abraham.md',
+    );
+    final dataset = BibleEncyclopediaBundle(
+      languageCode: 'en',
+      contentVersion: 'test',
+      entries: [entry],
+    );
+
+    test('round-trips and resolves a canonical deep link', () {
+      final target = PediaEntryUri.parse('entry://person/abraham');
+
+      expect(target.entryId, 'person/abraham');
+      expect(target.uri.scheme, 'entry');
+      expect(target.toString(), 'entry://person/abraham');
+      expect(target.resolve(dataset).kind, EntryResolutionKind.canonical);
+    });
+
+    test('keeps legacy resolution separate from safe canonical URIs', () {
+      expect(
+        dataset.resolveEntry('Person_Abraham').kind,
+        EntryResolutionKind.legacyRedirect,
+      );
+      expect(PediaEntryUri.tryParse('entry://Person_Abraham'), isNull);
+    });
+
+    test('rejects encoded, decorated, traversing, and foreign links', () {
+      for (final source in [
+        'entry://person%2Fabraham',
+        'entry://person/abraham?from=history',
+        'entry://person/abraham#section',
+        'entry://person/../secret',
+        'https://example.test/person/abraham',
+      ]) {
+        expect(PediaEntryUri.tryParse(source), isNull, reason: source);
+      }
+    });
+  });
+
+  group('EncyclopediaImageSource', () {
+    test('returns typed local, remote, and inline sources', () {
+      final local = EncyclopediaImageSource.parse(r'images\people\abraham.png');
+      final remote = EncyclopediaImageSource.parse(
+        'https://example.test/abraham.png',
+      );
+      final data = EncyclopediaImageSource.parse('data:image/png;base64,AA==');
+
+      expect(local, isA<LocalImageSource>());
+      expect(
+        (local as LocalImageSource).portablePath,
+        'images/people/abraham.png',
+      );
+      expect((remote as RemoteImageSource).uri.host, 'example.test');
+      expect((data as DataImageSource).mimeType, 'image/png');
+      expect(EncyclopediaImageSource.tryParse('../secret.png'), isNull);
+    });
+
+    test('rejects ambiguous or non-portable local image paths', () {
+      for (final source in [
+        '',
+        '.',
+        'images//a.png',
+        'images/a:b.png',
+        'images/CON.png',
+        'images/trailing. ',
+        'images/control\u{7f}.png',
+      ]) {
+        expect(
+          EncyclopediaImageSource.tryParse(source),
+          isNull,
+          reason: source,
+        );
+      }
+    });
+
+    test('rejects malformed and contradictory data image MIME types', () {
+      expect(EncyclopediaImageSource.tryParse('data:image/,x'), isNull);
+      expect(
+        () => EncyclopediaImage(
+          source: 'data:image/png;base64,AA==',
+          altText: 'inline',
+          mimeType: 'image/jpeg',
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => EncyclopediaImage(
+          source: 'data:image/png;base64,AA==',
+          altText: 'inline',
+          sha256: List.filled(64, '0').join(),
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('rejects raw whitespace and controls in URI image sources', () {
+      for (final source in [
+        'https://example.test/a b.png',
+        'https://example.test/a\tb.png',
+        'https://example.test/a\nb.png',
+        'data:image/svg+xml,<svg> </svg>',
+        'data:image/svg+xml,<svg>\n</svg>',
+        'data:image/png;base64,AA==\u{7f}',
+      ]) {
+        expect(
+          EncyclopediaImageSource.tryParse(source),
+          isNull,
+          reason: source,
+        );
+      }
+    });
+
+    test('image metadata and its typed source survive JSON', () {
+      final image = EncyclopediaImage(
+        source: 'images/abraham.png',
+        altText: 'Abraham looking at the stars',
+        caption: 'The promise to Abraham',
+        credit: 'Example Museum',
+        license: 'CC-BY-4.0',
+        mimeType: 'image/png',
+        aspectRatio: 1.5,
+        sha256: List.filled(64, 'a').join(),
+      );
+
+      final restored = EncyclopediaImage.fromJson(image.toJson());
+      expect(restored, image);
+      expect(restored.imageSource, isA<LocalImageSource>());
+    });
+  });
+}

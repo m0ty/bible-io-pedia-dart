@@ -1,7 +1,13 @@
+import 'dart:math' as math;
+
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
 import 'entry_type.dart';
+import 'markdown.dart';
+import 'passage_traversal.dart';
 import 'search_hit.dart';
+import 'search_normalization.dart';
+import 'search_result.dart';
 
 /// Internal, immutable search index built once per encyclopedia instance.
 final class EncyclopediaSearchIndex {
@@ -19,8 +25,7 @@ final class EncyclopediaSearchIndex {
         (count) => count + 1,
         ifAbsent: () => 1,
       );
-      for (final tag
-          in entry.tags.map((tag) => tag.trim().toLowerCase()).toSet()) {
+      for (final tag in entry.tags.map(normalizeFacetText).toSet()) {
         tagCounts.update(tag, (count) => count + 1, ifAbsent: () => 1);
       }
     }
@@ -51,307 +56,409 @@ final class EncyclopediaSearchIndex {
   /// Cached number of entries for each stable category ID that occurs.
   final Map<String, int> categoryCounts;
 
-  /// Cached number of entries for each normalized tag that occurs.
+  /// Cached number of entries for each canonical lowercase tag that occurs.
   final Map<String, int> tagCounts;
 
-  List<SearchHit> search(EncyclopediaQuery query) {
-    final normalizedText = query.text.toLowerCase();
-    final hits = <({SearchHit hit, int sourceIndex})>[];
+  /// Backward-compatible hit-only view of [searchResult].
+  List<SearchHit> search(EncyclopediaQuery query) => searchResult(query).hits;
+
+  SearchResult searchResult(EncyclopediaQuery query) {
+    final normalizedText = normalizeSearchText(query.text);
+    final matches = <({SearchHit hit, _SearchDocument document})>[];
 
     for (final document in _documents) {
-      if (query.types.isNotEmpty &&
-          !query.types.contains(document.entry.type)) {
-        continue;
-      }
-      if (query.categories.isNotEmpty &&
-          !query.categories.contains(document.entry.categoryId)) {
-        continue;
-      }
-      if (query.tags.isNotEmpty &&
-          !document.normalizedTags.any(query.tags.contains)) {
+      if (!query.filter.matches(document.entry)) continue;
+      final bibleReference = query.bibleReference;
+      if (bibleReference != null &&
+          !document.entry.bibleReferences.any(
+            (citation) => citation.overlapsPassage(bibleReference),
+          )) {
         continue;
       }
 
       final match = normalizedText.isEmpty
-          ? _SearchMatch(
-              score: 0,
-              field: null,
-              snippet: document.description.isEmpty
-                  ? document.entry.title
-                  : _excerpt(document.description, '', matchIndex: 0),
-            )
+          ? document.filterOnlyMatch()
           : document.match(normalizedText);
       if (match == null) continue;
-
-      hits.add((
-        hit: SearchHit(
-          entry: document.entry,
-          score: match.score,
-          matchedField: match.field,
-          snippet: match.snippet,
-        ),
-        sourceIndex: document.sourceIndex,
-      ));
+      matches.add((hit: match, document: document));
     }
 
-    if (normalizedText.isNotEmpty) {
-      hits.sort((left, right) {
-        final scoreComparison = right.hit.score.compareTo(left.hit.score);
-        return scoreComparison != 0
-            ? scoreComparison
-            : left.sourceIndex.compareTo(right.sourceIndex);
-      });
-    }
-
+    _sortMatches(matches, query.sort, hasText: normalizedText.isNotEmpty);
+    final facets = _buildFacets(matches);
+    final totalCount = matches.length;
+    final start = query.resolvedOffset;
     final limit = query.limit;
-    final selected = limit == null || limit >= hits.length
-        ? hits
-        : hits.take(limit);
-    return List<SearchHit>.unmodifiable(selected.map((value) => value.hit));
+    final end = start >= totalCount
+        ? start
+        : math.min(totalCount, limit == null ? totalCount : start + limit);
+    final selected = start >= totalCount
+        ? const <({SearchHit hit, _SearchDocument document})>[]
+        : matches.sublist(start, end);
+
+    return SearchResult(
+      hits: selected.map((value) => value.hit),
+      totalCount: totalCount,
+      facets: facets,
+      offset: start,
+      sort: query.sort,
+      nextCursor: end < totalCount ? encodeSearchCursor(end) : null,
+    );
   }
+}
+
+void _sortMatches(
+  List<({SearchHit hit, _SearchDocument document})> matches,
+  SearchSort sort, {
+  required bool hasText,
+}) {
+  matches.sort((left, right) {
+    final comparison = switch (sort) {
+      SearchSort.relevance when hasText => right.hit.score.compareTo(
+        left.hit.score,
+      ),
+      SearchSort.relevance || SearchSort.sourceOrder => 0,
+      SearchSort.titleAscending => left.document.normalizedTitle.compareTo(
+        right.document.normalizedTitle,
+      ),
+      SearchSort.titleDescending => right.document.normalizedTitle.compareTo(
+        left.document.normalizedTitle,
+      ),
+    };
+    return comparison != 0
+        ? comparison
+        : left.document.sourceIndex.compareTo(right.document.sourceIndex);
+  });
+}
+
+SearchFacets _buildFacets(
+  Iterable<({SearchHit hit, _SearchDocument document})> matches,
+) {
+  final types = <EntryType, int>{for (final type in EntryType.values) type: 0};
+  final categories = <String, int>{};
+  final tags = <String, int>{};
+  for (final match in matches) {
+    final entry = match.document.entry;
+    types.update(entry.type, (count) => count + 1);
+    categories.update(
+      entry.categoryId,
+      (count) => count + 1,
+      ifAbsent: () => 1,
+    );
+    for (final tag in entry.tags.map(normalizeFacetText).toSet()) {
+      tags.update(tag, (count) => count + 1, ifAbsent: () => 1);
+    }
+  }
+  return SearchFacets(types: types, categories: categories, tags: tags);
 }
 
 final class _SearchDocument {
   factory _SearchDocument(int sourceIndex, EncyclopediaEntry entry) {
     final description = markdownToPlainText(entry.descriptionMarkdown);
-    return _SearchDocument._(sourceIndex, entry, description: description);
+    final title = _SearchField(SearchMatchedField.title, entry.title);
+    final aliases = [
+      for (final alias in entry.aliases)
+        _SearchField(SearchMatchedField.alias, alias),
+    ];
+    final tags = [
+      for (final tag in entry.tags) _SearchField(SearchMatchedField.tag, tag),
+    ];
+    final ids = [
+      _SearchField(SearchMatchedField.id, entry.id),
+      for (final id in entry.legacyIds) _SearchField(SearchMatchedField.id, id),
+    ];
+    final descriptionField = _SearchField(
+      SearchMatchedField.description,
+      description,
+      excerpt: true,
+    );
+    return _SearchDocument._(
+      sourceIndex,
+      entry,
+      title,
+      aliases,
+      tags,
+      ids,
+      descriptionField,
+      [title, ...aliases, ...tags, ...ids, descriptionField],
+    );
   }
 
-  _SearchDocument._(this.sourceIndex, this.entry, {required this.description})
-    : title = _normalizeSearchText(entry.title),
-      aliases = [
-        for (final alias in entry.aliases) _normalizeSearchText(alias),
-      ],
-      normalizedTags = [
-        for (final tag in entry.tags) _normalizeSearchText(tag),
-      ],
-      ids = [entry.id, ...entry.legacyIds],
-      normalizedIds = [
-        entry.id.toLowerCase(),
-        for (final id in entry.legacyIds) id.toLowerCase(),
-      ],
-      normalizedDescription = _normalizeSearchText(description);
+  const _SearchDocument._(
+    this.sourceIndex,
+    this.entry,
+    this.title,
+    this.aliases,
+    this.tags,
+    this.ids,
+    this.description,
+    this.fields,
+  );
 
   final int sourceIndex;
   final EncyclopediaEntry entry;
-  final String title;
-  final List<String> aliases;
-  final List<String> normalizedTags;
-  final List<String> ids;
-  final List<String> normalizedIds;
-  final String description;
-  final String normalizedDescription;
+  final _SearchField title;
+  final List<_SearchField> aliases;
+  final List<_SearchField> tags;
+  final List<_SearchField> ids;
+  final _SearchField description;
+  final List<_SearchField> fields;
 
-  _SearchMatch? match(String needle) {
-    if (title == needle) {
-      return _SearchMatch(
-        score: 1000,
-        field: SearchMatchedField.title,
-        snippet: entry.title,
-      );
-    }
+  String get normalizedTitle => title.normalized.value;
 
-    final exactAliasIndex = aliases.indexOf(needle);
-    if (exactAliasIndex >= 0) {
-      return _SearchMatch(
-        score: 950,
-        field: SearchMatchedField.alias,
-        snippet: entry.aliases[exactAliasIndex],
-      );
-    }
-
-    if (title.startsWith(needle)) {
-      return _SearchMatch(
-        score: 900,
-        field: SearchMatchedField.title,
-        snippet: entry.title,
-      );
-    }
-
-    final aliasPrefixIndex = aliases.indexWhere(
-      (alias) => alias.startsWith(needle),
+  SearchHit filterOnlyMatch() {
+    final snippet = description.source.isEmpty
+        ? entry.title
+        : description.buildSnippet(const []).text;
+    return SearchHit(
+      entry: entry,
+      score: 0,
+      matchedField: null,
+      snippet: snippet,
     );
-    if (aliasPrefixIndex >= 0) {
-      return _SearchMatch(
-        score: 850,
-        field: SearchMatchedField.alias,
-        snippet: entry.aliases[aliasPrefixIndex],
-      );
+  }
+
+  SearchHit? match(String needle) {
+    final phrase = _phraseMatch(needle);
+    final tokens = needle
+        .split(' ')
+        .where((token) => token.isNotEmpty)
+        .toList();
+    final tokenMatch = tokens.length < 2 ? null : _multiTokenMatch(tokens);
+    final selected = switch ((phrase, tokenMatch)) {
+      (null, null) => null,
+      (final _SearchMatch phrase, null) => phrase,
+      (null, final _SearchMatch tokenMatch) => tokenMatch,
+      (final _SearchMatch phrase, final _SearchMatch tokenMatch) =>
+        phrase.score >= tokenMatch.score ? phrase : tokenMatch,
+    };
+    return selected == null ? null : _toHit(selected);
+  }
+
+  _SearchMatch? _multiTokenMatch(List<String> tokens) {
+    final occurrencesByField = <_SearchField, List<_FieldOccurrence>>{};
+    var bestTokenScore = 0.0;
+    for (final token in tokens) {
+      _FieldOccurrence? best;
+      for (final field in fields) {
+        final index = field.normalized.value.indexOf(token);
+        if (index < 0) continue;
+        final occurrence = _FieldOccurrence(
+          field: field,
+          start: index,
+          end: index + token.length,
+          score: _tokenScore(field, token, index),
+        );
+        occurrencesByField.putIfAbsent(field, () => []).add(occurrence);
+        if (best == null || occurrence.score > best.score) best = occurrence;
+      }
+      if (best == null) return null;
+      bestTokenScore += best.score;
     }
 
-    final titleIndex = title.indexOf(needle);
-    if (titleIndex >= 0) {
-      return _SearchMatch(
-        score: 800,
-        field: SearchMatchedField.title,
-        snippet: entry.title,
-      );
+    final representative = occurrencesByField.entries.reduce((left, right) {
+      if (left.value.length != right.value.length) {
+        return left.value.length > right.value.length ? left : right;
+      }
+      return _fieldWeight(left.key) >= _fieldWeight(right.key) ? left : right;
+    });
+    return _SearchMatch(
+      field: representative.key,
+      score: bestTokenScore / tokens.length - 25,
+      ranges: [
+        for (final occurrence in representative.value)
+          (start: occurrence.start, end: occurrence.end),
+      ],
+    );
+  }
+
+  _SearchMatch? _phraseMatch(String needle) {
+    _SearchMatch? find(_SearchField field, double score) {
+      final index = field.normalized.value.indexOf(needle);
+      return index < 0
+          ? null
+          : _SearchMatch(
+              field: field,
+              score: score,
+              ranges: [(start: index, end: index + needle.length)],
+            );
     }
 
-    final aliasIndex = aliases.indexWhere((alias) => alias.contains(needle));
-    if (aliasIndex >= 0) {
-      return _SearchMatch(
-        score: 750,
-        field: SearchMatchedField.alias,
-        snippet: entry.aliases[aliasIndex],
-      );
+    if (title.normalized.value == needle) return find(title, 1000);
+    for (final alias in aliases) {
+      if (alias.normalized.value == needle) return find(alias, 950);
     }
-
-    final exactTagIndex = normalizedTags.indexOf(needle);
-    if (exactTagIndex >= 0) {
-      return _SearchMatch(
-        score: 700,
-        field: SearchMatchedField.tag,
-        snippet: entry.tags[exactTagIndex],
-      );
+    if (title.normalized.value.startsWith(needle)) return find(title, 900);
+    for (final alias in aliases) {
+      if (alias.normalized.value.startsWith(needle)) return find(alias, 850);
     }
-
-    final tagIndex = normalizedTags.indexWhere((tag) => tag.contains(needle));
-    if (tagIndex >= 0) {
-      return _SearchMatch(
-        score: 650,
-        field: SearchMatchedField.tag,
-        snippet: entry.tags[tagIndex],
-      );
+    if (title.normalized.value.contains(needle)) return find(title, 800);
+    for (final alias in aliases) {
+      if (alias.normalized.value.contains(needle)) return find(alias, 750);
     }
-
-    final idIndex = normalizedIds.indexWhere((id) => id.contains(needle));
-    if (idIndex >= 0) {
-      return _SearchMatch(
-        score: 500,
-        field: SearchMatchedField.id,
-        snippet: ids[idIndex],
-      );
+    for (final tag in tags) {
+      if (tag.normalized.value == needle) return find(tag, 700);
     }
-
-    final descriptionIndex = normalizedDescription.indexOf(needle);
-    if (descriptionIndex >= 0) {
-      return _SearchMatch(
-        score: 300,
-        field: SearchMatchedField.description,
-        snippet: _excerpt(description, needle, matchIndex: descriptionIndex),
-      );
+    for (final tag in tags) {
+      if (tag.normalized.value.contains(needle)) return find(tag, 650);
     }
-
+    for (final id in ids) {
+      if (id.normalized.value.contains(needle)) return find(id, 500);
+    }
+    if (description.normalized.value.contains(needle)) {
+      return find(description, 300);
+    }
     return null;
   }
+
+  SearchHit _toHit(_SearchMatch match) {
+    final sourceRanges = [
+      for (final range in match.ranges)
+        match.field.normalized.sourceRange(range.start, range.end),
+    ];
+    final snippet = match.field.buildSnippet(sourceRanges);
+    return SearchHit.highlighted(
+      entry: entry,
+      score: match.score,
+      matchedField: match.field.kind,
+      snippet: snippet.text,
+      highlightRanges: snippet.ranges,
+    );
+  }
+}
+
+double _tokenScore(_SearchField field, String token, int index) {
+  final value = field.normalized.value;
+  final quality = value == token ? 20 : (index == 0 ? 10 : 0);
+  return _fieldWeight(field) + quality;
+}
+
+double _fieldWeight(_SearchField field) => switch (field.kind) {
+  SearchMatchedField.title => 800,
+  SearchMatchedField.alias => 750,
+  SearchMatchedField.tag => 650,
+  SearchMatchedField.id => 500,
+  SearchMatchedField.description => 300,
+};
+
+final class _SearchField {
+  _SearchField(this.kind, this.source, {this.excerpt = false})
+    : normalized = NormalizedSearchText(source);
+
+  final SearchMatchedField kind;
+  final String source;
+  final bool excerpt;
+  final NormalizedSearchText normalized;
+
+  ({String text, List<SearchHighlightRange> ranges}) buildSnippet(
+    Iterable<({int start, int end})> sourceRanges,
+  ) {
+    final ranges = _mergeRanges(sourceRanges);
+    if (!excerpt || source.length <= _maximumSnippetLength) {
+      return (
+        text: source,
+        ranges: [
+          for (final range in ranges)
+            SearchHighlightRange(start: range.start, end: range.end),
+        ],
+      );
+    }
+
+    final focus = ranges.isEmpty ? 0 : ranges.first.start;
+    var start = math.max(0, focus - _maximumSnippetLength ~/ 2);
+    var end = math.min(source.length, start + _maximumSnippetLength);
+    if (end - start < _maximumSnippetLength) {
+      start = math.max(0, end - _maximumSnippetLength);
+    }
+    start = _safeUtf16Start(source, start);
+    end = _safeUtf16End(source, end);
+    while (start < end && _isWhitespaceCodeUnit(source.codeUnitAt(start))) {
+      start++;
+    }
+    while (end > start && _isWhitespaceCodeUnit(source.codeUnitAt(end - 1))) {
+      end--;
+    }
+
+    final hasPrefix = start > 0;
+    final hasSuffix = end < source.length;
+    final prefixLength = hasPrefix ? 1 : 0;
+    final text =
+        '${hasPrefix ? '…' : ''}${source.substring(start, end)}'
+        '${hasSuffix ? '…' : ''}';
+    final visibleRanges = <SearchHighlightRange>[];
+    for (final range in ranges) {
+      final clippedStart = math.max(start, range.start);
+      final clippedEnd = math.min(end, range.end);
+      if (clippedStart >= clippedEnd) continue;
+      visibleRanges.add(
+        SearchHighlightRange(
+          start: prefixLength + clippedStart - start,
+          end: prefixLength + clippedEnd - start,
+        ),
+      );
+    }
+    return (text: text, ranges: visibleRanges);
+  }
+}
+
+const _maximumSnippetLength = 140;
+
+int _safeUtf16Start(String source, int offset) {
+  if (offset <= 0 || offset >= source.length) return offset;
+  return _isLowSurrogate(source.codeUnitAt(offset)) ? offset - 1 : offset;
+}
+
+int _safeUtf16End(String source, int offset) {
+  if (offset <= 0 || offset >= source.length) return offset;
+  return _isLowSurrogate(source.codeUnitAt(offset)) ? offset + 1 : offset;
+}
+
+bool _isLowSurrogate(int value) => value >= 0xdc00 && value <= 0xdfff;
+
+bool _isWhitespaceCodeUnit(int value) =>
+    String.fromCharCode(value).trim().isEmpty;
+
+List<({int start, int end})> _mergeRanges(
+  Iterable<({int start, int end})> values,
+) {
+  final sorted = List<({int start, int end})>.of(values)
+    ..sort((left, right) => left.start.compareTo(right.start));
+  if (sorted.isEmpty) return const [];
+  final result = <({int start, int end})>[];
+  var current = sorted.first;
+  for (final next in sorted.skip(1)) {
+    if (next.start <= current.end) {
+      current = (start: current.start, end: math.max(current.end, next.end));
+    } else {
+      result.add(current);
+      current = next;
+    }
+  }
+  result.add(current);
+  return result;
+}
+
+final class _FieldOccurrence {
+  const _FieldOccurrence({
+    required this.field,
+    required this.start,
+    required this.end,
+    required this.score,
+  });
+
+  final _SearchField field;
+  final int start;
+  final int end;
+  final double score;
 }
 
 final class _SearchMatch {
   const _SearchMatch({
-    required this.score,
     required this.field,
-    required this.snippet,
+    required this.score,
+    required this.ranges,
   });
 
+  final _SearchField field;
   final double score;
-  final SearchMatchedField? field;
-  final String snippet;
-}
-
-/// Converts the Markdown subset used by encyclopedia descriptions to visible
-/// plain text. In particular, link destinations are intentionally discarded.
-String markdownToPlainText(String markdown) {
-  var value = markdown;
-  value = value.replaceAll(
-    RegExp(r'^\s*\[[^\]]+\]:\s*\S+.*$', multiLine: true),
-    ' ',
-  );
-  value = value.replaceAllMapped(
-    RegExp(r'!?\[([^\]\r\n]*)\]\s*\[[^\]\r\n]*\]'),
-    (Match match) => match.group(1) ?? '',
-  );
-  value = _stripInlineLinkDestinations(value);
-  value = value.replaceAll(
-    RegExp(r'<(?:https?://|entry://)[^>]+>', caseSensitive: false),
-    ' ',
-  );
-  value = value.replaceAll(RegExp(r'<[^>]+>'), ' ');
-  value = value.replaceAll(RegExp(r'[`*_~#>|]'), ' ');
-  return value.replaceAll(RegExp(r'\s+'), ' ').trim();
-}
-
-String _stripInlineLinkDestinations(String source) {
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    final image =
-        source.codeUnitAt(cursor) == 0x21 &&
-        cursor + 1 < source.length &&
-        source.codeUnitAt(cursor + 1) == 0x5b;
-    final link = source.codeUnitAt(cursor) == 0x5b;
-    if (!image && !link) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    final labelStart = cursor + (image ? 2 : 1);
-    final labelEnd = source.indexOf(']', labelStart);
-    if (labelEnd < 0 ||
-        labelEnd + 1 >= source.length ||
-        source.codeUnitAt(labelEnd + 1) != 0x28) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    final destinationStart = labelEnd + 2;
-    if (destinationStart < source.length &&
-        source.codeUnitAt(destinationStart) == 0x3c) {
-      final angleEnd = source.indexOf('>', destinationStart + 1);
-      if (angleEnd >= 0 &&
-          angleEnd + 1 < source.length &&
-          source.codeUnitAt(angleEnd + 1) == 0x29) {
-        output.write(source.substring(labelStart, labelEnd));
-        cursor = angleEnd + 2;
-        continue;
-      }
-    }
-
-    var depth = 1;
-    var end = destinationStart;
-    var escaped = false;
-    while (end < source.length && depth > 0) {
-      final code = source.codeUnitAt(end);
-      if (escaped) {
-        escaped = false;
-      } else if (code == 0x5c) {
-        escaped = true;
-      } else if (code == 0x28) {
-        depth++;
-      } else if (code == 0x29) {
-        depth--;
-      }
-      end++;
-    }
-    if (depth != 0) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    output.write(source.substring(labelStart, labelEnd));
-    cursor = end;
-  }
-  return output.toString();
-}
-
-String _normalizeSearchText(String value) =>
-    value.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
-
-String _excerpt(String source, String needle, {required int matchIndex}) {
-  const maximumLength = 140;
-  if (source.length <= maximumLength) return source;
-
-  final halfContext = (maximumLength - needle.length) ~/ 2;
-  var start = matchIndex - halfContext;
-  if (start < 0) start = 0;
-  var end = start + maximumLength;
-  if (end > source.length) {
-    end = source.length;
-    start = end - maximumLength;
-  }
-  return '${start == 0 ? '' : '…'}${source.substring(start, end).trim()}'
-      '${end == source.length ? '' : '…'}';
+  final List<({int start, int end})> ranges;
 }

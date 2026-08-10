@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bible_pedia_dart/bible_pedia_io.dart';
+import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -93,7 +94,7 @@ Genesis 12:1-3
       );
       expect(bundle.languageCode, 'en-us');
       expect(bundle.contentVersion, '2026.08.02-test');
-      expect(bundle.encyclopedia, encyclopedia);
+      expect(bundle.encyclopedia, encyclopedia.encyclopedia);
       final abraham = encyclopedia['person/abraham'];
       expect(abraham, isNotNull);
       expect(abraham!.aliases, ['Abram', 'Avram']);
@@ -115,6 +116,10 @@ Genesis 12:1-3
       );
       expect(abraham.images.single.altText, 'Portrait');
       expect(
+        abraham.images.single.sha256,
+        sha256.convert([0x89, 0x50, 0x4e, 0x47]).toString(),
+      );
+      expect(
         await File(
           '${outputDirectory.path}${Platform.pathSeparator}'
           'images${Platform.pathSeparator}person${Platform.pathSeparator}'
@@ -123,6 +128,105 @@ Genesis 12:1-3
         isTrue,
       );
     });
+
+    test('sanitizes every ID segment and DEL in destinations', () async {
+      final concepts = Directory(
+        '${vaultDirectory.path}${Platform.pathSeparator}Concepts',
+      );
+      await concepts.create();
+      const sourceImageName = 'portrait\u007f.png';
+      await File(
+        '${vaultDirectory.path}${Platform.pathSeparator}$sourceImageName',
+      ).writeAsBytes([1, 2, 3]);
+      await File(
+        '${concepts.path}${Platform.pathSeparator}Portable.md',
+      ).writeAsString('''
+---
+id: con/lpt1
+---
+![Portrait]($sourceImageName)
+''');
+
+      final report = await const ObsidianVaultImporter().importVault(
+        vaultDirectory: vaultDirectory,
+        outputDirectory: outputDirectory,
+      );
+
+      final entry = report.entries.single;
+      expect(entry.id, 'con/lpt1');
+      expect(entry.images.single.source, 'images/_con/_lpt1/portrait-.png');
+      expect(
+        await File(
+          '${outputDirectory.path}${Platform.pathSeparator}entries'
+          '${Platform.pathSeparator}_con${Platform.pathSeparator}_lpt1.json',
+        ).exists(),
+        isTrue,
+      );
+      expect(
+        await File(
+          '${outputDirectory.path}${Platform.pathSeparator}images'
+          '${Platform.pathSeparator}_con${Platform.pathSeparator}_lpt1'
+          '${Platform.pathSeparator}portrait-.png',
+        ).exists(),
+        isTrue,
+      );
+
+      final restored = await JsonEncyclopediaRepository.fromDirectory(
+        outputDirectory,
+      ).load();
+      expect(restored['con/lpt1'], entry);
+    });
+
+    test(
+      'sanitizes reserved, trailing, and C0 image basename characters',
+      () async {
+        final concepts = Directory(
+          '${vaultDirectory.path}${Platform.pathSeparator}Concepts',
+        );
+        await concepts.create();
+        const sourceNames = ['CON.png', 'trailing.png. ', 'control\u001f.png'];
+        for (final sourceName in sourceNames) {
+          await File(
+            '${vaultDirectory.path}${Platform.pathSeparator}$sourceName',
+          ).writeAsBytes([1, 2, 3]);
+        }
+        await File(
+          '${concepts.path}${Platform.pathSeparator}Reserved.md',
+        ).writeAsString('''
+---
+id: concept/reserved
+---
+![Reserved](CON.png)
+![Trailing](trailing.png.%20)
+![Control](control%1F.png)
+''');
+
+        final report = await const ObsidianVaultImporter().importVault(
+          vaultDirectory: vaultDirectory,
+          outputDirectory: outputDirectory,
+        );
+
+        expect(report.entries.single.images.map((image) => image.source), [
+          'images/concept/reserved/_CON.png',
+          'images/concept/reserved/trailing.png',
+          'images/concept/reserved/control-.png',
+        ]);
+        for (final basename in ['_CON.png', 'trailing.png', 'control-.png']) {
+          expect(
+            await File(
+              '${outputDirectory.path}${Platform.pathSeparator}images'
+              '${Platform.pathSeparator}concept'
+              '${Platform.pathSeparator}reserved'
+              '${Platform.pathSeparator}$basename',
+            ).exists(),
+            isTrue,
+          );
+        }
+      },
+      skip: Platform.isWindows
+          ? 'Windows cannot create these intentionally non-portable sources.'
+          : false,
+    );
 
     test(
       'keeps unresolved links readable and reports bad references',

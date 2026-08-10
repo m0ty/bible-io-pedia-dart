@@ -109,6 +109,11 @@ ArgParser _buildParser() {
       valueHelp: 'path',
       help: 'JSON EditorialCoverage object, including chapter overrides.',
     )
+    ..addOption(
+      'categories-file',
+      valueHelp: 'path',
+      help: 'JSON array of localized CategoryDescriptor objects.',
+    )
     ..addMultiOption(
       'covered-book',
       valueHelp: 'abbr',
@@ -140,6 +145,11 @@ ArgParser _buildParser() {
       defaultsTo: 'Attribution not supplied',
       valueHelp: 'text',
       help: 'Attribution consumers should display for this content.',
+    )
+    ..addFlag(
+      'release',
+      negatable: false,
+      help: 'Require explicit content, source, and generator revision options.',
     )
     ..addFlag(
       'copy-images',
@@ -277,7 +287,9 @@ Future<void> _runImport(ArgResults results) async {
     );
   }
 
+  _validateReleaseOptions(results);
   final coverage = await _readCoverage(results);
+  final categories = await _readCategories(results);
   final report =
       await ObsidianVaultImporter(
         language: language,
@@ -285,7 +297,9 @@ Future<void> _runImport(ArgResults results) async {
         contentLanguageCode: results.option('content-language')!,
         contentVersion: results.option('content-version')!,
         requireExplicitIds: results.flag('require-explicit-ids'),
+        releaseMode: results.flag('release'),
         coverage: coverage,
+        categories: categories,
         provenance: BundleProvenance(
           generatorName: 'bible_pedia_dart',
           generatorVersion: version,
@@ -353,6 +367,24 @@ Future<void> _runImport(ArgResults results) async {
   }
 }
 
+void _validateReleaseOptions(ArgResults results) {
+  if (!results.flag('release')) return;
+  final missing = <String>[
+    for (final name in const [
+      'content-version',
+      'source-revision',
+      'generator-revision',
+    ])
+      if (!results.wasParsed(name) || _nonBlankOption(results, name) == null)
+        '--$name',
+  ];
+  if (missing.isNotEmpty) {
+    throw ArgumentError(
+      '--release requires explicit ${missing.join(', ')} option(s).',
+    );
+  }
+}
+
 Future<EditorialCoverage> _readCoverage(ArgResults results) async {
   final coveragePath = _nonBlankOption(results, 'coverage-file');
   final coveredBooks = results.multiOption('covered-book');
@@ -396,6 +428,67 @@ Future<EditorialCoverage> _readCoverage(ArgResults results) async {
     );
   }
   return EditorialCoverage(books: books);
+}
+
+Future<List<CategoryDescriptor>?> _readCategories(ArgResults results) async {
+  final categoriesPath = _nonBlankOption(results, 'categories-file');
+  if (categoriesPath == null) return null;
+
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(await File(categoriesPath).readAsString());
+  } on FormatException catch (error) {
+    throw FormatException('invalid category descriptor JSON: ${error.message}');
+  }
+
+  Object? values = decoded;
+  if (decoded is Map && decoded.containsKey('categories')) {
+    values = decoded['categories'];
+  }
+  if (values is! List) {
+    throw const FormatException(
+      'category descriptor JSON must be an array or an object containing a '
+      '"categories" array',
+    );
+  }
+
+  final categories = <CategoryDescriptor>[];
+  final categoryIndexes = <String, int>{};
+  for (var index = 0; index < values.length; index++) {
+    final value = values[index];
+    if (value is! Map) {
+      throw FormatException(
+        'category descriptor at index $index must be an object',
+      );
+    }
+    final Map<String, Object?> json;
+    try {
+      json = Map<String, Object?>.from(value);
+    } on TypeError {
+      throw FormatException(
+        'category descriptor at index $index must have string keys',
+      );
+    }
+    try {
+      final category = CategoryDescriptor.fromJson(json);
+      final previousIndex = categoryIndexes[category.id];
+      if (previousIndex != null) {
+        throw FormatException(
+          '$categoriesPath: duplicate category ID "${category.id}" at '
+          'index $index (first declared at index $previousIndex)',
+        );
+      }
+      categoryIndexes[category.id] = index;
+      categories.add(category);
+    } on FormatException catch (error) {
+      if (error.message.startsWith('$categoriesPath:')) rethrow;
+      throw FormatException(
+        '$categoriesPath: invalid category descriptor at index $index: '
+        '${error.message}',
+      );
+    }
+  }
+  return List<CategoryDescriptor>.unmodifiable(categories);
 }
 
 BibleBookEnum _parseBookOption(String value) {

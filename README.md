@@ -17,15 +17,19 @@ file-system importer and repository live in a separate VM library.
   [`bible_io_references`](https://pub.dev/packages/bible_io_references).
 - Chapter-aware entry lookup that reports the exact citations matching the
   current Bible chapter, plus explicit editorial coverage for empty results.
-- A single, platform-neutral runtime bundle for Flutter, web, desktop, and
-  server consumers, while retaining one JSON file per page.
+- One `BiblePediaDataset` API that keeps metadata, rights, coverage, lookup,
+  search, passage queries, and relationship edges together for UI consumers.
+- A platform-neutral runtime bundle for Flutter, web, desktop, and server
+  consumers, while retaining one JSON file per page.
 - An Obsidian importer that understands `aka` lines, `Mentioned in:`, wiki
   links, Markdown images, Obsidian image embeds, and useful YAML frontmatter.
 - A manifest-backed repository with schema, duplicate-ID, metadata, and path
   traversal validation.
 - Stable validated IDs, legacy redirects, and data-defined categories.
-- Cached ranked plain-text search, passage/verse queries, citation roles,
-  backlinks/count-ready metadata, and typed load failures.
+- Unicode-normalized, token-aware search with highlights, facets, pagination,
+  explicit sorting, shared entry filters, and structured passage constraints.
+- Citation roles, relationship/backlink edges, count-ready metadata, safe
+  `entry://` resolution, typed image sources, and typed load failures.
 - Cross-platform runtime export/verification with SHA-256 file manifests.
 
 ## Add the package to an application
@@ -71,7 +75,10 @@ dart run bible_pedia_dart import `
 
 Useful switches:
 
-- `--no-copy-images` keeps local image paths instead of copying files.
+- `--no-copy-images` keeps vault-relative local image paths instead of copying
+  files. That output is only for consumers that retain the vault as the image
+  base. The runtime exporter has no external image-root option, so reimport
+  with image copying enabled before producing a self-contained artifact.
 - `--language en` restricts reference parsing to English (`he`, `es`, and the
   other package-supported codes also work).
 - `--content-language en` records the encyclopedia prose language independently
@@ -81,7 +88,12 @@ Useful switches:
 - `--coverage-file coverage.json` accepts book defaults and chapter-specific
   editorial overrides. Repeatable `--covered-book` and
   `--partially-covered-book` switches are convenient for whole books.
+- `--categories-file categories.json` supplies the complete JSON array of
+  localized category descriptors (`id`, `label`, `entryType`, and optional
+  `description`) instead of deriving English labels.
 - `--source-revision` and `--generator-revision` make builds traceable.
+- `--release` requires `--content-version`, `--source-revision`, and
+  `--generator-revision` to be supplied explicitly.
 - `--content-license` and `--attribution` travel with every runtime bundle.
 - Imports require explicit immutable `id` frontmatter by default. Use
   `--no-require-explicit-ids` only for a one-time legacy migration; the library
@@ -94,7 +106,17 @@ The checked-in Gospel-coverage beta contains 328 entries and 3,688 unique Bible
 references. The vault currently has no image files, so all generated image
 lists are empty. Of those entries, 162 currently have descriptions and 322
 have one or more Bible references; empty fields remain explicit rather than
-being filled with invented content. The remaining source-data warnings include:
+being filled with invented content.
+
+The checked-in snapshot records the generator commit that normalized its
+curated entries. Its source vault is not version-controlled, so
+`sourceRevision` uses a `sha256-tree:` digest over the importer-consumed files:
+forward-slash relative paths sorted ordinally, with each UTF-8 path and raw file
+body length-prefixed before hashing. This identifies the exact vault snapshot
+without pretending it has a Git commit; the curated bundle may still contain
+reviewed corrections that have not yet been moved back into that vault.
+
+The remaining source-data warnings include:
 
 - two empty notes (`Esau` and `Ishmael`);
 - one duplicate reference in `Sin(ner)`;
@@ -148,43 +170,56 @@ created by this exporter.
 
 ## Use the Dart objects
 
-Load the complete generated encyclopedia:
+Load one complete UI-facing dataset. Both bundle and file-system sources return
+the same `BiblePediaDataset` API, so metadata is not lost between screens:
 
 ```dart
 import 'package:bible_pedia_dart/bible_pedia_io.dart';
 import 'package:bible_io_references/bible_io_references.dart';
 
 Future<void> main() async {
-  final encyclopedia = await JsonEncyclopediaRepository('data').load();
-  final abraham = encyclopedia['person/abraham']!;
+  final BiblePediaDataset dataset =
+      await JsonEncyclopediaRepository('data').load();
+  final abraham = dataset['person/abraham']!;
 
   print(abraham.descriptionMarkdown);
+  print(dataset.rights.attribution);
   for (final citation in abraham.bibleReferences) {
     print(citation.sourceText);       // Matthew 1:1
     print(citation.passage.toJson()); // bible_io_references Passage JSON
   }
 
-  final matches = encyclopedia.search('covenant');
+  final matches = dataset.search('covenant');
   print(matches.map((entry) => entry.title));
 
-  final ranked = encyclopedia.searchHits(
+  final results = dataset.searchResults(
     EncyclopediaQuery(
       text: 'city of david',
-      types: const {EntryType.location},
-      categories: const {'location'},
-      tags: const {'gospel'},
+      filter: EntryFilter(
+        types: const {EntryType.location},
+        categories: const {'location'},
+        tags: const {'gospel', 'jerusalem'},
+        tagMatch: TagMatch.all,
+      ),
+      bibleReference: Passage.parse('Matthew 1-4'),
       limit: 10,
+      offset: 0,
+      sort: SearchSort.relevance,
     ),
   );
-  for (final hit in ranked) {
+  print('${results.totalCount} results; ${results.categoryFacets}');
+  for (final hit in results.hits) {
     print('${hit.score}: ${hit.entry.title} — ${hit.snippet}');
+    print(hit.highlightRanges); // UTF-16 ranges within hit.snippet
   }
 
-  final john3 = encyclopedia.entriesForChapter(
+  final john3 = dataset.entriesForChapter(
     book: BibleBookEnum.john,
     chapter: 3,
+    filter: EntryFilter(tags: const {'gospel'}),
   );
-  for (final match in john3) {
+  print(john3.coverageStatus);
+  for (final match in john3.matches) {
     print(match.entry.title);
     print(match.matchingCitations.map((citation) => citation.sourceText));
   }
@@ -193,16 +228,30 @@ Future<void> main() async {
   print(passage.books);
   print(passage.firstReference);
   print(passage.anchorWithin(BibleBookEnum.acts));
-  final passageMatches = encyclopedia.entriesForPassage(passage);
-  final verseMatches = encyclopedia.entriesForVerse(
+  final passageMatches = dataset.entriesForPassage(passage);
+  final verseMatches = dataset.entriesForVerse(
     book: BibleBookEnum.john,
     chapter: 3,
     verse: 16,
   );
   print('${passageMatches.length} passage matches');
   print('${verseMatches.length} verse matches');
+
+  final deepLink = PediaEntryUri.parse('entry://person/abraham');
+  print(deepLink.resolve(dataset).kind); // EntryResolutionKind.canonical
+  for (final edge in dataset.relationshipsOf(abraham.id)) {
+    print('${edge.direction}: ${edge.label} → ${edge.relatedEntry.title}');
+  }
 }
 ```
+
+Search text is Unicode-normalized and every whitespace-delimited token must
+match (tokens may occur in different indexed fields). Facets cover the full
+filtered result set before pagination. Pass `results.nextCursor` back as the
+next query's `cursor` with the same text, Bible reference, filter, and sort; do
+not combine a cursor with a nonzero offset. Highlight ranges are half-open
+UTF-16 offsets into the returned snippet, ready for Dart `substring` or Flutter
+`TextSpan` splitting.
 
 Or decode one page without using `dart:io`:
 
@@ -221,11 +270,12 @@ Load the consolidated bundle from any source without importing `dart:io`:
 import 'package:bible_pedia_dart/bible_pedia.dart';
 
 final source = await assetOrNetworkLoader('encyclopedia.bundle.json');
-final bundle = BibleEncyclopediaBundle.fromJsonString(source);
-final encyclopedia = bundle.encyclopedia;
-final john3 = bundle.chapterEntries(book: BibleBookEnum.john, chapter: 3);
+final BiblePediaDataset dataset =
+    BibleEncyclopediaBundle.fromJsonString(source);
+final john3 = dataset.chapterEntries(book: BibleBookEnum.john, chapter: 3);
 print(john3.coverageStatus); // CoverageStatus.covered
-final genesis1 = bundle.chapterEntries(book: BibleBookEnum.genesis, chapter: 1);
+final genesis1 =
+    dataset.chapterEntries(book: BibleBookEnum.genesis, chapter: 1);
 print(genesis1.coverageStatus); // CoverageStatus.notCovered
 ```
 
@@ -233,7 +283,61 @@ In Flutter, `assetOrNetworkLoader` can simply be
 `rootBundle.loadString('assets/bible_pedia/encyclopedia.bundle.json')`.
 Bundle and repository loaders expose `EncyclopediaLoadException` subtypes so
 callers can distinguish unsupported schemas, invalid content, and retryable
-repository I/O failures.
+repository I/O failures. A legacy manifest-only repository has no authored
+release metadata, so its dataset reports language `und` and content version
+`legacy-unspecified` instead of impersonating a real release.
+
+## Markdown and media contract
+
+`descriptionMarkdown` uses a deliberately small, renderer-neutral dialect:
+
+- paragraphs, line breaks, ATX headings, block quotes, and ordered or unordered
+  lists;
+- emphasis, strong emphasis, strikethrough, inline code, and fenced code;
+- inline/reference links and images; image alt text is visible prose;
+- canonical entry links spelled exactly as `entry://<canonical-entry-id>`;
+- simple inline HTML; tags are tolerated but carry no plain-text meaning of
+  their own. Angle-bracket HTTP(S) and `entry://` autolinks are treated as
+  destinations rather than searchable prose.
+
+The package does not include Flutter widgets. Applications may choose their
+renderer, but search, snippets, accessibility fallbacks, and other non-widget
+consumers should share the canonical conversion:
+
+```dart
+final plainText = BiblePediaMarkdown.toPlainText(entry.descriptionMarkdown);
+
+final target = PediaEntryUri.tryParse(clickedDestination);
+if (target != null) {
+  final resolution = target.resolve(dataset);
+  // A safe canonical link resolves directly or reports a missing entry.
+}
+```
+
+Formatting punctuation, link/image destinations, reference definitions, and
+HTML tags are excluded from canonical plain text. Backslash-escaped punctuation
+and punctuation inside inline or fenced code remain literal visible text.
+`PediaEntryUri` rejects encoded separators, queries, fragments, traversal, and
+non-canonical IDs; history values that may be legacy IDs should instead use
+`dataset.resolveEntry(storedId)`.
+
+Image sources use the same validation in the importer and runtime model. A UI
+can dispatch without inspecting string prefixes:
+
+```dart
+switch (image.imageSource) {
+  case LocalImageSource source:
+    print(source.portablePath); // resolve against the producer-defined base
+  case RemoteImageSource source:
+    print(source.uri);          // http or https
+  case DataImageSource source:
+    print(source.mimeType);     // image/* data URI
+}
+```
+
+`EncyclopediaImage` also carries optional caption, credit, license, MIME type,
+aspect ratio, and SHA-256 metadata. Applications remain responsible for their
+own network policy, rendering sanitization, cache, and attribution display.
 
 ## JSON contract
 
@@ -257,7 +361,18 @@ that explain why the entry belongs to the requested chapter.
   "categoryId": "person",
   "descriptionMarkdown": "Abraham was son of [Terah](entry://person/terah).",
   "aliases": ["Abram"],
-  "images": [],
+  "images": [
+    {
+      "source": "images/person/abraham.webp",
+      "altText": "Abraham beneath a night sky",
+      "caption": "The promise to Abraham",
+      "credit": "Example Archive",
+      "license": "CC-BY-4.0",
+      "mimeType": "image/webp",
+      "aspectRatio": 1.5,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
   "bibleReferences": [
     {
       "sourceText": "Matthew 1:1",
@@ -271,7 +386,12 @@ that explain why the entry belongs to the requested chapter.
     }
   ],
   "relatedEntries": [
-    {"target": "Terah", "label": "Terah", "entryId": "person/terah"}
+    {
+      "target": "Terah",
+      "label": "Father: Terah",
+      "entryId": "person/terah",
+      "kind": "parent"
+    }
   ],
   "tags": [],
   "sourcePath": "Persons/Abraham.md"
@@ -280,7 +400,9 @@ that explain why the entry belongs to the requested chapter.
 
 ## Obsidian mapping
 
-- Folder names map to `person`, `location`, `event`, or `concept`.
+- English folder names map to `person`, `location`, `event`, or `concept`.
+  Notes in localized folders must declare `categoryId`; when a categories file
+  is supplied, its descriptor determines the note's `EntryType`.
 - YAML `id` is the immutable canonical ID. Once published, title, filename,
   and folder changes must not change it. Old IDs belong in `legacyIds`, and
   `categoryId` selects a stable content-defined category.
@@ -297,12 +419,26 @@ that explain why the entry belongs to the requested chapter.
 - Each nonblank line after `Mentioned in:` is parsed as a `Passage`.
 - Resolved `[[wiki links]]` become links such as
   `[Isaac](entry://person/isaac)` and structured `EntryLink` objects.
+- YAML `relationships` accepts target strings or objects with exactly one of
+  `target` (title/filename lookup) or `entryId` (canonical or legacy-ID
+  lookup), plus optional `label` and `kind`. Resolved legacy IDs are exported
+  as canonical IDs, for example
+  `{entryId: Person_Terah, label: Father, kind: parent}`.
 - `![[image.png|Alt text]]`, `![Alt](image.png)`, and YAML `image`/`images`
   values become `EncyclopediaImage` objects. Local files are copied beneath
-  `data/images/`; HTTP(S) URLs stay remote.
+  `data/images/`; HTTP(S) URLs stay remote. Image values may also be objects
+  with `source`, `altText`, and optional `caption`, `credit`, `license`,
+  `mimeType`, `aspectRatio`, and `sha256` metadata. `data:image/*` sources stay
+  inline and their MIME type and SHA-256 digest are validated; local-image
+  digests are computed from the source bytes, while HTTP(S) hashes remain
+  declarative metadata for the consuming application's fetch policy. Different
+  local path spellings that resolve to the same vault file share one exported
+  image, and every Markdown occurrence is rewritten to that shared path.
 - YAML `aliases`, `tags`, `description`, and `references` are also supported.
   `keyPassages` marks curated citations as `CitationRole.keyPassage`; ordinary
-  references default to `CitationRole.mention`.
+  references default to `CitationRole.mention`. `citations`, `references`, and
+  `keyPassages` may mix legacy strings with `{passage, role}` objects; supported
+  roles are `keyPassage` (or `key`), `mention`, `definition`, and `background`.
 
 The reference package performs broad structural validation, not
 translation-specific canon or verse-existence validation. Its current source

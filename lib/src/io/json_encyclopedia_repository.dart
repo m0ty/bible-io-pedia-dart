@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import '../model/bible_encyclopedia.dart';
+import '../model/bible_pedia_dataset.dart';
+import '../model/encyclopedia_bundle.dart';
 import '../model/encyclopedia_errors.dart';
 import '../model/encyclopedia_entry.dart';
 import '../model/entry_type.dart';
@@ -11,7 +13,7 @@ import '../model/model_support.dart';
 import '../model/pedia_entry_id.dart';
 
 /// Loads a generated encyclopedia from a manifest and per-entry JSON files.
-final class JsonEncyclopediaRepository {
+final class JsonEncyclopediaRepository implements BiblePediaSource {
   JsonEncyclopediaRepository(String rootPath)
     : rootDirectory = Directory(rootPath);
 
@@ -19,8 +21,15 @@ final class JsonEncyclopediaRepository {
 
   final Directory rootDirectory;
 
-  /// Loads `manifest.json` and every entry path declared by it.
-  Future<BibleEncyclopedia> load() async {
+  /// Loads one complete dataset and validates its repository representation.
+  ///
+  /// When `encyclopedia.bundle.json` is present, its metadata is preserved and
+  /// its entries must exactly match `manifest.json` and the per-entry files.
+  /// A legacy repository without a bundle receives unmistakable sentinel
+  /// metadata (`und` and `legacy-unspecified`) rather than a plausible release
+  /// version.
+  @override
+  Future<BiblePediaDataset> load() async {
     try {
       return await _load();
     } on EncyclopediaLoadException {
@@ -49,7 +58,14 @@ final class JsonEncyclopediaRepository {
     }
   }
 
-  Future<BibleEncyclopedia> _load() async {
+  /// Loads only the lower-level entry collection.
+  ///
+  /// Prefer [load] so release metadata and editorial context are not lost.
+  @Deprecated('Use load() and keep the returned BiblePediaDataset')
+  Future<BibleEncyclopedia> loadEncyclopedia() async =>
+      (await load()).encyclopedia;
+
+  Future<BiblePediaDataset> _load() async {
     final rootPath = p.normalize(p.absolute(rootDirectory.path));
     final canonicalRootPath = await _resolveCanonicalPath(
       rootDirectory,
@@ -125,7 +141,59 @@ final class JsonEncyclopediaRepository {
         }
       }
     }
-    return encyclopedia;
+    final bundleFile = File(
+      p.join(rootDirectory.path, 'encyclopedia.bundle.json'),
+    );
+    final bundleEntityType = await FileSystemEntity.type(
+      bundleFile.path,
+      followLinks: false,
+    );
+    if (bundleEntityType != FileSystemEntityType.notFound) {
+      if (bundleEntityType != FileSystemEntityType.file &&
+          bundleEntityType != FileSystemEntityType.link) {
+        throw const FormatException(
+          'repository bundle encyclopedia.bundle.json must be a regular file',
+        );
+      }
+      final canonicalBundlePath = await _resolveCanonicalPath(
+        bundleFile,
+        description: 'repository bundle "${bundleFile.path}"',
+      );
+      if (!p.isWithin(canonicalRootPath, canonicalBundlePath)) {
+        throw const FormatException(
+          'repository bundle resolves outside the repository root',
+        );
+      }
+      final canonicalBundleType = await FileSystemEntity.type(
+        canonicalBundlePath,
+        followLinks: false,
+      );
+      if (canonicalBundleType != FileSystemEntityType.file) {
+        throw const FormatException(
+          'repository bundle encyclopedia.bundle.json must resolve to a '
+          'regular file',
+        );
+      }
+      final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+        await File(canonicalBundlePath).readAsBytes(),
+      );
+      if (bundle.encyclopedia != encyclopedia) {
+        throw const FormatException(
+          'encyclopedia.bundle.json does not match manifest.json and its '
+          'entry files',
+        );
+      }
+      return bundle;
+    }
+
+    // Repositories generated before the consolidated bundle contract contain
+    // no release metadata. Keep them loadable, but make the missing values
+    // explicit rather than returning a metadata-free entry collection.
+    return BibleEncyclopediaBundle(
+      languageCode: 'und',
+      contentVersion: 'legacy-unspecified',
+      entries: encyclopedia.entries,
+    );
   }
 
   Future<EncyclopediaEntry> _loadEntry(

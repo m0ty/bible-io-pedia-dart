@@ -3,21 +3,29 @@ import 'dart:convert';
 import 'package:bible_io_references/bible_io_references.dart';
 
 import 'bible_encyclopedia.dart';
+import 'bible_pedia_dataset.dart';
 import 'bundle_metadata.dart';
 import 'category_descriptor.dart';
 import 'chapter_entry_results.dart';
 import 'editorial_coverage.dart';
 import 'encyclopedia_errors.dart';
 import 'encyclopedia_entry.dart';
+import 'encyclopedia_query.dart';
+import 'entry_filter.dart';
+import 'entry_relationship.dart';
+import 'entry_resolution.dart';
 import 'entry_type.dart';
 import 'model_support.dart';
+import 'passage_entry_match.dart';
+import 'search_hit.dart';
+import 'search_result.dart';
 
 /// A self-contained, platform-neutral encyclopedia data bundle.
 ///
 /// Unlike the manifest repository, a bundle needs only one JSON payload and
 /// does not rely on `dart:io`. This makes it suitable for Flutter assets, web
 /// responses, isolates, and in-memory tests.
-final class BibleEncyclopediaBundle {
+final class BibleEncyclopediaBundle implements BiblePediaDataset {
   factory BibleEncyclopediaBundle({
     int schemaVersion = currentSchemaVersion,
     String datasetId = defaultDatasetId,
@@ -176,65 +184,233 @@ final class BibleEncyclopediaBundle {
   /// Default content revision used by the Obsidian importer.
   static const String defaultContentVersion = '1.0.0';
 
+  @override
   final int schemaVersion;
 
   /// Stable identity shared by releases and translations of this dataset.
+  @override
   final String datasetId;
 
   /// Lowercase BCP-47-style content language, or `und` when unspecified.
+  @override
   final String languageCode;
 
   /// Stable, caller-controlled revision identifier for the bundled content.
+  @override
   final String contentVersion;
 
   /// The validated encyclopedia represented by this bundle.
+  @Deprecated('Use the lookup, search, query, and graph methods on the dataset')
+  @override
   final BibleEncyclopedia encyclopedia;
 
   /// Explicit editorial coverage; never inferred from citations.
+  @override
   final EditorialCoverage coverage;
 
   /// Content-defined categories used to build UI sections and filters.
+  @override
   final List<CategoryDescriptor> categories;
 
   final Map<String, CategoryDescriptor> _categoriesById;
 
   /// Generator and source revision details for reproducibility.
+  @override
   final BundleProvenance provenance;
 
   /// Content license and display attribution.
+  @override
   final ContentRights rights;
 
+  @override
   List<EncyclopediaEntry> get entries => encyclopedia.entries;
 
+  @override
   int get length => encyclopedia.length;
+  @override
+  bool get isEmpty => encyclopedia.isEmpty;
+  @override
+  bool get isNotEmpty => encyclopedia.isNotEmpty;
+
+  /// Cached entry totals by broad type.
+  @override
+  Map<EntryType, int> get typeCounts => encyclopedia.typeCounts;
+
+  /// Cached entry totals by stable, content-defined category ID.
+  @override
+  Map<String, int> get categoryCounts => encyclopedia.categoryCounts;
+
+  /// Cached entry totals by lowercase tag.
+  @override
+  Map<String, int> get tagCounts => encyclopedia.tagCounts;
 
   /// Resolves a stable category descriptor, or `null` when it is unknown.
+  @override
   CategoryDescriptor? categoryById(String id) => _categoriesById[id];
 
   /// Returns the declared editorial status for [book] and [chapter].
+  @override
   CoverageStatus coverageStatus(BibleBookEnum book, int chapter) =>
       coverage.statusFor(book, chapter);
 
+  /// Returns the entry matching a canonical or historical [id].
+  @override
+  EncyclopediaEntry? entryById(String id) => encyclopedia.entryById(id);
+
+  /// Alias for [entryById].
+  @override
+  EncyclopediaEntry? findById(String id) => entryById(id);
+
+  /// Shorthand for [entryById].
+  @override
+  EncyclopediaEntry? operator [](String id) => entryById(id);
+
+  /// Resolves [id] and distinguishes canonical, redirect, and missing IDs.
+  @override
+  EntryResolution resolveEntry(String id) => encyclopedia.resolveEntry(id);
+
+  /// Returns entries of [type] in dataset order.
+  @override
+  List<EncyclopediaEntry> entriesOfType(EntryType type) =>
+      encyclopedia.entriesOfType(type);
+
+  /// Alias for [entriesOfType].
+  @override
+  List<EncyclopediaEntry> filterByType(EntryType type) => entriesOfType(type);
+
+  /// Searches entries using the legacy plain-text convenience API.
+  @override
+  List<EncyclopediaEntry> search(String query) => encyclopedia.search(query);
+
+  /// Performs ranked search with structured filters.
+  @override
+  List<SearchHit> searchHits(EncyclopediaQuery query) =>
+      encyclopedia.searchHits(query);
+
+  /// Performs a UI-facing search with totals, facets, and pagination.
+  @override
+  SearchResult searchResult(EncyclopediaQuery query) =>
+      encyclopedia.searchResult(query);
+
+  /// Plural alias for [searchResult].
+  @override
+  SearchResult searchResults(EncyclopediaQuery query) => searchResult(query);
+
+  /// Concise alias for [searchHits].
+  @override
+  List<SearchHit> query(EncyclopediaQuery query) => searchHits(query);
+
   /// Returns chapter matches together with their explicit editorial status.
+  @override
   ChapterEntryResults entriesForChapter({
     required BibleBookEnum book,
     required int chapter,
     EntryType? type,
+    EntryFilter? filter,
   }) => ChapterEntryResults(
     matches: encyclopedia.entriesForChapter(
       book: book,
       chapter: chapter,
       type: type,
+      filter: filter,
     ),
     coverageStatus: coverageStatus(book, chapter),
   );
 
   /// Alias for [entriesForChapter].
+  @override
   ChapterEntryResults chapterEntries({
     required BibleBookEnum book,
     required int chapter,
     EntryType? type,
-  }) => entriesForChapter(book: book, chapter: chapter, type: type);
+    EntryFilter? filter,
+  }) => entriesForChapter(
+    book: book,
+    chapter: chapter,
+    type: type,
+    filter: filter,
+  );
+
+  /// Returns entries whose citations overlap any part of [passage].
+  @override
+  List<PassageEntryMatch> entriesForPassage(
+    Passage passage, {
+    EntryType? type,
+    EntryFilter? filter,
+  }) => encyclopedia.entriesForPassage(passage, type: type, filter: filter);
+
+  /// Returns entries whose citations include one exact verse.
+  @override
+  List<PassageEntryMatch> entriesForVerse({
+    required BibleBookEnum book,
+    required int chapter,
+    required int verse,
+    EntryType? type,
+    EntryFilter? filter,
+  }) => encyclopedia.entriesForVerse(
+    book: book,
+    chapter: chapter,
+    verse: verse,
+    type: type,
+    filter: filter,
+  );
+
+  /// [entriesForVerse] variant for an existing [VerseRef].
+  @override
+  List<PassageEntryMatch> entriesForVerseReference(
+    VerseRef reference, {
+    EntryType? type,
+    EntryFilter? filter,
+  }) => encyclopedia.entriesForVerseReference(
+    reference,
+    type: type,
+    filter: filter,
+  );
+
+  /// Resolved entries linked from [id].
+  @override
+  List<EncyclopediaEntry> outgoingLinksFrom(String id) =>
+      encyclopedia.outgoingLinksFrom(id);
+
+  /// Entries that link to [id].
+  @override
+  List<EncyclopediaEntry> backlinksTo(String id) =>
+      encyclopedia.backlinksTo(id);
+
+  /// Unique incoming and outgoing neighbors of [id].
+  @override
+  List<EncyclopediaEntry> neighborsOf(String id) =>
+      encyclopedia.neighborsOf(id);
+
+  /// Resolved relationship edges originating in [id].
+  @override
+  List<EntryRelationship> outgoingRelationshipsFrom(String id) =>
+      encyclopedia.outgoingRelationshipsFrom(id);
+
+  /// Alias for [outgoingRelationshipsFrom].
+  @override
+  List<EntryRelationship> relationshipsFrom(String id) =>
+      encyclopedia.relationshipsFrom(id);
+
+  /// Resolved relationship edges from other entries to [id].
+  @override
+  List<EntryRelationship> incomingRelationshipsTo(String id) =>
+      encyclopedia.incomingRelationshipsTo(id);
+
+  /// Alias for [incomingRelationshipsTo].
+  @override
+  List<EntryRelationship> relationshipsTo(String id) =>
+      encyclopedia.relationshipsTo(id);
+
+  /// Backlink-oriented alias for [incomingRelationshipsTo].
+  @override
+  List<EntryRelationship> backlinkRelationshipsTo(String id) =>
+      encyclopedia.backlinkRelationshipsTo(id);
+
+  /// All incoming and outgoing relationship edges for [id].
+  @override
+  List<EntryRelationship> relationshipsOf(String id) =>
+      encyclopedia.relationshipsOf(id);
 
   Map<String, Object?> toJson() => {
     'schemaVersion': schemaVersion,

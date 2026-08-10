@@ -57,7 +57,9 @@
   ],
   "provenance": {
     "generatorName": "bible_pedia_dart",
-    "generatorVersion": "0.1.0"
+    "generatorVersion": "0.1.0",
+    "generatorRevision": "a29da7b7a7e834ed9a293805dbc21d6a1a87fd96",
+    "sourceRevision": "sha256-tree:4b33075f9cf67fdec1995434e93f660431cc8aa618d07f89ac14328b39df6cec"
   },
   "rights": {
     "license": "AGPL-3.0-only",

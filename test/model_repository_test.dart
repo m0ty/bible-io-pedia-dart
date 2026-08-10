@@ -353,7 +353,44 @@ void main() {
       final encyclopedia = await JsonEncyclopediaRepository(root.path).load();
 
       expect(encyclopedia.entries, [entry]);
+      expect(encyclopedia.languageCode, 'und');
+      expect(encyclopedia.contentVersion, 'legacy-unspecified');
     });
+
+    test(
+      'rejects a non-file bundle instead of using legacy metadata',
+      () async {
+        final entry = _paulEntry(relatedEntries: const []);
+        await File(
+          p.join(root.path, 'paul.json'),
+        ).writeAsString(jsonEncode(entry.toJson()));
+        await File(p.join(root.path, 'manifest.json')).writeAsString(
+          jsonEncode({
+            'schemaVersion': 1,
+            'entries': [
+              {
+                'id': entry.id,
+                'title': entry.title,
+                'type': entry.type.name,
+                'path': 'paul.json',
+              },
+            ],
+          }),
+        );
+        await Directory(p.join(root.path, 'encyclopedia.bundle.json')).create();
+
+        await expectLater(
+          JsonEncyclopediaRepository(root.path).load(),
+          throwsA(
+            isA<FormatException>().having(
+              (error) => error.message,
+              'message',
+              contains('must be a regular file'),
+            ),
+          ),
+        );
+      },
+    );
 
     test(
       'rejects a manifest whose metadata disagrees with its entry',

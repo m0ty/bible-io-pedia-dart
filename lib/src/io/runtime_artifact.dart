@@ -48,7 +48,7 @@ final class RuntimeArtifact {
     final repository = await JsonEncyclopediaRepository.fromDirectory(
       sourceDirectory,
     ).load();
-    if (bundle.encyclopedia != repository) {
+    if (bundle.encyclopedia != repository.encyclopedia) {
       throw const FormatException(
         'encyclopedia.bundle.json does not match manifest.json and its entry '
         'files; regenerate the source data before export',
@@ -252,7 +252,9 @@ final class RuntimeArtifact {
     final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
       await _artifactFile(artifactDirectory, _bundleFileName).readAsBytes(),
     );
-    _validateBundleImages(bundle, declaredPaths);
+    _validateBundleImages(bundle, {
+      for (final file in declaredFiles) file.path: file.sha256,
+    });
     _expectManifestValue(manifest, 'datasetId', bundle.datasetId);
     _expectManifestValue(manifest, 'languageCode', bundle.languageCode);
     _expectManifestValue(manifest, 'contentVersion', bundle.contentVersion);
@@ -274,17 +276,37 @@ final class RuntimeArtifact {
 
 void _validateBundleImages(
   BibleEncyclopediaBundle bundle,
-  Set<String> declaredPaths,
+  Map<String, String> declaredHashes,
 ) {
   for (final entry in bundle.entries) {
     for (final image in entry.images) {
       final uri = Uri.tryParse(image.source);
-      if (uri?.hasScheme == true) continue;
+      if (uri?.hasScheme == true) {
+        if (uri!.scheme == 'data' && image.sha256 != null) {
+          final actualHash = sha256
+              .convert(UriData.fromUri(uri).contentAsBytes())
+              .toString();
+          if (actualHash != image.sha256) {
+            throw FormatException(
+              'entry "${entry.id}" has a data image that does not match its '
+              'declared SHA-256 digest',
+            );
+          }
+        }
+        continue;
+      }
       final path = _validateArtifactPath(_portablePath(image.source));
-      if (!declaredPaths.contains(path)) {
+      final artifactHash = declaredHashes[path];
+      if (artifactHash == null) {
         throw FormatException(
           'entry "${entry.id}" references image "$path" that is not in the '
           'runtime manifest',
+        );
+      }
+      if (image.sha256 != null && image.sha256 != artifactHash) {
+        throw FormatException(
+          'entry "${entry.id}" image "$path" does not match its declared '
+          'SHA-256 digest',
         );
       }
     }
@@ -536,7 +558,7 @@ String _validateArtifactPath(String value) {
     );
   }
   for (final segment in value.split('/')) {
-    if (RegExp(r'[<>:"|?*\x00-\x1f]').hasMatch(segment) ||
+    if (RegExp(r'[<>:"|?*\x00-\x1f\x7f]').hasMatch(segment) ||
         segment.endsWith('.') ||
         segment.endsWith(' ') ||
         _windowsReservedName.hasMatch(segment)) {

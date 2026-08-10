@@ -13,6 +13,12 @@
   release-blocking content linter.
 - Add repository metadata, minimum/stable SDK CI, pub.dev dry-run validation,
   and reproducible Git-SHA consumer guidance.
+- Add a unified `BiblePediaDataset`/`BiblePediaSource` API, canonical versus
+  legacy ID resolution, typed relationship edges, UI-grade paged/faceted
+  Unicode search, and shared chapter/passage filters.
+- Complete authoring for localized categories, structured citation roles,
+  release provenance, rich image metadata, canonical Markdown plain text,
+  safe `entry://` links, and typed local/remote/data image sources.
 
 ## 0.1.0
 
