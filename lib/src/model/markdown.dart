@@ -1,3 +1,10 @@
+import 'package:markdown/markdown.dart' as md;
+
+import 'markdown_document.dart';
+
+const _rawHtmlMarkerTag = 'bible-pedia-raw-html';
+const _autolinkMarkerTag = 'bible-pedia-autolink';
+
 /// The platform-neutral Markdown contract used by encyclopedia descriptions.
 ///
 /// The supported dialect intentionally stays small so a Flutter application
@@ -15,58 +22,38 @@
 /// Link and image destinations, reference definitions, HTML tags, and Markdown
 /// formatting punctuation are never part of the canonical plain text. Escaped
 /// punctuation and punctuation inside code are visible text and are retained.
-/// This is the behavior used for search indexing and snippets.
+/// Parsing, link extraction, search text, and UI rendering therefore share one
+/// syntax tree and cannot drift into separate Markdown dialects.
 abstract final class BiblePediaMarkdown {
-  /// Converts supported encyclopedia Markdown to canonical visible plain text.
-  static String toPlainText(String markdown) {
-    var value = markdown.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
-    final protected = _ProtectedMarkdownText(_decodeCharacterReferences(value));
-
-    // Code and backslash escapes are literal text, so protect them before
-    // interpreting any surrounding Markdown punctuation.
-    value = _protectFencedCode(value, protected);
-    value = _protectInlineCode(value, protected);
-    value = _protectBackslashEscapes(value, protected);
-
-    final referenceIds = <String>{};
-    value = value.replaceAllMapped(
-      RegExp(r'^\s{0,3}\[([^\]\r\n]+)\]:\s*\S+.*$', multiLine: true),
-      (match) {
-        referenceIds.add(_normalizeReferenceId(match.group(1)!));
-        return ' ';
-      },
+  /// Parses supported Markdown into immutable, platform-neutral block and
+  /// inline nodes.
+  static BiblePediaDocument parse(String markdown) {
+    final normalized = _separateReferenceDefinitions(
+      markdown.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
     );
-    value = value.replaceAll(RegExp(r'<!--[\s\S]*?-->'), ' ');
-
-    // Retain visible labels/alternative text and discard destinations.
-    while (true) {
-      final stripped = _stripInlineLinkDestinations(
-        _stripReferenceLinks(value, referenceIds),
-      );
-      if (stripped == value) break;
-      value = stripped;
-    }
-
-    // Autolink targets and raw HTML are not visible prose in this dialect.
-    value = value.replaceAll(
-      RegExp(r'<(?:https?://|entry://)[^>]+>', caseSensitive: false),
-      ' ',
+    final parser = md.Document(
+      inlineSyntaxes: [
+        md.StrikethroughSyntax(),
+        _MarkedAutolinkSyntax(),
+        _MarkedRawHtmlSyntax(),
+      ],
+      encodeHtml: false,
     );
-    value = value.replaceAll(RegExp(r'<[^>]+>'), ' ');
-
-    // Remove block and inline formatting while retaining prose content.
-    value = value.replaceAll(
-      RegExp(
-        r'^\s{0,3}(?:#{1,6}\s*|>\s?|[-+*]\s+|\d+[.)]\s+)',
-        multiLine: true,
-      ),
-      '',
+    final blocks = _documentBlocks(parser.parse(normalized));
+    return BiblePediaDocument(
+      source: markdown,
+      plainText: _documentPlainText(blocks),
+      blocks: blocks,
     );
-    value = _stripInlineFormatting(value);
-    value = _decodeCharacterReferences(value);
-    value = value.replaceAll(RegExp(r'\s+'), ' ').trim();
-    return protected.restore(value);
   }
+
+  /// Extracts every parsed link without requiring a consumer to walk the
+  /// document tree.
+  static List<MarkdownLink> extractLinks(String markdown) =>
+      parse(markdown).links;
+
+  /// Converts supported encyclopedia Markdown to canonical visible plain text.
+  static String toPlainText(String markdown) => parse(markdown).plainText;
 }
 
 /// Converts the supported encyclopedia Markdown dialect to visible plain text.
@@ -76,339 +63,273 @@ abstract final class BiblePediaMarkdown {
 String markdownToPlainText(String markdown) =>
     BiblePediaMarkdown.toPlainText(markdown);
 
-String _protectFencedCode(String source, _ProtectedMarkdownText protected) {
-  final openingPattern = RegExp(
-    r'^ {0,3}(`{3,}|~{3,})[^\r\n]*(?:\r?\n|$)',
-    multiLine: true,
-  );
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    final opening = _firstRegExpMatchFrom(openingPattern, source, cursor);
-    if (opening == null) {
-      output.write(source.substring(cursor));
-      break;
-    }
-    output.write(source.substring(cursor, opening.start));
-    final marker = opening.group(1)!;
-    final markerCharacter = RegExp.escape(marker[0]);
-    final closingPattern = RegExp(
-      '^ {0,3}$markerCharacter{${marker.length},}[ \\t]*\r?\$',
-      multiLine: true,
-    );
-    final closing = _firstRegExpMatchFrom(closingPattern, source, opening.end);
-    final contentEnd = closing?.start ?? source.length;
-    output.write(
-      ' ${protected.protect(_normalizeCode(source.substring(opening.end, contentEnd)))} ',
-    );
-    cursor = closing?.end ?? source.length;
-  }
-  return output.toString();
-}
-
-String _protectInlineCode(String source, _ProtectedMarkdownText protected) {
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    if (source.codeUnitAt(cursor) != 0x60) {
-      output.writeCharCode(source.codeUnitAt(cursor++));
+String _separateReferenceDefinitions(String source) {
+  final lines = source.split('\n');
+  final output = <String>[];
+  final definition = RegExp(r'^ {0,3}\[[^\]\r\n]+\]:\s*\S+');
+  _MarkdownFence? activeFence;
+  for (final line in lines) {
+    final fence = activeFence;
+    if (fence != null) {
+      output.add(line);
+      if (fence.closes(line)) activeFence = null;
       continue;
     }
 
-    var runEnd = cursor + 1;
-    while (runEnd < source.length && source.codeUnitAt(runEnd) == 0x60) {
-      runEnd++;
-    }
-    final delimiterLength = runEnd - cursor;
-    final closing = _findClosingBacktickRun(source, runEnd, delimiterLength);
-    if (closing < 0) {
-      output.write(source.substring(cursor, runEnd));
-      cursor = runEnd;
+    final openingFence = _MarkdownFence.tryOpen(line);
+    if (openingFence != null) {
+      activeFence = openingFence;
+      output.add(line);
       continue;
     }
 
-    output.write(
-      protected.protect(_normalizeCode(source.substring(runEnd, closing))),
-    );
-    cursor = closing + delimiterLength;
+    if (definition.hasMatch(line) &&
+        output.isNotEmpty &&
+        output.last.trim().isNotEmpty) {
+      output.add('');
+    }
+    output.add(line);
   }
-  return output.toString();
+  return output.join('\n');
 }
 
-int _findClosingBacktickRun(String source, int start, int delimiterLength) {
-  var cursor = start;
-  while (cursor < source.length) {
-    if (source.codeUnitAt(cursor) != 0x60) {
-      cursor++;
-      continue;
-    }
-    var runEnd = cursor + 1;
-    while (runEnd < source.length && source.codeUnitAt(runEnd) == 0x60) {
-      runEnd++;
-    }
-    if (runEnd - cursor == delimiterLength) return cursor;
-    cursor = runEnd;
+List<MarkdownBlock> _documentBlocks(Iterable<md.Node> nodes) {
+  final blocks = <MarkdownBlock>[];
+  final pendingInlines = <md.Node>[];
+
+  void flushInlines() {
+    final inlines = _documentInlines(pendingInlines);
+    pendingInlines.clear();
+    if (inlines.isNotEmpty) blocks.add(MarkdownParagraph(inlines));
   }
-  return -1;
-}
 
-RegExpMatch? _firstRegExpMatchFrom(RegExp pattern, String source, int start) {
-  for (final match in pattern.allMatches(source, start)) {
-    return match;
-  }
-  return null;
-}
-
-String _normalizeCode(String source) {
-  return source.replaceAll(RegExp(r'\s+'), ' ').trim();
-}
-
-String _protectBackslashEscapes(
-  String source,
-  _ProtectedMarkdownText protected,
-) {
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    final code = source.codeUnitAt(cursor);
-    if (code == 0x5c && cursor + 1 < source.length) {
-      final escaped = source.codeUnitAt(cursor + 1);
-      if (_isAsciiPunctuation(escaped)) {
-        output.write(protected.protect(String.fromCharCode(escaped)));
-        cursor += 2;
-        continue;
-      }
-    }
-    output.writeCharCode(code);
-    cursor++;
-  }
-  return output.toString();
-}
-
-bool _isAsciiPunctuation(int code) =>
-    (code >= 0x21 && code <= 0x2f) ||
-    (code >= 0x3a && code <= 0x40) ||
-    (code >= 0x5b && code <= 0x60) ||
-    (code >= 0x7b && code <= 0x7e);
-
-String _stripReferenceLinks(String source, Set<String> referenceIds) {
-  if (referenceIds.isEmpty) return source;
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    final image =
-        source.codeUnitAt(cursor) == 0x21 &&
-        cursor + 1 < source.length &&
-        source.codeUnitAt(cursor + 1) == 0x5b;
-    final link = source.codeUnitAt(cursor) == 0x5b;
-    if (!image && !link) {
-      output.writeCharCode(source.codeUnitAt(cursor++));
-      continue;
-    }
-
-    final labelStart = cursor + (image ? 2 : 1);
-    final labelEnd = _findClosingBracket(source, labelStart);
-    if (labelEnd < 0) {
-      output.writeCharCode(source.codeUnitAt(cursor++));
-      continue;
-    }
-    final label = source.substring(labelStart, labelEnd);
-    var end = labelEnd + 1;
-    String identifier;
-    if (end < source.length && source.codeUnitAt(end) == 0x5b) {
-      final identifierEnd = _findClosingBracket(source, end + 1);
-      if (identifierEnd < 0) {
-        output.writeCharCode(source.codeUnitAt(cursor++));
-        continue;
-      }
-      identifier = source.substring(end + 1, identifierEnd);
-      if (identifier.isEmpty) identifier = label;
-      end = identifierEnd + 1;
+  for (final node in nodes) {
+    if (node is md.Element && _isBlockElement(node.tag)) {
+      flushInlines();
+      blocks.addAll(_documentBlock(node));
     } else {
-      // Inline links/images take precedence over shortcut references.
-      if (end < source.length && source.codeUnitAt(end) == 0x28) {
-        output.writeCharCode(source.codeUnitAt(cursor++));
-        continue;
-      }
-      identifier = label;
-    }
-
-    if (!referenceIds.contains(_normalizeReferenceId(identifier))) {
-      output.writeCharCode(source.codeUnitAt(cursor++));
-      continue;
-    }
-    output.write(label);
-    cursor = end;
-  }
-  return output.toString();
-}
-
-String _normalizeReferenceId(String source) =>
-    source.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
-
-String _stripInlineFormatting(String source) {
-  var value = source;
-  String previous;
-  do {
-    previous = value;
-    value = value.replaceAllMapped(
-      RegExp(r'\*\*([^*\r\n]+)\*\*'),
-      (match) => match.group(1)!,
-    );
-    value = value.replaceAllMapped(
-      RegExp(r'__([^_\r\n]+)__'),
-      (match) => match.group(1)!,
-    );
-    value = value.replaceAllMapped(
-      RegExp(r'~~([^~\r\n]+)~~'),
-      (match) => match.group(1)!,
-    );
-    value = value.replaceAllMapped(
-      RegExp(r'\*([^*\r\n]+)\*'),
-      (match) => match.group(1)!,
-    );
-    value = value.replaceAllMapped(
-      RegExp(r'(^|[^A-Za-z0-9])_([^_\r\n]+)_(?![A-Za-z0-9])'),
-      (match) => '${match.group(1)!}${match.group(2)!}',
-    );
-  } while (value != previous);
-  return value;
-}
-
-String _stripInlineLinkDestinations(String source) {
-  final output = StringBuffer();
-  var cursor = 0;
-  while (cursor < source.length) {
-    final image =
-        source.codeUnitAt(cursor) == 0x21 &&
-        cursor + 1 < source.length &&
-        source.codeUnitAt(cursor + 1) == 0x5b;
-    final link = source.codeUnitAt(cursor) == 0x5b;
-    if (!image && !link) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    final labelStart = cursor + (image ? 2 : 1);
-    final labelEnd = _findClosingBracket(source, labelStart);
-    if (labelEnd < 0 ||
-        labelEnd + 1 >= source.length ||
-        source.codeUnitAt(labelEnd + 1) != 0x28) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    final destinationStart = labelEnd + 2;
-    if (destinationStart < source.length &&
-        source.codeUnitAt(destinationStart) == 0x3c) {
-      final angleEnd = source.indexOf('>', destinationStart + 1);
-      if (angleEnd >= 0 &&
-          angleEnd + 1 < source.length &&
-          source.codeUnitAt(angleEnd + 1) == 0x29) {
-        output.write(source.substring(labelStart, labelEnd));
-        cursor = angleEnd + 2;
-        continue;
-      }
-    }
-
-    var depth = 1;
-    var end = destinationStart;
-    var escaped = false;
-    while (end < source.length && depth > 0) {
-      final code = source.codeUnitAt(end);
-      if (escaped) {
-        escaped = false;
-      } else if (code == 0x5c) {
-        escaped = true;
-      } else if (code == 0x28) {
-        depth++;
-      } else if (code == 0x29) {
-        depth--;
-      }
-      end++;
-    }
-    if (depth != 0) {
-      output.writeCharCode(source.codeUnitAt(cursor));
-      cursor++;
-      continue;
-    }
-
-    output.write(source.substring(labelStart, labelEnd));
-    cursor = end;
-  }
-  return output.toString();
-}
-
-int _findClosingBracket(String source, int labelStart) {
-  var depth = 1;
-  for (var cursor = labelStart; cursor < source.length; cursor++) {
-    final code = source.codeUnitAt(cursor);
-    if (code == 0x5b) {
-      depth++;
-    } else if (code == 0x5d && --depth == 0) {
-      return cursor;
+      pendingInlines.add(node);
     }
   }
-  return -1;
+  flushInlines();
+  return List.unmodifiable(blocks);
 }
 
-final class _ProtectedMarkdownText {
-  _ProtectedMarkdownText(String source) : _marker = _unusedMarker(source);
+bool _isBlockElement(String tag) =>
+    tag == 'p' ||
+    tag == 'blockquote' ||
+    tag == 'ul' ||
+    tag == 'ol' ||
+    tag == 'pre' ||
+    tag == 'hr' ||
+    RegExp(r'^h[1-6]$').hasMatch(tag);
 
-  final String _marker;
-  final List<String> _values = [];
-  final Map<String, int> _indices = {};
-
-  String protect(String value) {
-    final index = _indices.putIfAbsent(value, () {
-      _values.add(value);
-      return _values.length - 1;
-    });
-    return '$_marker$index\u{e001}';
-  }
-
-  String restore(String source) => source.replaceAllMapped(
-    RegExp('${RegExp.escape(_marker)}(\\d+)\u{e001}'),
-    (match) {
-      final index = int.parse(match.group(1)!);
-      return index < _values.length ? _values[index] : match.group(0)!;
-    },
-  );
-}
-
-String _unusedMarker(String source) {
-  final markerCount =
-      source.codeUnits.where((codeUnit) => codeUnit == 0xe000).length + 1;
-  return List<String>.filled(markerCount, '\u{e000}').join();
-}
-
-String _decodeCharacterReferences(String source) {
-  const named = <String, String>{
-    'amp': '&',
-    'apos': "'",
-    'gt': '>',
-    'lt': '<',
-    'nbsp': ' ',
-    'quot': '"',
-  };
-  return source.replaceAllMapped(
-    RegExp(r'&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));', caseSensitive: false),
-    (match) {
-      final decimal = match.group(1);
-      final hexadecimal = match.group(2);
-      if (decimal != null || hexadecimal != null) {
-        final value = int.tryParse(
-          decimal ?? hexadecimal!,
-          radix: decimal == null ? 16 : 10,
+List<MarkdownBlock> _documentBlock(md.Element element) {
+  final children = element.children ?? const <md.Node>[];
+  switch (element.tag) {
+    case 'p':
+      final inlines = _documentInlines(children);
+      return inlines.isEmpty ? const [] : [MarkdownParagraph(inlines)];
+    case final heading when RegExp(r'^h[1-6]$').hasMatch(heading):
+      return [
+        MarkdownHeading(
+          level: int.parse(heading.substring(1)),
+          children: _documentInlines(children),
+        ),
+      ];
+    case 'blockquote':
+      return [MarkdownBlockQuote(_documentBlocks(children))];
+    case 'ul':
+    case 'ol':
+      final items = <MarkdownListItem>[];
+      for (final child in children.whereType<md.Element>()) {
+        if (child.tag != 'li') continue;
+        items.add(
+          MarkdownListItem(_documentBlocks(child.children ?? const [])),
         );
-        if (value != null && value >= 0 && value <= 0x10ffff) {
-          return String.fromCharCode(value);
-        }
-        return match.group(0)!;
       }
-      return named[match.group(3)!.toLowerCase()] ?? match.group(0)!;
-    },
-  );
+      return [
+        MarkdownList(
+          ordered: element.tag == 'ol',
+          start: int.tryParse(element.attributes['start'] ?? '') ?? 1,
+          items: items,
+        ),
+      ];
+    case 'pre':
+      final codeElement = children
+          .whereType<md.Element>()
+          .where((child) => child.tag == 'code')
+          .firstOrNull;
+      var code = codeElement?.textContent ?? element.textContent;
+      if (code.endsWith('\n')) code = code.substring(0, code.length - 1);
+      final codeClass = codeElement?.attributes['class'];
+      final language = codeClass?.startsWith('language-') == true
+          ? codeClass!.substring('language-'.length)
+          : null;
+      return [MarkdownCodeBlock(code: code, language: language)];
+    case 'hr':
+      return const [MarkdownThematicBreak()];
+    default:
+      return _documentBlocks(children);
+  }
+}
+
+List<MarkdownInline> _documentInlines(Iterable<md.Node> nodes) {
+  final inlines = <MarkdownInline>[];
+  var nextLinkIsAutolink = false;
+  for (final node in nodes) {
+    if (node is md.Element && node.tag == _autolinkMarkerTag) {
+      nextLinkIsAutolink = true;
+      continue;
+    }
+    final converted = _documentInline(node, isAutolink: nextLinkIsAutolink);
+    nextLinkIsAutolink = false;
+    for (final inline in converted) {
+      if (inline is MarkdownText &&
+          inlines.isNotEmpty &&
+          inlines.last is MarkdownText) {
+        final previous = inlines.removeLast() as MarkdownText;
+        inlines.add(MarkdownText('${previous.text}${inline.text}'));
+      } else {
+        inlines.add(inline);
+      }
+    }
+  }
+  return List.unmodifiable(inlines);
+}
+
+List<MarkdownInline> _documentInline(md.Node node, {bool isAutolink = false}) {
+  if (node is md.Text) {
+    final text = node.text.replaceAll('\n', ' ');
+    return text.isEmpty ? const [] : [MarkdownText(text)];
+  }
+  if (node is! md.Element) return const [];
+
+  final children = _documentInlines(node.children ?? const <md.Node>[]);
+  switch (node.tag) {
+    case 'em':
+      return [MarkdownEmphasis(children)];
+    case 'strong':
+      return [MarkdownStrong(children)];
+    case 'del':
+      return [MarkdownStrikethrough(children)];
+    case 'code':
+      return [MarkdownCode(node.textContent)];
+    case 'a':
+      final destination = node.attributes['href'];
+      if (destination == null || destination.isEmpty) return children;
+      return [
+        MarkdownLink(
+          destination: destination,
+          title: node.attributes['title'],
+          children: children,
+          isAutolink: isAutolink,
+        ),
+      ];
+    case 'img':
+      final source = node.attributes['src'];
+      if (source == null || source.isEmpty) return const [];
+      return [
+        MarkdownImage(
+          source: source,
+          altText: node.attributes['alt'] ?? '',
+          title: node.attributes['title'],
+        ),
+      ];
+    case 'br':
+      return const [MarkdownLineBreak(hard: true)];
+    case _rawHtmlMarkerTag:
+      return const [];
+    default:
+      return children;
+  }
+}
+
+String _documentPlainText(Iterable<MarkdownBlock> blocks) => blocks
+    .map(_blockPlainText)
+    .where((text) => text.isNotEmpty)
+    .join(' ')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
+
+String _blockPlainText(MarkdownBlock block) => switch (block) {
+  MarkdownParagraph(:final children) ||
+  MarkdownHeading(:final children) => _inlinePlainText(children),
+  MarkdownBlockQuote(:final blocks) => _documentPlainText(blocks),
+  MarkdownList(:final items) =>
+    items
+        .map((item) => _documentPlainText(item.blocks))
+        .where((text) => text.isNotEmpty)
+        .join(' '),
+  MarkdownCodeBlock(:final code) => code,
+  MarkdownThematicBreak() => '',
+};
+
+String _inlinePlainText(Iterable<MarkdownInline> inlines) =>
+    inlines.map(_inlineNodePlainText).join();
+
+String _inlineNodePlainText(MarkdownInline inline) => switch (inline) {
+  MarkdownText(:final text) => text,
+  MarkdownEmphasis(:final children) ||
+  MarkdownStrong(:final children) ||
+  MarkdownStrikethrough(:final children) => _inlinePlainText(children),
+  MarkdownCode(:final code) => code,
+  MarkdownLink(:final destination, :final children, :final isAutolink) =>
+    isAutolink && _omitAutolinkFromPlainText(destination)
+        ? ''
+        : _inlinePlainText(children),
+  MarkdownImage(:final altText) => altText,
+  MarkdownLineBreak() => ' ',
+};
+
+bool _omitAutolinkFromPlainText(String destination) =>
+    destination.startsWith('http://') ||
+    destination.startsWith('https://') ||
+    destination.startsWith('entry://');
+
+final class _MarkedAutolinkSyntax extends md.AutolinkSyntax {
+  @override
+  bool onMatch(md.InlineParser parser, Match match) {
+    parser.addNode(md.Element.empty(_autolinkMarkerTag));
+    return super.onMatch(parser, match);
+  }
+}
+
+final class _MarkedRawHtmlSyntax extends md.InlineHtmlSyntax {
+  @override
+  bool onMatch(md.InlineParser parser, Match match) {
+    parser.addNode(md.Element.empty(_rawHtmlMarkerTag));
+    return true;
+  }
+}
+
+final class _MarkdownFence {
+  const _MarkdownFence(this.marker, this.length);
+
+  final String marker;
+  final int length;
+
+  static final RegExp _openingPattern = RegExp(r'^ {0,3}(`{3,}|~{3,})(.*)$');
+
+  static _MarkdownFence? tryOpen(String line) {
+    final match = _openingPattern.firstMatch(line);
+    if (match == null) return null;
+    final run = match.group(1)!;
+    final remainder = match.group(2)!;
+    if (run.startsWith('`') && remainder.contains('`')) return null;
+    return _MarkdownFence(run[0], run.length);
+  }
+
+  bool closes(String line) {
+    var index = 0;
+    while (index < line.length && index < 3 && line.codeUnitAt(index) == 0x20) {
+      index++;
+    }
+    final runStart = index;
+    while (index < line.length && line[index] == marker) {
+      index++;
+    }
+    if (index - runStart < length) return false;
+    return line.substring(index).trim().isEmpty;
+  }
 }

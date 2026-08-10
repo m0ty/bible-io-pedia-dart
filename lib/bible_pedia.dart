@@ -2,6 +2,8 @@
 library;
 
 export 'src/model/bible_citation.dart';
+export 'src/model/bible_pedia_artifact.dart';
+export 'src/model/bible_pedia_bundle_codec.dart';
 export 'src/model/bible_encyclopedia.dart';
 export 'src/model/bible_pedia_dataset.dart';
 export 'src/model/bundle_metadata.dart';
@@ -23,8 +25,11 @@ export 'src/model/entry_type.dart';
 export 'src/model/entry_uri.dart';
 export 'src/model/image_source.dart';
 export 'src/model/markdown.dart';
+export 'src/model/markdown_document.dart';
 export 'src/model/passage_entry_match.dart';
+export 'src/model/passage_entry_results.dart';
 export 'src/model/passage_traversal.dart';
 export 'src/model/pedia_entry_id.dart';
+export 'src/model/relationship_kind_descriptor.dart';
 export 'src/model/search_hit.dart';
 export 'src/model/search_result.dart';

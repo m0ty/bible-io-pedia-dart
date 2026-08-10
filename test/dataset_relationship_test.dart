@@ -57,7 +57,11 @@ void main() {
         [target],
       );
       expect(
-        dataset.entriesForPassage(Passage.parse('John 3:16')).single.entry,
+        dataset
+            .entriesForPassage(Passage.parse('John 3:16'))
+            .matches
+            .single
+            .entry,
         same(target),
       );
       expect(dataset.outgoingLinksFrom(source.id), [target]);
@@ -136,8 +140,10 @@ void main() {
 
         final BiblePediaSource source =
             JsonEncyclopediaRepository.fromDirectory(root);
-        final dataset = await source.load();
+        final artifact = await source.load();
+        final dataset = artifact.dataset;
 
+        expect(artifact.resourceRoot.uri.isScheme('file'), isTrue);
         expect(dataset, isA<BibleEncyclopediaBundle>());
         expect(dataset.datasetId, 'source-test');
         expect(dataset.languageCode, 'he');

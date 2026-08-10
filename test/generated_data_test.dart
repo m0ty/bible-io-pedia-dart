@@ -7,9 +7,10 @@ import 'package:test/test.dart';
 void main() {
   test('checked-in generated encyclopedia is complete and loadable', () async {
     final dataDirectory = Directory(p.join(Directory.current.path, 'data'));
-    final encyclopedia = await JsonEncyclopediaRepository.fromDirectory(
+    final artifact = await JsonEncyclopediaRepository.fromDirectory(
       dataDirectory,
     ).load();
+    final encyclopedia = artifact.dataset;
     final entryFileCount =
         await Directory(p.join(dataDirectory.path, 'entries'))
             .list(recursive: true, followLinks: false)

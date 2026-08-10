@@ -23,9 +23,10 @@ void main() {
             )
             as Map;
     final rawManifestEntries = rawManifest['entries'] as List;
-    final repository = await JsonEncyclopediaRepository.fromDirectory(
+    final repositoryArtifact = await JsonEncyclopediaRepository.fromDirectory(
       dataDirectory,
     ).load();
+    final repository = repositoryArtifact.dataset;
 
     expect(bundle.languageCode, 'en');
     expect(bundle.contentVersion, '1.0.0');

@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 import '../model/bible_citation.dart';
+import '../model/bible_pedia_bundle_codec.dart';
 import '../model/bundle_metadata.dart';
 import '../model/category_descriptor.dart';
 import '../model/editorial_coverage.dart';
@@ -16,6 +17,7 @@ import '../model/encyclopedia_image.dart';
 import '../model/entry_link.dart';
 import '../model/entry_type.dart';
 import '../model/pedia_entry_id.dart';
+import '../model/relationship_kind_descriptor.dart';
 
 const _generatedDataSentinel = '.bible-pedia-generated';
 const _bundleFileName = 'encyclopedia.bundle.json';
@@ -53,6 +55,7 @@ final class ObsidianVaultImporter {
     this.releaseMode = false,
     this.coverage,
     this.categories,
+    this.relationshipKinds,
     this.provenance,
     this.rights,
   }) : contentVersion =
@@ -96,6 +99,12 @@ final class ObsidianVaultImporter {
   ///
   /// When omitted, the bundle derives backward-compatible English defaults.
   final Iterable<CategoryDescriptor>? categories;
+
+  /// Localized labels and inverse semantics for authored relationship kinds.
+  ///
+  /// When provided, every non-null relationship `kind` in the vault must be
+  /// declared. Omission preserves compatibility with older untyped vaults.
+  final Iterable<RelationshipKindDescriptor>? relationshipKinds;
 
   /// Reproducible generator and source revision information.
   final BundleProvenance? provenance;
@@ -168,6 +177,12 @@ final class ObsidianVaultImporter {
         : List<CategoryDescriptor>.unmodifiable(categories!);
     final configuredCategoriesById = _configuredCategoriesById(
       configuredCategories,
+    );
+    final configuredRelationshipKinds = relationshipKinds == null
+        ? null
+        : List<RelationshipKindDescriptor>.unmodifiable(relationshipKinds!);
+    final configuredRelationshipKindsById = _configuredRelationshipKindsById(
+      configuredRelationshipKinds,
     );
     final warnings = <ObsidianImportWarning>[];
     final noteFiles = await _findFiles(vaultDirectory, extension: '.md');
@@ -387,6 +402,14 @@ final class ObsidianVaultImporter {
         final links = <EntryLink>[];
         final seenLinks = <EntryLink>{};
         for (final link in draft.note.links) {
+          if (configuredRelationshipKinds != null &&
+              link.kind != null &&
+              !configuredRelationshipKindsById.containsKey(link.kind)) {
+            throw FormatException(
+              '${draft.sourcePath}: relationship kind "${link.kind}" is not '
+              'declared by the configured relationship kinds.',
+            );
+          }
           _EntryDraft? resolved;
           if (link.entryId != null) {
             resolved = entriesByLookupId[link.entryId];
@@ -483,12 +506,13 @@ final class ObsidianVaultImporter {
         entries: entries,
         coverage: coverage,
         categories: configuredCategories,
+        relationshipKinds: configuredRelationshipKinds,
         provenance: provenance,
         rights: rights,
       );
       await _writeJson(
         File(p.join(stagingDirectory.path, _bundleFileName)),
-        bundle.toJson(),
+        const BiblePediaBundleCodec().encode(bundle),
         prettyPrint: prettyPrint,
       );
       final manifest = <String, Object?>{
@@ -639,6 +663,26 @@ Map<String, CategoryDescriptor> _configuredCategoriesById(
     result[category.id] = category;
   }
   return Map<String, CategoryDescriptor>.unmodifiable(result);
+}
+
+Map<String, RelationshipKindDescriptor> _configuredRelationshipKindsById(
+  List<RelationshipKindDescriptor>? relationshipKinds,
+) {
+  if (relationshipKinds == null) {
+    return const <String, RelationshipKindDescriptor>{};
+  }
+  final result = <String, RelationshipKindDescriptor>{};
+  for (var index = 0; index < relationshipKinds.length; index++) {
+    final descriptor = relationshipKinds[index];
+    if (result.containsKey(descriptor.id)) {
+      throw FormatException(
+        'configured relationship kinds contain duplicate ID '
+        '"${descriptor.id}" at index $index',
+      );
+    }
+    result[descriptor.id] = descriptor;
+  }
+  return Map<String, RelationshipKindDescriptor>.unmodifiable(result);
 }
 
 void _validateDraftIds(List<_EntryDraft> drafts) {

@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:path/path.dart' as p;
 
 import '../model/bible_encyclopedia.dart';
+import '../model/bible_pedia_artifact.dart';
+import '../model/bible_pedia_bundle_codec.dart';
 import '../model/bible_pedia_dataset.dart';
 import '../model/encyclopedia_bundle.dart';
 import '../model/encyclopedia_errors.dart';
@@ -14,12 +17,24 @@ import '../model/pedia_entry_id.dart';
 
 /// Loads a generated encyclopedia from a manifest and per-entry JSON files.
 final class JsonEncyclopediaRepository implements BiblePediaSource {
-  JsonEncyclopediaRepository(String rootPath)
-    : rootDirectory = Directory(rootPath);
+  JsonEncyclopediaRepository(String rootPath, {String? resourceRootPath})
+    : rootDirectory = Directory(rootPath),
+      resourceDirectory = Directory(resourceRootPath ?? rootPath);
 
-  JsonEncyclopediaRepository.fromDirectory(this.rootDirectory);
+  JsonEncyclopediaRepository.fromDirectory(
+    this.rootDirectory, {
+    Directory? resourceDirectory,
+  }) : resourceDirectory = resourceDirectory ?? rootDirectory;
 
   final Directory rootDirectory;
+
+  /// Filesystem origin for relative entry resources.
+  ///
+  /// This defaults to [rootDirectory]. Pass the source vault when loading an
+  /// authoring repository imported with `copyImages: false`, whose image paths
+  /// deliberately remain relative to that vault instead of the generated data
+  /// directory.
+  final Directory resourceDirectory;
 
   /// Loads one complete dataset and validates its repository representation.
   ///
@@ -29,9 +44,18 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
   /// metadata (`und` and `legacy-unspecified`) rather than a plausible release
   /// version.
   @override
-  Future<BiblePediaDataset> load() async {
+  Future<BiblePediaArtifact> load() async {
     try {
-      return await _load();
+      final dataset = await _loadDataset();
+      final resources = await _loadLocalResources(dataset);
+      return BiblePediaArtifact(
+        dataset: dataset,
+        manifest: BiblePediaManifest.forDataset(
+          dataset,
+          files: resources.files,
+        ),
+        resourceRoot: resources.root,
+      );
     } on EncyclopediaLoadException {
       rethrow;
     } on FormatException catch (error) {
@@ -61,11 +85,15 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
   /// Loads only the lower-level entry collection.
   ///
   /// Prefer [load] so release metadata and editorial context are not lost.
-  @Deprecated('Use load() and keep the returned BiblePediaDataset')
+  @Deprecated('Use load() and keep the returned BiblePediaArtifact')
   Future<BibleEncyclopedia> loadEncyclopedia() async =>
-      (await load()).encyclopedia;
+      BibleEncyclopedia((await load()).dataset.entries);
 
-  Future<BiblePediaDataset> _load() async {
+  /// Loads only the dataset, discarding its manifest and resource origin.
+  @Deprecated('Use load() and keep the returned BiblePediaArtifact')
+  Future<BiblePediaDataset> loadDataset() async => (await load()).dataset;
+
+  Future<BiblePediaDataset> _loadDataset() async {
     final rootPath = p.normalize(p.absolute(rootDirectory.path));
     final canonicalRootPath = await _resolveCanonicalPath(
       rootDirectory,
@@ -174,10 +202,10 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
           'regular file',
         );
       }
-      final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+      final bundle = const BiblePediaBundleCodec().decodeUtf8(
         await File(canonicalBundlePath).readAsBytes(),
       );
-      if (bundle.encyclopedia != encyclopedia) {
+      if (!listValuesEqual(bundle.entries, encyclopedia.entries)) {
         throw const FormatException(
           'encyclopedia.bundle.json does not match manifest.json and its '
           'entry files',
@@ -193,6 +221,107 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
       languageCode: 'und',
       contentVersion: 'legacy-unspecified',
       entries: encyclopedia.entries,
+    );
+  }
+
+  Future<({BiblePediaResourceRoot root, List<BiblePediaManifestFile> files})>
+  _loadLocalResources(BiblePediaDataset dataset) async {
+    final canonicalRootPath = await _resolveCanonicalPath(
+      resourceDirectory,
+      description: 'repository resource root "${resourceDirectory.path}"',
+    );
+    final rootType = await FileSystemEntity.type(
+      canonicalRootPath,
+      followLinks: false,
+    );
+    if (rootType != FileSystemEntityType.directory) {
+      throw const FormatException(
+        'repository resource root must resolve to a directory',
+      );
+    }
+
+    final recordsByPath = <String, BiblePediaManifestFile>{};
+    for (final entry in dataset.entries) {
+      for (final image in entry.images) {
+        final source = image.imageSource;
+        if (!source.isLocal) continue;
+        final path = validateBiblePediaResourcePath(
+          source.value.replaceAll('\\', '/'),
+        );
+        var record = recordsByPath[path];
+        if (record == null) {
+          final candidate = File(
+            p.joinAll([canonicalRootPath, ...path.split('/')]),
+          );
+          final candidateType = await FileSystemEntity.type(
+            candidate.path,
+            followLinks: false,
+          );
+          if (candidateType == FileSystemEntityType.notFound) {
+            throw FormatException(
+              'entry "${entry.id}" references missing local resource "$path" '
+              'below "${resourceDirectory.path}"',
+            );
+          }
+          if (candidateType != FileSystemEntityType.file &&
+              candidateType != FileSystemEntityType.link) {
+            throw FormatException(
+              'entry "${entry.id}" local resource "$path" is not a regular '
+              'file',
+            );
+          }
+          final canonicalFilePath = await _resolveCanonicalPath(
+            candidate,
+            description: 'local resource "$path"',
+          );
+          if (!p.isWithin(canonicalRootPath, canonicalFilePath)) {
+            throw FormatException(
+              'entry "${entry.id}" local resource "$path" resolves outside '
+              'the repository resource root',
+            );
+          }
+          final canonicalType = await FileSystemEntity.type(
+            canonicalFilePath,
+            followLinks: false,
+          );
+          if (canonicalType != FileSystemEntityType.file) {
+            throw FormatException(
+              'entry "${entry.id}" local resource "$path" must resolve to a '
+              'regular file',
+            );
+          }
+          final canonicalFile = File(canonicalFilePath);
+          final byteLength = await canonicalFile.length();
+          final digest = await crypto.sha256
+              .bind(canonicalFile.openRead())
+              .first;
+          if (await canonicalFile.length() != byteLength) {
+            throw FormatException(
+              'local resource "$path" changed while it was being loaded',
+            );
+          }
+          record = BiblePediaManifestFile(
+            path: path,
+            sha256: digest.toString(),
+            byteLength: byteLength,
+          );
+          recordsByPath[path] = record;
+        }
+        if (image.sha256 != null && image.sha256 != record.sha256) {
+          throw FormatException(
+            'entry "${entry.id}" local resource "$path" does not match its '
+            'declared SHA-256 digest',
+          );
+        }
+      }
+    }
+
+    final paths = recordsByPath.keys.toList()..sort();
+    return (
+      root: BiblePediaResourceRoot(Directory(canonicalRootPath).uri),
+      files: List<BiblePediaManifestFile>.unmodifiable([
+        for (final path in paths) recordsByPath[path]!,
+      ]),
     );
   }
 

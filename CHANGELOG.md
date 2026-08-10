@@ -19,6 +19,16 @@
 - Complete authoring for localized categories, structured citation roles,
   release provenance, rich image metadata, canonical Markdown plain text,
   safe `entry://` links, and typed local/remote/data image sources.
+- Simplify the pre-1.0 aggregate surface to canonical dataset operations with
+  deprecated aliases in extensions, make `BibleEncyclopedia` explicitly
+  legacy, and move consolidated JSON serialization into
+  `BiblePediaBundleCodec`.
+- Return explicit editorial coverage with passage and verse results, model
+  loaded datasets as `BiblePediaArtifact` values with manifests and safe
+  resource roots, and add localized directional relationship-kind descriptors.
+- Add a package-owned parsed Markdown block/inline document tree and link/image
+  extraction API so platform renderers share the same parser as canonical
+  plain text and search.
 
 ## 0.1.0
 

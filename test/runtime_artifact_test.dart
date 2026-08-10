@@ -96,7 +96,60 @@ void main() {
     expect(manifest['contentVersion'], '1.2.3');
     expect(manifest['coverage'], isA<Map<String, dynamic>>());
     expect(manifest['rights']['license'], 'CC-BY-4.0');
-    expect(await RuntimeArtifact.verify(runtime), isA<RuntimeArtifactReport>());
+    final verified = await RuntimeArtifact.verify(runtime);
+    expect(verified, isA<RuntimeArtifactReport>());
+    expect(verified.artifact.dataset.datasetId, 'test-pedia');
+    expect(verified.artifact.manifest.files, verified.files);
+    expect(verified.artifact.resourceRoot.uri.isScheme('file'), isTrue);
+
+    final loaded = await RuntimeArtifact.load(runtime);
+    final localSource =
+        loaded.dataset.entries.single.images.single.imageSource
+            as LocalImageSource;
+    final resource = loaded.resolveLocalImage(localSource);
+    expect(resource.uri.path, endsWith('/images/people/test.png'));
+    expect(resource.file.hasIntegrity, isTrue);
+  });
+
+  test('export rejects a symbolic-link source image root', () async {
+    final bundleFile = File(p.join(source.path, 'encyclopedia.bundle.json'));
+    final bundleJson = jsonDecode(await bundleFile.readAsString()) as Map;
+    final bundleEntry = (bundleJson['entries'] as List).single as Map;
+    bundleEntry['images'] = <Object?>[];
+    await bundleFile.writeAsString(jsonEncode(bundleJson));
+
+    final entryFile = File(
+      p.join(source.path, 'entries', 'person', 'test.json'),
+    );
+    final entryJson = jsonDecode(await entryFile.readAsString()) as Map;
+    entryJson['images'] = <Object?>[];
+    await entryFile.writeAsString(jsonEncode(entryJson));
+
+    final imageRoot = Directory(p.join(source.path, 'images'));
+    await imageRoot.delete(recursive: true);
+    final outside = Directory(p.join(root.path, 'outside-images'));
+    await outside.create();
+    await File(
+      p.join(outside.path, 'unreferenced-secret.txt'),
+    ).writeAsString('must not be exported');
+    try {
+      await Link(imageRoot.path).create(outside.path);
+    } on FileSystemException {
+      markTestSkipped('This platform cannot create directory links.');
+      return;
+    }
+
+    await expectLater(
+      RuntimeArtifact.export(sourceDirectory: source, outputDirectory: runtime),
+      throwsA(
+        isA<FileSystemException>().having(
+          (error) => error.message,
+          'message',
+          anyOf(contains('symbolic link'), contains('outside')),
+        ),
+      ),
+    );
+    expect(await runtime.exists(), isFalse);
   });
 
   test('verification detects modified files', () async {
@@ -195,7 +248,7 @@ void main() {
     expect(await File(p.join(runtime.path, 'keep.txt')).readAsString(), 'keep');
   });
 
-  test('verifies staging before replacing a managed artifact', () async {
+  test('validates source before replacing a managed artifact', () async {
     await RuntimeArtifact.export(
       sourceDirectory: source,
       outputDirectory: runtime,
@@ -207,10 +260,10 @@ void main() {
     await expectLater(
       RuntimeArtifact.export(sourceDirectory: source, outputDirectory: runtime),
       throwsA(
-        isA<FormatException>().having(
+        isA<InvalidEncyclopediaContentException>().having(
           (error) => error.message,
           'message',
-          contains('not in the runtime manifest'),
+          contains('missing local resource'),
         ),
       ),
     );
@@ -320,4 +373,57 @@ void main() {
       );
     }
   });
+
+  test('report rejects an artifact backed by a non-bundle dataset', () {
+    final bundle = BibleEncyclopediaBundle(
+      languageCode: 'en',
+      contentVersion: 'test',
+      entries: const [],
+    );
+    final dataset = _DatasetProxy(bundle);
+    final artifact = BiblePediaArtifact(
+      dataset: dataset,
+      manifest: BiblePediaManifest.forDataset(dataset),
+      resourceRoot: BiblePediaResourceRoot.asset('pedia'),
+    );
+
+    expect(
+      () =>
+          RuntimeArtifactReport(directory: Directory('.'), artifact: artifact),
+      throwsArgumentError,
+    );
+  });
+}
+
+final class _DatasetProxy implements BiblePediaDataset {
+  _DatasetProxy(this.delegate);
+
+  final BiblePediaDataset delegate;
+
+  @override
+  int get schemaVersion => delegate.schemaVersion;
+
+  @override
+  String get datasetId => delegate.datasetId;
+
+  @override
+  String get languageCode => delegate.languageCode;
+
+  @override
+  String get contentVersion => delegate.contentVersion;
+
+  @override
+  EditorialCoverage get coverage => delegate.coverage;
+
+  @override
+  BundleProvenance get provenance => delegate.provenance;
+
+  @override
+  ContentRights get rights => delegate.rights;
+
+  @override
+  List<EncyclopediaEntry> get entries => delegate.entries;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

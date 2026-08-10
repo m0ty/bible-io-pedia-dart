@@ -131,7 +131,7 @@ final class ContentLinter {
         entry.descriptionMarkdown,
       )) {
         final target = match.group(1)!;
-        if (bundle.encyclopedia.entryById(target) == null) {
+        if (bundle.entryById(target) == null) {
           issues.add(
             ContentLintIssue(
               code: ContentLintCode.invalidEntryLink,

@@ -216,6 +216,87 @@ final class EditorialCoverage {
     return _booksById[book]?.statusForChapter(chapter) ?? defaultStatus;
   }
 
+  /// Summarizes explicit editorial coverage across every part of [passage].
+  ///
+  /// Mixed statuses and any explicitly partial status produce
+  /// [CoverageStatus.partiallyCovered]. This deliberately inspects coverage
+  /// declarations rather than citations, so an empty query remains useful to
+  /// a reader.
+  CoverageStatus summaryFor(Passage passage) {
+    final statuses = <CoverageStatus>{};
+    _collectPassageStatuses(passage, statuses);
+    if (statuses.length == 1) return statuses.single;
+    return CoverageStatus.partiallyCovered;
+  }
+
+  void _collectPassageStatuses(Passage passage, Set<CoverageStatus> statuses) {
+    switch (passage) {
+      case BookPassage(:final book):
+        _collectBookRangeStatuses(book, null, null, statuses);
+      case ChapterPassage(:final book, :final startChapter, :final endChapter):
+        for (
+          var chapter = startChapter;
+          chapter <= (endChapter ?? startChapter);
+          chapter++
+        ) {
+          statuses.add(statusFor(book, chapter));
+        }
+      case VersePassage(:final selections):
+        for (final selection in selections) {
+          switch (selection) {
+            case VerseRef(:final book, :final chapter):
+              statuses.add(statusFor(book, chapter));
+            case VerseRangeRef(:final start, :final end):
+              _collectReferenceRangeStatuses(start, end, statuses);
+          }
+        }
+      case PassageSequence(:final passages):
+        for (final nested in passages) {
+          _collectPassageStatuses(nested, statuses);
+        }
+    }
+  }
+
+  void _collectReferenceRangeStatuses(
+    VerseRef start,
+    VerseRef end,
+    Set<CoverageStatus> statuses,
+  ) {
+    for (var index = start.book.index; index <= end.book.index; index++) {
+      final book = BibleBookEnum.values[index];
+      _collectBookRangeStatuses(
+        book,
+        book == start.book ? start.chapter : null,
+        book == end.book ? end.chapter : null,
+        statuses,
+      );
+    }
+  }
+
+  void _collectBookRangeStatuses(
+    BibleBookEnum book,
+    int? startChapter,
+    int? endChapter,
+    Set<CoverageStatus> statuses,
+  ) {
+    if (startChapter != null && endChapter != null) {
+      for (var chapter = startChapter; chapter <= endChapter; chapter++) {
+        statuses.add(statusFor(book, chapter));
+      }
+      return;
+    }
+    final declaration = _booksById[book];
+    final baseline = declaration?.status ?? defaultStatus;
+    statuses.add(baseline);
+    if (declaration == null) return;
+    for (final override in declaration.chapters) {
+      if ((startChapter == null || override.chapter >= startChapter) &&
+          (endChapter == null || override.chapter <= endChapter)) {
+        statuses.add(override.status);
+      }
+    }
+  }
+
   Map<String, Object?> toJson() => {
     'defaultStatus': defaultStatus.toJson(),
     'books': [for (final book in books) book.toJson()],

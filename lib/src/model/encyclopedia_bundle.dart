@@ -1,14 +1,12 @@
-import 'dart:convert';
-
 import 'package:bible_io_references/bible_io_references.dart';
 
 import 'bible_encyclopedia.dart';
 import 'bible_pedia_dataset.dart';
+import 'bible_pedia_bundle_codec.dart';
 import 'bundle_metadata.dart';
 import 'category_descriptor.dart';
 import 'chapter_entry_results.dart';
 import 'editorial_coverage.dart';
-import 'encyclopedia_errors.dart';
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
 import 'entry_filter.dart';
@@ -16,8 +14,8 @@ import 'entry_relationship.dart';
 import 'entry_resolution.dart';
 import 'entry_type.dart';
 import 'model_support.dart';
-import 'passage_entry_match.dart';
-import 'search_hit.dart';
+import 'passage_entry_results.dart';
+import 'relationship_kind_descriptor.dart';
 import 'search_result.dart';
 
 /// A self-contained, platform-neutral encyclopedia data bundle.
@@ -34,6 +32,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     required Iterable<EncyclopediaEntry> entries,
     EditorialCoverage? coverage,
     Iterable<CategoryDescriptor>? categories,
+    Iterable<RelationshipKindDescriptor>? relationshipKinds,
     BundleProvenance? provenance,
     ContentRights? rights,
   }) {
@@ -51,6 +50,14 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
       categories ?? _defaultCategoriesFor(encyclopedia),
     );
     final categoriesById = _validateCategories(copiedCategories, encyclopedia);
+    final copiedRelationshipKinds = immutableList(
+      relationshipKinds ?? const <RelationshipKindDescriptor>[],
+    );
+    final relationshipKindsById = _validateRelationshipKinds(
+      copiedRelationshipKinds,
+      encyclopedia,
+      requireDeclaredKinds: relationshipKinds != null,
+    );
     return BibleEncyclopediaBundle._(
       schemaVersion: schemaVersion,
       datasetId: _validateDatasetId(datasetId),
@@ -60,6 +67,8 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
       coverage: coverage ?? EditorialCoverage(),
       categories: copiedCategories,
       categoriesById: categoriesById,
+      relationshipKinds: copiedRelationshipKinds,
+      relationshipKindsById: relationshipKindsById,
       provenance: provenance ?? BundleProvenance.unspecified(),
       rights: rights ?? ContentRights.unspecified(),
     );
@@ -70,110 +79,37 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     required this.datasetId,
     required this.languageCode,
     required this.contentVersion,
-    required this.encyclopedia,
+    required BibleEncyclopedia encyclopedia,
     required this.coverage,
     required this.categories,
     required Map<String, CategoryDescriptor> categoriesById,
+    required this.relationshipKinds,
+    required Map<String, RelationshipKindDescriptor> relationshipKindsById,
     required this.provenance,
     required this.rights,
-  }) : _categoriesById = categoriesById;
+  }) : _encyclopedia = encyclopedia,
+       _categoriesById = categoriesById,
+       _relationshipKindsById = relationshipKindsById;
 
-  /// Decodes an already parsed JSON object.
-  factory BibleEncyclopediaBundle.fromJson(Map<String, Object?> json) {
-    try {
-      final schemaVersion = readRequiredInt(json, 'schemaVersion');
-      if (schemaVersion != currentSchemaVersion) {
-        throw UnsupportedEncyclopediaSchemaException(
-          artifact: 'bundle',
-          actualVersion: schemaVersion,
-          supportedVersion: currentSchemaVersion,
-        );
-      }
+  /// Migration bridge. Prefer [BiblePediaBundleCodec.decode].
+  @Deprecated('Use BiblePediaBundleCodec.decode')
+  factory BibleEncyclopediaBundle.fromJson(Map<String, Object?> json) =>
+      const BiblePediaBundleCodec().decode(json);
 
-      return BibleEncyclopediaBundle(
-        schemaVersion: schemaVersion,
-        datasetId: json.containsKey('datasetId')
-            ? readRequiredString(json, 'datasetId')
-            : defaultDatasetId,
-        languageCode: readRequiredString(json, 'languageCode'),
-        contentVersion: readRequiredString(json, 'contentVersion'),
-        entries: readObjectList(json, 'entries', EncyclopediaEntry.fromJson),
-        coverage: json.containsKey('coverage')
-            ? EditorialCoverage.fromJson(readRequiredObject(json, 'coverage'))
-            : EditorialCoverage(),
-        categories: json.containsKey('categories')
-            ? readObjectList(json, 'categories', CategoryDescriptor.fromJson)
-            : null,
-        provenance: json.containsKey('provenance')
-            ? BundleProvenance.fromJson(readRequiredObject(json, 'provenance'))
-            : BundleProvenance.unspecified(),
-        rights: json.containsKey('rights')
-            ? ContentRights.fromJson(readRequiredObject(json, 'rights'))
-            : ContentRights.unspecified(),
-      );
-    } on EncyclopediaLoadException {
-      rethrow;
-    } on FormatException catch (error) {
-      throw InvalidEncyclopediaContentException(
-        'invalid encyclopedia bundle: ${error.message}',
-        artifact: 'bundle',
-        cause: error,
-      );
-    } on ArgumentError catch (error) {
-      throw InvalidEncyclopediaContentException(
-        'invalid encyclopedia bundle: ${error.message}',
-        artifact: 'bundle',
-        cause: error,
-      );
-    }
-  }
+  /// Migration bridge. Prefer [BiblePediaBundleCodec.decodeValue].
+  @Deprecated('Use BiblePediaBundleCodec.decodeValue')
+  factory BibleEncyclopediaBundle.fromDecodedJson(Object? value) =>
+      const BiblePediaBundleCodec().decodeValue(value);
 
-  /// Decodes any JSON value, requiring the bundle root to be an object.
-  factory BibleEncyclopediaBundle.fromDecodedJson(Object? value) {
-    try {
-      return BibleEncyclopediaBundle.fromJson(
-        requireJsonObject(value, 'encyclopedia bundle'),
-      );
-    } on EncyclopediaLoadException {
-      rethrow;
-    } on FormatException catch (error) {
-      throw InvalidEncyclopediaContentException(
-        error.message,
-        artifact: 'bundle',
-        cause: error,
-      );
-    }
-  }
+  /// Migration bridge. Prefer [BiblePediaBundleCodec.decodeString].
+  @Deprecated('Use BiblePediaBundleCodec.decodeString')
+  factory BibleEncyclopediaBundle.fromJsonString(String source) =>
+      const BiblePediaBundleCodec().decodeString(source);
 
-  /// Decodes a complete bundle from a JSON string.
-  factory BibleEncyclopediaBundle.fromJsonString(String source) {
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(source);
-    } on FormatException catch (error) {
-      throw InvalidEncyclopediaContentException(
-        'invalid encyclopedia bundle JSON: ${error.message}',
-        artifact: 'bundle',
-        cause: error,
-      );
-    }
-    return BibleEncyclopediaBundle.fromDecodedJson(decoded);
-  }
-
-  /// Decodes a complete bundle from strict UTF-8 bytes.
-  factory BibleEncyclopediaBundle.fromUtf8Bytes(List<int> bytes) {
-    final String source;
-    try {
-      source = utf8.decode(bytes);
-    } on FormatException catch (error) {
-      throw InvalidEncyclopediaContentException(
-        'encyclopedia bundle must be valid UTF-8: ${error.message}',
-        artifact: 'bundle',
-        cause: error,
-      );
-    }
-    return BibleEncyclopediaBundle.fromJsonString(source);
-  }
+  /// Migration bridge. Prefer [BiblePediaBundleCodec.decodeUtf8].
+  @Deprecated('Use BiblePediaBundleCodec.decodeUtf8')
+  factory BibleEncyclopediaBundle.fromUtf8Bytes(List<int> bytes) =>
+      const BiblePediaBundleCodec().decodeUtf8(bytes);
 
   /// Current version of the consolidated bundle JSON contract.
   static const int currentSchemaVersion = 1;
@@ -199,10 +135,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
   @override
   final String contentVersion;
 
-  /// The validated encyclopedia represented by this bundle.
-  @Deprecated('Use the lookup, search, query, and graph methods on the dataset')
-  @override
-  final BibleEncyclopedia encyclopedia;
+  final BibleEncyclopedia _encyclopedia;
 
   /// Explicit editorial coverage; never inferred from citations.
   @override
@@ -214,6 +147,15 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
 
   final Map<String, CategoryDescriptor> _categoriesById;
 
+  /// Dataset-defined presentation metadata for relationship meanings.
+  ///
+  /// The list is empty when loading a legacy bundle that did not declare
+  /// descriptors; its free-form relationship kinds remain usable.
+  @override
+  final List<RelationshipKindDescriptor> relationshipKinds;
+
+  final Map<String, RelationshipKindDescriptor> _relationshipKindsById;
+
   /// Generator and source revision details for reproducibility.
   @override
   final BundleProvenance provenance;
@@ -223,30 +165,35 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
   final ContentRights rights;
 
   @override
-  List<EncyclopediaEntry> get entries => encyclopedia.entries;
+  List<EncyclopediaEntry> get entries => _encyclopedia.entries;
 
   @override
-  int get length => encyclopedia.length;
+  int get length => _encyclopedia.length;
   @override
-  bool get isEmpty => encyclopedia.isEmpty;
+  bool get isEmpty => _encyclopedia.isEmpty;
   @override
-  bool get isNotEmpty => encyclopedia.isNotEmpty;
+  bool get isNotEmpty => _encyclopedia.isNotEmpty;
 
   /// Cached entry totals by broad type.
   @override
-  Map<EntryType, int> get typeCounts => encyclopedia.typeCounts;
+  Map<EntryType, int> get typeCounts => _encyclopedia.typeCounts;
 
   /// Cached entry totals by stable, content-defined category ID.
   @override
-  Map<String, int> get categoryCounts => encyclopedia.categoryCounts;
+  Map<String, int> get categoryCounts => _encyclopedia.categoryCounts;
 
   /// Cached entry totals by lowercase tag.
   @override
-  Map<String, int> get tagCounts => encyclopedia.tagCounts;
+  Map<String, int> get tagCounts => _encyclopedia.tagCounts;
 
   /// Resolves a stable category descriptor, or `null` when it is unknown.
   @override
   CategoryDescriptor? categoryById(String id) => _categoriesById[id];
+
+  /// Resolves presentation metadata for a stable relationship kind.
+  @override
+  RelationshipKindDescriptor? relationshipKindById(String id) =>
+      _relationshipKindsById[id];
 
   /// Returns the declared editorial status for [book] and [chapter].
   @override
@@ -255,50 +202,21 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
 
   /// Returns the entry matching a canonical or historical [id].
   @override
-  EncyclopediaEntry? entryById(String id) => encyclopedia.entryById(id);
-
-  /// Alias for [entryById].
-  @override
-  EncyclopediaEntry? findById(String id) => entryById(id);
-
-  /// Shorthand for [entryById].
-  @override
-  EncyclopediaEntry? operator [](String id) => entryById(id);
+  EncyclopediaEntry? entryById(String id) => _encyclopedia.entryById(id);
 
   /// Resolves [id] and distinguishes canonical, redirect, and missing IDs.
   @override
-  EntryResolution resolveEntry(String id) => encyclopedia.resolveEntry(id);
+  EntryResolution resolveEntry(String id) => _encyclopedia.resolveEntry(id);
 
   /// Returns entries of [type] in dataset order.
   @override
   List<EncyclopediaEntry> entriesOfType(EntryType type) =>
-      encyclopedia.entriesOfType(type);
-
-  /// Alias for [entriesOfType].
-  @override
-  List<EncyclopediaEntry> filterByType(EntryType type) => entriesOfType(type);
-
-  /// Searches entries using the legacy plain-text convenience API.
-  @override
-  List<EncyclopediaEntry> search(String query) => encyclopedia.search(query);
-
-  /// Performs ranked search with structured filters.
-  @override
-  List<SearchHit> searchHits(EncyclopediaQuery query) =>
-      encyclopedia.searchHits(query);
+      _encyclopedia.entriesOfType(type);
 
   /// Performs a UI-facing search with totals, facets, and pagination.
   @override
   SearchResult searchResult(EncyclopediaQuery query) =>
-      encyclopedia.searchResult(query);
-
-  /// Plural alias for [searchResult].
-  @override
-  SearchResult searchResults(EncyclopediaQuery query) => searchResult(query);
-
-  /// Concise alias for [searchHits].
-  @override
-  List<SearchHit> query(EncyclopediaQuery query) => searchHits(query);
+      _encyclopedia.searchResult(query);
 
   /// Returns chapter matches together with their explicit editorial status.
   @override
@@ -308,7 +226,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     EntryType? type,
     EntryFilter? filter,
   }) => ChapterEntryResults(
-    matches: encyclopedia.entriesForChapter(
+    matches: _encyclopedia.entriesForChapter(
       book: book,
       chapter: chapter,
       type: type,
@@ -317,125 +235,51 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     coverageStatus: coverageStatus(book, chapter),
   );
 
-  /// Alias for [entriesForChapter].
-  @override
-  ChapterEntryResults chapterEntries({
-    required BibleBookEnum book,
-    required int chapter,
-    EntryType? type,
-    EntryFilter? filter,
-  }) => entriesForChapter(
-    book: book,
-    chapter: chapter,
-    type: type,
-    filter: filter,
-  );
-
   /// Returns entries whose citations overlap any part of [passage].
   @override
-  List<PassageEntryMatch> entriesForPassage(
+  PassageEntryResults entriesForPassage(
     Passage passage, {
     EntryType? type,
     EntryFilter? filter,
-  }) => encyclopedia.entriesForPassage(passage, type: type, filter: filter);
+  }) => PassageEntryResults(
+    matches: _encyclopedia.entriesForPassage(
+      passage,
+      type: type,
+      filter: filter,
+    ),
+    coverageSummary: coverage.summaryFor(passage),
+  );
 
   /// Returns entries whose citations include one exact verse.
   @override
-  List<PassageEntryMatch> entriesForVerse({
+  PassageEntryResults entriesForVerse({
     required BibleBookEnum book,
     required int chapter,
     required int verse,
     EntryType? type,
     EntryFilter? filter,
-  }) => encyclopedia.entriesForVerse(
-    book: book,
-    chapter: chapter,
-    verse: verse,
+  }) => entriesForPassage(
+    VersePassage([
+      VerseRef.checked(book: book, chapter: chapter, verse: verse),
+    ]),
     type: type,
     filter: filter,
   );
-
-  /// [entriesForVerse] variant for an existing [VerseRef].
-  @override
-  List<PassageEntryMatch> entriesForVerseReference(
-    VerseRef reference, {
-    EntryType? type,
-    EntryFilter? filter,
-  }) => encyclopedia.entriesForVerseReference(
-    reference,
-    type: type,
-    filter: filter,
-  );
-
-  /// Resolved entries linked from [id].
-  @override
-  List<EncyclopediaEntry> outgoingLinksFrom(String id) =>
-      encyclopedia.outgoingLinksFrom(id);
-
-  /// Entries that link to [id].
-  @override
-  List<EncyclopediaEntry> backlinksTo(String id) =>
-      encyclopedia.backlinksTo(id);
-
-  /// Unique incoming and outgoing neighbors of [id].
-  @override
-  List<EncyclopediaEntry> neighborsOf(String id) =>
-      encyclopedia.neighborsOf(id);
 
   /// Resolved relationship edges originating in [id].
   @override
   List<EntryRelationship> outgoingRelationshipsFrom(String id) =>
-      encyclopedia.outgoingRelationshipsFrom(id);
-
-  /// Alias for [outgoingRelationshipsFrom].
-  @override
-  List<EntryRelationship> relationshipsFrom(String id) =>
-      encyclopedia.relationshipsFrom(id);
+      _encyclopedia.outgoingRelationshipsFrom(id);
 
   /// Resolved relationship edges from other entries to [id].
   @override
   List<EntryRelationship> incomingRelationshipsTo(String id) =>
-      encyclopedia.incomingRelationshipsTo(id);
-
-  /// Alias for [incomingRelationshipsTo].
-  @override
-  List<EntryRelationship> relationshipsTo(String id) =>
-      encyclopedia.relationshipsTo(id);
-
-  /// Backlink-oriented alias for [incomingRelationshipsTo].
-  @override
-  List<EntryRelationship> backlinkRelationshipsTo(String id) =>
-      encyclopedia.backlinkRelationshipsTo(id);
+      _encyclopedia.incomingRelationshipsTo(id);
 
   /// All incoming and outgoing relationship edges for [id].
   @override
   List<EntryRelationship> relationshipsOf(String id) =>
-      encyclopedia.relationshipsOf(id);
-
-  Map<String, Object?> toJson() => {
-    'schemaVersion': schemaVersion,
-    'datasetId': datasetId,
-    'languageCode': languageCode,
-    'contentVersion': contentVersion,
-    'coverage': coverage.toJson(),
-    'categories': [for (final category in categories) category.toJson()],
-    'provenance': provenance.toJson(),
-    'rights': rights.toJson(),
-    'entries': [for (final entry in entries) entry.toJson()],
-  };
-
-  /// Encodes the bundle as deterministic JSON for a fixed entry order.
-  String toJsonString({bool prettyPrint = false}) {
-    final encoder = prettyPrint
-        ? const JsonEncoder.withIndent('  ')
-        : const JsonEncoder();
-    return encoder.convert(toJson());
-  }
-
-  /// Encodes the bundle as UTF-8 JSON bytes.
-  List<int> toUtf8Bytes({bool prettyPrint = false}) => List<int>.unmodifiable(
-    utf8.encode(toJsonString(prettyPrint: prettyPrint)),
-  );
+      _encyclopedia.relationshipsOf(id);
 
   @override
   bool operator ==(Object other) =>
@@ -447,9 +291,10 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
           contentVersion == other.contentVersion &&
           coverage == other.coverage &&
           listValuesEqual(categories, other.categories) &&
+          listValuesEqual(relationshipKinds, other.relationshipKinds) &&
           provenance == other.provenance &&
           rights == other.rights &&
-          encyclopedia == other.encyclopedia;
+          _encyclopedia == other._encyclopedia;
 
   @override
   int get hashCode => Object.hash(
@@ -459,10 +304,28 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     contentVersion,
     coverage,
     Object.hashAll(categories),
+    Object.hashAll(relationshipKinds),
     provenance,
     rights,
-    encyclopedia,
+    _encyclopedia,
   );
+}
+
+/// Deprecated instance encoding conveniences.
+extension LegacyBibleEncyclopediaBundleCodecApi on BibleEncyclopediaBundle {
+  @Deprecated('Use BiblePediaBundleCodec.encode')
+  Map<String, Object?> toJson() => const BiblePediaBundleCodec().encode(this);
+
+  @Deprecated('Use BiblePediaBundleCodec.encodeString')
+  String toJsonString({bool prettyPrint = false}) =>
+      const BiblePediaBundleCodec().encodeString(
+        this,
+        prettyPrint: prettyPrint,
+      );
+
+  @Deprecated('Use BiblePediaBundleCodec.encodeUtf8')
+  List<int> toUtf8Bytes({bool prettyPrint = false}) =>
+      const BiblePediaBundleCodec().encodeUtf8(this, prettyPrint: prettyPrint);
 }
 
 Map<String, CategoryDescriptor> _validateCategories(
@@ -499,6 +362,64 @@ Map<String, CategoryDescriptor> _validateCategories(
     }
   }
   return Map<String, CategoryDescriptor>.unmodifiable(categoriesById);
+}
+
+Map<String, RelationshipKindDescriptor> _validateRelationshipKinds(
+  List<RelationshipKindDescriptor> relationshipKinds,
+  BibleEncyclopedia encyclopedia, {
+  required bool requireDeclaredKinds,
+}) {
+  final descriptorsById = <String, RelationshipKindDescriptor>{};
+  for (final descriptor in relationshipKinds) {
+    if (descriptorsById.containsKey(descriptor.id)) {
+      throw ArgumentError.value(
+        descriptor.id,
+        'relationshipKinds',
+        'contains a duplicate relationship-kind ID',
+      );
+    }
+    descriptorsById[descriptor.id] = descriptor;
+  }
+
+  for (final descriptor in relationshipKinds) {
+    final inverseKindId = descriptor.inverseKindId;
+    if (inverseKindId == null) continue;
+    final inverse = descriptorsById[inverseKindId];
+    if (inverse == null) {
+      throw ArgumentError.value(
+        inverseKindId,
+        'relationshipKinds',
+        'descriptor "${descriptor.id}" refers to an undeclared inverse kind',
+      );
+    }
+    if (inverse.inverseKindId != null &&
+        inverse.inverseKindId != descriptor.id) {
+      throw ArgumentError.value(
+        inverse.inverseKindId,
+        'relationshipKinds',
+        'descriptor "$inverseKindId" declares a conflicting inverse for '
+            '"${descriptor.id}"',
+      );
+    }
+  }
+
+  if (requireDeclaredKinds) {
+    for (final entry in encyclopedia.entries) {
+      for (var index = 0; index < entry.relatedEntries.length; index++) {
+        final kind = entry.relatedEntries[index].kind;
+        if (kind != null && !descriptorsById.containsKey(kind)) {
+          throw ArgumentError.value(
+            kind,
+            'relationshipKinds',
+            'entry "${entry.id}" relatedEntries[$index] uses an undeclared '
+                'relationship kind',
+          );
+        }
+      }
+    }
+  }
+
+  return Map<String, RelationshipKindDescriptor>.unmodifiable(descriptorsById);
 }
 
 List<CategoryDescriptor> _defaultCategoriesFor(BibleEncyclopedia encyclopedia) {

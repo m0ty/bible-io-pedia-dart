@@ -14,7 +14,11 @@ import 'passage_traversal.dart';
 import 'search_hit.dart';
 import 'search_result.dart';
 
-/// An immutable, searchable collection of encyclopedia entries.
+/// Legacy low-level collection used internally by the aggregate dataset.
+///
+/// Applications should depend on the aggregate dataset API instead so entries
+/// never become detached from metadata, coverage, and localized descriptors.
+@Deprecated('Use BiblePediaDataset')
 final class BibleEncyclopedia {
   factory BibleEncyclopedia(Iterable<EncyclopediaEntry> entries) {
     final copiedEntries = immutableList(entries);
@@ -111,40 +115,10 @@ final class BibleEncyclopedia {
         : EntryResolution.legacyRedirect(requestedId: id, entry: entry);
   }
 
-  /// Alias for [entryById].
-  EncyclopediaEntry? findById(String id) => entryById(id);
-
-  /// Shorthand for [entryById].
-  EncyclopediaEntry? operator [](String id) => entryById(id);
-
-  /// Resolved entries linked from [id], in encyclopedia source order.
-  List<EncyclopediaEntry> outgoingLinksFrom(String id) {
-    final canonicalId = _entriesById[id]?.id;
-    return canonicalId == null
-        ? const <EncyclopediaEntry>[]
-        : _outgoingById[canonicalId] ?? const <EncyclopediaEntry>[];
-  }
-
-  /// Entries that link to [id], in encyclopedia source order.
-  List<EncyclopediaEntry> backlinksTo(String id) {
-    final canonicalId = _entriesById[id]?.id;
-    return canonicalId == null
-        ? const <EncyclopediaEntry>[]
-        : _backlinksById[canonicalId] ?? const <EncyclopediaEntry>[];
-  }
-
-  /// Unique outgoing and incoming graph neighbors for [id].
-  List<EncyclopediaEntry> neighborsOf(String id) {
-    final canonicalId = _entriesById[id]?.id;
-    return canonicalId == null
-        ? const <EncyclopediaEntry>[]
-        : _neighborsById[canonicalId] ?? const <EncyclopediaEntry>[];
-  }
-
   /// Resolved relationship edges originating in [id].
   ///
-  /// Unlike [outgoingLinksFrom], this retains every original link's label and
-  /// optional kind. Unresolved links are omitted.
+  /// This retains every original link's label and optional kind. Unresolved
+  /// links are omitted.
   List<EntryRelationship> outgoingRelationshipsFrom(String id) {
     final canonicalId = _entriesById[id]?.id;
     return canonicalId == null
@@ -152,10 +126,6 @@ final class BibleEncyclopedia {
         : _outgoingRelationshipsById[canonicalId] ??
               const <EntryRelationship>[];
   }
-
-  /// Alias for [outgoingRelationshipsFrom].
-  List<EntryRelationship> relationshipsFrom(String id) =>
-      outgoingRelationshipsFrom(id);
 
   /// Resolved relationship edges from other entries to [id].
   ///
@@ -168,14 +138,6 @@ final class BibleEncyclopedia {
         : _incomingRelationshipsById[canonicalId] ??
               const <EntryRelationship>[];
   }
-
-  /// Alias for [incomingRelationshipsTo].
-  List<EntryRelationship> relationshipsTo(String id) =>
-      incomingRelationshipsTo(id);
-
-  /// Backlink-oriented alias for [incomingRelationshipsTo].
-  List<EntryRelationship> backlinkRelationshipsTo(String id) =>
-      incomingRelationshipsTo(id);
 
   /// All outgoing and incoming relationship edges for [id].
   List<EntryRelationship> relationshipsOf(String id) {
@@ -190,9 +152,6 @@ final class BibleEncyclopedia {
       List<EncyclopediaEntry>.unmodifiable(
         entries.where((entry) => entry.type == type),
       );
-
-  /// Alias for [entriesOfType].
-  List<EncyclopediaEntry> filterByType(EntryType type) => entriesOfType(type);
 
   /// Returns entries whose citations overlap [chapter] in [book].
   ///
@@ -275,31 +234,9 @@ final class BibleEncyclopedia {
   }) =>
       entriesForPassage(VersePassage([reference]), type: type, filter: filter);
 
-  /// Searches IDs, titles, aliases, tags, and descriptions case-insensitively.
-  ///
-  /// An empty or whitespace-only query returns every entry.
-  List<EncyclopediaEntry> search(String query) {
-    final hits = searchHits(EncyclopediaQuery(text: query));
-    if (query.trim().isEmpty) return entries;
-    final matchingIds = {for (final hit in hits) hit.entry.id};
-    return List<EncyclopediaEntry>.unmodifiable(
-      entries.where((entry) => matchingIds.contains(entry.id)),
-    );
-  }
-
-  /// Performs cached, plain-text, ranked search with structured filters.
-  List<SearchHit> searchHits(EncyclopediaQuery query) =>
-      _searchIndex.search(query);
-
   /// Performs a UI-facing search with total count, facets, and pagination.
   SearchResult searchResult(EncyclopediaQuery query) =>
       _searchIndex.searchResult(query);
-
-  /// Plural alias for [searchResult].
-  SearchResult searchResults(EncyclopediaQuery query) => searchResult(query);
-
-  /// Concise alias for [searchHits].
-  List<SearchHit> query(EncyclopediaQuery query) => searchHits(query);
 
   @override
   bool operator ==(Object other) =>
@@ -308,6 +245,71 @@ final class BibleEncyclopedia {
 
   @override
   int get hashCode => Object.hashAll(entries);
+}
+
+/// Deprecated conveniences for the legacy [BibleEncyclopedia] type.
+extension LegacyBibleEncyclopediaApi on BibleEncyclopedia {
+  @Deprecated('Use entryById')
+  EncyclopediaEntry? findById(String id) => entryById(id);
+
+  @Deprecated('Use entryById')
+  EncyclopediaEntry? operator [](String id) => entryById(id);
+
+  @Deprecated('Use entriesOfType')
+  List<EncyclopediaEntry> filterByType(EntryType type) => entriesOfType(type);
+
+  @Deprecated('Use searchResult with an EncyclopediaQuery')
+  List<EncyclopediaEntry> search(String text) => List.unmodifiable(
+    searchResult(
+      EncyclopediaQuery(text: text, sort: SearchSort.sourceOrder),
+    ).hits.map((hit) => hit.entry),
+  );
+
+  @Deprecated('Use searchResult(query).hits')
+  List<SearchHit> searchHits(EncyclopediaQuery query) =>
+      searchResult(query).hits;
+
+  @Deprecated('Use searchResult')
+  SearchResult searchResults(EncyclopediaQuery query) => searchResult(query);
+
+  @Deprecated('Use searchResult(query).hits')
+  List<SearchHit> query(EncyclopediaQuery query) => searchResult(query).hits;
+
+  @Deprecated('Use outgoingRelationshipsFrom')
+  List<EncyclopediaEntry> outgoingLinksFrom(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _outgoingById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
+
+  @Deprecated('Use incomingRelationshipsTo')
+  List<EncyclopediaEntry> backlinksTo(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _backlinksById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
+
+  @Deprecated('Use relationshipsOf')
+  List<EncyclopediaEntry> neighborsOf(String id) {
+    final canonicalId = _entriesById[id]?.id;
+    return canonicalId == null
+        ? const <EncyclopediaEntry>[]
+        : _neighborsById[canonicalId] ?? const <EncyclopediaEntry>[];
+  }
+
+  @Deprecated('Use outgoingRelationshipsFrom')
+  List<EntryRelationship> relationshipsFrom(String id) =>
+      outgoingRelationshipsFrom(id);
+
+  @Deprecated('Use incomingRelationshipsTo')
+  List<EntryRelationship> relationshipsTo(String id) =>
+      incomingRelationshipsTo(id);
+
+  @Deprecated('Use incomingRelationshipsTo')
+  List<EntryRelationship> backlinkRelationshipsTo(String id) =>
+      incomingRelationshipsTo(id);
 }
 
 bool _matchesFilter(

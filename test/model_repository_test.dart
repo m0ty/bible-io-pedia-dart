@@ -350,12 +350,111 @@ void main() {
         }),
       );
 
-      final encyclopedia = await JsonEncyclopediaRepository(root.path).load();
+      final artifact = await JsonEncyclopediaRepository(root.path).load();
+      final encyclopedia = artifact.dataset;
 
       expect(encyclopedia.entries, [entry]);
       expect(encyclopedia.languageCode, 'und');
       expect(encyclopedia.contentVersion, 'legacy-unspecified');
     });
+
+    test('requires local resources below the declared resource root', () async {
+      final entry = _paulEntry(
+        relatedEntries: const [],
+        images: [
+          EncyclopediaImage(source: 'images/people/paul.png', altText: 'Paul'),
+        ],
+      );
+      await _writeSingleEntryRepository(root, entry);
+
+      await expectLater(
+        JsonEncyclopediaRepository(root.path).load(),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('missing local resource'),
+          ),
+        ),
+      );
+    });
+
+    test(
+      'supports an explicit vault resource root for no-copy output',
+      () async {
+        final vault = await Directory.systemTemp.createTemp(
+          'bible-pedia-vault-',
+        );
+        addTearDown(() => vault.delete(recursive: true));
+        final image = File(p.join(vault.path, 'images', 'people', 'paul.png'));
+        await image.parent.create(recursive: true);
+        await image.writeAsBytes([1, 2, 3, 4]);
+        final entry = _paulEntry(
+          relatedEntries: const [],
+          images: [
+            EncyclopediaImage(
+              source: 'images/people/paul.png',
+              altText: 'Paul',
+            ),
+          ],
+        );
+        await _writeSingleEntryRepository(root, entry);
+
+        final artifact = await JsonEncyclopediaRepository.fromDirectory(
+          root,
+          resourceDirectory: vault,
+        ).load();
+        final source = entry.images.single.imageSource as LocalImageSource;
+        final resource = artifact.resolveLocalImage(source);
+
+        expect(resource.uri.isScheme('file'), isTrue);
+        expect(
+          File.fromUri(resource.uri).path,
+          p.normalize(image.absolute.path),
+        );
+        expect(resource.file.hasIntegrity, isTrue);
+        expect(resource.file.byteLength, 4);
+      },
+    );
+
+    test(
+      'rejects a local-resource symlink outside its resource root',
+      () async {
+        final outside = await Directory.systemTemp.createTemp(
+          'bible-pedia-resource-outside-',
+        );
+        addTearDown(() => outside.delete(recursive: true));
+        final outsideImage = File(p.join(outside.path, 'paul.png'));
+        await outsideImage.writeAsBytes([1, 2, 3]);
+        final imageDirectory = Directory(p.join(root.path, 'images'));
+        await imageDirectory.create();
+        final linkedImage = Link(p.join(imageDirectory.path, 'paul.png'));
+        try {
+          await linkedImage.create(outsideImage.path);
+        } on FileSystemException catch (error) {
+          markTestSkipped('symbolic links unavailable: ${error.message}');
+          return;
+        }
+        final entry = _paulEntry(
+          relatedEntries: const [],
+          images: [
+            EncyclopediaImage(source: 'images/paul.png', altText: 'Paul'),
+          ],
+        );
+        await _writeSingleEntryRepository(root, entry);
+
+        await expectLater(
+          JsonEncyclopediaRepository(root.path).load(),
+          throwsA(
+            isA<FormatException>().having(
+              (error) => error.message,
+              'message',
+              contains('resolves outside the repository resource root'),
+            ),
+          ),
+        );
+      },
+    );
 
     test(
       'rejects a non-file bundle instead of using legacy metadata',
@@ -568,3 +667,25 @@ EncyclopediaEntry _paulEntry({
   tags: const ['apostle'],
   sourcePath: 'People/Paul.md',
 );
+
+Future<void> _writeSingleEntryRepository(
+  Directory root,
+  EncyclopediaEntry entry,
+) async {
+  final entryPath = p.join(root.path, 'entries', 'entry.json');
+  await Directory(p.dirname(entryPath)).create(recursive: true);
+  await File(entryPath).writeAsString(jsonEncode(entry.toJson()));
+  await File(p.join(root.path, 'manifest.json')).writeAsString(
+    jsonEncode({
+      'schemaVersion': 1,
+      'entries': [
+        {
+          'id': entry.id,
+          'title': entry.title,
+          'type': entry.type.name,
+          'path': 'entries/entry.json',
+        },
+      ],
+    }),
+  );
+}

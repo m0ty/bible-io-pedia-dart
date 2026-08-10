@@ -114,6 +114,11 @@ ArgParser _buildParser() {
       valueHelp: 'path',
       help: 'JSON array of localized CategoryDescriptor objects.',
     )
+    ..addOption(
+      'relationship-kinds-file',
+      valueHelp: 'path',
+      help: 'JSON array of localized RelationshipKindDescriptor objects.',
+    )
     ..addMultiOption(
       'covered-book',
       valueHelp: 'abbr',
@@ -290,6 +295,7 @@ Future<void> _runImport(ArgResults results) async {
   _validateReleaseOptions(results);
   final coverage = await _readCoverage(results);
   final categories = await _readCategories(results);
+  final relationshipKinds = await _readRelationshipKinds(results);
   final report =
       await ObsidianVaultImporter(
         language: language,
@@ -300,6 +306,7 @@ Future<void> _runImport(ArgResults results) async {
         releaseMode: results.flag('release'),
         coverage: coverage,
         categories: categories,
+        relationshipKinds: relationshipKinds,
         provenance: BundleProvenance(
           generatorName: 'bible_pedia_dart',
           generatorVersion: version,
@@ -491,6 +498,72 @@ Future<List<CategoryDescriptor>?> _readCategories(ArgResults results) async {
   return List<CategoryDescriptor>.unmodifiable(categories);
 }
 
+Future<List<RelationshipKindDescriptor>?> _readRelationshipKinds(
+  ArgResults results,
+) async {
+  final descriptorsPath = _nonBlankOption(results, 'relationship-kinds-file');
+  if (descriptorsPath == null) return null;
+
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(await File(descriptorsPath).readAsString());
+  } on FormatException catch (error) {
+    throw FormatException(
+      'invalid relationship-kind descriptor JSON: ${error.message}',
+    );
+  }
+
+  Object? values = decoded;
+  if (decoded is Map && decoded.containsKey('relationshipKinds')) {
+    values = decoded['relationshipKinds'];
+  }
+  if (values is! List) {
+    throw const FormatException(
+      'relationship-kind descriptor JSON must be an array or an object '
+      'containing a "relationshipKinds" array',
+    );
+  }
+
+  final descriptors = <RelationshipKindDescriptor>[];
+  final descriptorIndexes = <String, int>{};
+  for (var index = 0; index < values.length; index++) {
+    final value = values[index];
+    if (value is! Map) {
+      throw FormatException(
+        'relationship-kind descriptor at index $index must be an object',
+      );
+    }
+    final Map<String, Object?> json;
+    try {
+      json = Map<String, Object?>.from(value);
+    } on TypeError {
+      throw FormatException(
+        'relationship-kind descriptor at index $index must have string keys',
+      );
+    }
+    try {
+      final descriptor = RelationshipKindDescriptor.fromJson(json);
+      final previousIndex = descriptorIndexes[descriptor.id];
+      if (previousIndex != null) {
+        throw FormatException(
+          '$descriptorsPath: duplicate relationship-kind ID '
+          '"${descriptor.id}" at index $index '
+          '(first declared at index $previousIndex)',
+        );
+      }
+      descriptorIndexes[descriptor.id] = index;
+      descriptors.add(descriptor);
+    } on FormatException catch (error) {
+      if (error.message.startsWith('$descriptorsPath:')) rethrow;
+      throw FormatException(
+        '$descriptorsPath: invalid relationship-kind descriptor at index '
+        '$index: ${error.message}',
+      );
+    }
+  }
+  return List<RelationshipKindDescriptor>.unmodifiable(descriptors);
+}
+
 BibleBookEnum _parseBookOption(String value) {
   try {
     return BibleBookEnum.fromStr(value);
@@ -514,9 +587,10 @@ Future<void> _runInspect(ArgResults results) async {
     return;
   }
 
-  final encyclopedia = await JsonEncyclopediaRepository(
+  final artifact = await JsonEncyclopediaRepository(
     results.option('data')!,
   ).load();
+  final encyclopedia = artifact.dataset;
   final selectedType = results.option('type');
   final query = results.option('query');
   Iterable<EncyclopediaEntry> entries = query == null
@@ -588,7 +662,7 @@ Future<void> _runLint(ArgResults results) async {
   final bundleFile = File(
     '${dataDirectory.path}${Platform.pathSeparator}encyclopedia.bundle.json',
   );
-  final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+  final bundle = const BiblePediaBundleCodec().decodeUtf8(
     await bundleFile.readAsBytes(),
   );
   final report = ContentLinter(

@@ -91,6 +91,10 @@ Useful switches:
 - `--categories-file categories.json` supplies the complete JSON array of
   localized category descriptors (`id`, `label`, `entryType`, and optional
   `description`) instead of deriving English labels.
+- `--relationship-kinds-file relationship-kinds.json` supplies localized
+  directional descriptors (`id`, `outgoingLabel`, `incomingLabel`, and
+  optional `inverseKindId` and `description`). When supplied, every authored
+  relationship kind must be declared.
 - `--source-revision` and `--generator-revision` make builds traceable.
 - `--release` requires `--content-version`, `--source-revision`, and
   `--generator-revision` to be supplied explicitly.
@@ -170,17 +174,19 @@ created by this exporter.
 
 ## Use the Dart objects
 
-Load one complete UI-facing dataset. Both bundle and file-system sources return
-the same `BiblePediaDataset` API, so metadata is not lost between screens:
+Load one complete artifact. A source returns the dataset together with its
+manifest and logical resource origin, so metadata and local-image context are
+not lost between screens:
 
 ```dart
 import 'package:bible_pedia_dart/bible_pedia_io.dart';
 import 'package:bible_io_references/bible_io_references.dart';
 
 Future<void> main() async {
-  final BiblePediaDataset dataset =
+  final BiblePediaArtifact artifact =
       await JsonEncyclopediaRepository('data').load();
-  final abraham = dataset['person/abraham']!;
+  final BiblePediaDataset dataset = artifact.dataset;
+  final abraham = dataset.entryById('person/abraham')!;
 
   print(abraham.descriptionMarkdown);
   print(dataset.rights.attribution);
@@ -189,10 +195,7 @@ Future<void> main() async {
     print(citation.passage.toJson()); // bible_io_references Passage JSON
   }
 
-  final matches = dataset.search('covenant');
-  print(matches.map((entry) => entry.title));
-
-  final results = dataset.searchResults(
+  final results = dataset.searchResult(
     EncyclopediaQuery(
       text: 'city of david',
       filter: EntryFilter(
@@ -228,22 +231,60 @@ Future<void> main() async {
   print(passage.books);
   print(passage.firstReference);
   print(passage.anchorWithin(BibleBookEnum.acts));
-  final passageMatches = dataset.entriesForPassage(passage);
-  final verseMatches = dataset.entriesForVerse(
+  final passageResults = dataset.entriesForPassage(passage);
+  final verseResults = dataset.entriesForVerse(
     book: BibleBookEnum.john,
     chapter: 3,
     verse: 16,
   );
-  print('${passageMatches.length} passage matches');
-  print('${verseMatches.length} verse matches');
+  print('${passageResults.matches.length} passage matches');
+  print(passageResults.coverageSummary);
+  print('${verseResults.matches.length} verse matches');
+  print(verseResults.coverageSummary);
 
   final deepLink = PediaEntryUri.parse('entry://person/abraham');
   print(deepLink.resolve(dataset).kind); // EntryResolutionKind.canonical
   for (final edge in dataset.relationshipsOf(abraham.id)) {
-    print('${edge.direction}: ${edge.label} → ${edge.relatedEntry.title}');
+    final descriptor = edge.kind == null
+        ? null
+        : dataset.relationshipKindById(edge.kind!);
+    final label = descriptor?.labelForDirection(edge.direction) ?? edge.label;
+    print('$label → ${edge.relatedEntry.title}');
+  }
+
+  final localImages = abraham.images
+      .map((image) => image.imageSource)
+      .whereType<LocalImageSource>();
+  if (localImages.isNotEmpty) {
+    print(artifact.resolveLocalImage(localImages.first).uri);
   }
 }
 ```
+
+`JsonEncyclopediaRepository` treats its data directory as the local-resource
+root by default and verifies that every referenced local image is a regular,
+contained file. For an authoring import created with `copyImages: false`, keep
+the vault available and declare it explicitly:
+
+```dart
+final artifact = await JsonEncyclopediaRepository(
+  'data',
+  resourceRootPath: r'C:\Path\To\ObsidianProject',
+).load();
+
+// Directory-based callers can instead use:
+final sameArtifact = await JsonEncyclopediaRepository.fromDirectory(
+  Directory('data'),
+  resourceDirectory: Directory(r'C:\Path\To\ObsidianProject'),
+).load();
+```
+
+The interface intentionally exposes one spelling per operation. Historical
+names such as `findById`, `operator []`, `searchResults`, `chapterEntries`, and
+entry-only graph helpers remain temporarily available through deprecated
+extensions; they are not requirements for new dataset implementations.
+`BibleEncyclopedia` is likewise an explicitly deprecated low-level migration
+type.
 
 Search text is Unicode-normalized and every whitespace-delimited token must
 match (tokens may occur in different indexed fields). Facets cover the full
@@ -270,22 +311,44 @@ Load the consolidated bundle from any source without importing `dart:io`:
 import 'package:bible_pedia_dart/bible_pedia.dart';
 
 final source = await assetOrNetworkLoader('encyclopedia.bundle.json');
-final BiblePediaDataset dataset =
-    BibleEncyclopediaBundle.fromJsonString(source);
-final john3 = dataset.chapterEntries(book: BibleBookEnum.john, chapter: 3);
+final BiblePediaDataset dataset = const BiblePediaBundleCodec()
+    .decodeString(source);
+final john3 = dataset.entriesForChapter(
+  book: BibleBookEnum.john,
+  chapter: 3,
+);
 print(john3.coverageStatus); // CoverageStatus.covered
-final genesis1 =
-    dataset.chapterEntries(book: BibleBookEnum.genesis, chapter: 1);
+final genesis1 = dataset.entriesForChapter(
+  book: BibleBookEnum.genesis,
+  chapter: 1,
+);
 print(genesis1.coverageStatus); // CoverageStatus.notCovered
 ```
 
-In Flutter, `assetOrNetworkLoader` can simply be
-`rootBundle.loadString('assets/bible_pedia/encyclopedia.bundle.json')`.
-Bundle and repository loaders expose `EncyclopediaLoadException` subtypes so
+For a standalone, trusted bundle, `assetOrNetworkLoader` may return decoded
+text. A packaged or downloaded artifact should instead load the bundle as raw
+bytes, verify those bytes against `BiblePediaManifest`, and then call
+`BiblePediaBundleCodec.decodeUtf8`. The codec owns consolidated JSON encoding
+and decoding. Bundle
+convenience serializers remain as deprecated migration shims. Repository and
+runtime loaders expose `EncyclopediaLoadException` subtypes so
 callers can distinguish unsupported schemas, invalid content, and retryable
 repository I/O failures. A legacy manifest-only repository has no authored
 release metadata, so its dataset reports language `und` and content version
 `legacy-unspecified` instead of impersonating a real release.
+
+`BiblePediaResourceRoot` is a logical URI root rather than a Flutter or file
+system type. A Flutter asset loader can map an `asset:/...` URI to its
+`AssetBundle`; a downloader can instead provide an HTTPS or file root. Every
+local resource is normalized, confined to that root, and declared by
+`BiblePediaManifest` before it can be resolved.
+
+Platform loaders should read payloads as bytes and enforce the manifest before
+decoding them. `manifest.verifyPayload('encyclopedia.bundle.json', bytes)`
+requires a matching declaration, byte length, and SHA-256 digest; it provides
+the same integrity boundary for Flutter assets and downloaded data without
+depending on `dart:io`. Unknown manifest schema versions are rejected rather
+than interpreted using the current contract.
 
 ## Markdown and media contract
 
@@ -300,12 +363,23 @@ release metadata, so its dataset reports language `und` and content version
   their own. Angle-bracket HTTP(S) and `entry://` autolinks are treated as
   destinations rather than searchable prose.
 
-The package does not include Flutter widgets. Applications may choose their
-renderer, but search, snippets, accessibility fallbacks, and other non-widget
-consumers should share the canonical conversion:
+The package does not include Flutter widgets. It exposes an immutable,
+platform-neutral document tree so applications render the same syntax used by
+search, snippets, and accessibility text:
 
 ```dart
-final plainText = BiblePediaMarkdown.toPlainText(entry.descriptionMarkdown);
+final document = BiblePediaMarkdown.parse(entry.descriptionMarkdown);
+final plainText = document.plainText;
+
+for (final block in document.blocks) {
+  // Match MarkdownHeading, MarkdownParagraph, MarkdownList,
+  // MarkdownBlockQuote, MarkdownCodeBlock, and MarkdownThematicBreak.
+}
+
+for (final link in document.links) {
+  print(link.destination);
+  print(link.entryUri); // non-null only for a safe canonical entry:// URI
+}
 
 final target = PediaEntryUri.tryParse(clickedDestination);
 if (target != null) {
@@ -338,6 +412,8 @@ switch (image.imageSource) {
 `EncyclopediaImage` also carries optional caption, credit, license, MIME type,
 aspect ratio, and SHA-256 metadata. Applications remain responsible for their
 own network policy, rendering sanitization, cache, and attribution display.
+`MarkdownImage.imageSource` applies the same typed-source validation to images
+extracted from description documents.
 
 ## JSON contract
 
@@ -398,6 +474,28 @@ that explain why the entry belongs to the requested chapter.
 }
 ```
 
+At bundle level, `relationshipKinds` localizes both directions and may declare
+an inverse semantic kind:
+
+```json
+{
+  "relationshipKinds": [
+    {
+      "id": "parent",
+      "outgoingLabel": "Parent",
+      "incomingLabel": "Child",
+      "inverseKindId": "child"
+    },
+    {
+      "id": "child",
+      "outgoingLabel": "Child",
+      "incomingLabel": "Parent",
+      "inverseKindId": "parent"
+    }
+  ]
+}
+```
+
 ## Obsidian mapping
 
 - English folder names map to `person`, `location`, `event`, or `concept`.
@@ -446,8 +544,9 @@ license is AGPL-3.0, which should be considered before distributing an
 application that depends on it.
 
 The checked-in bundle explicitly declares Matthew, Mark, Luke, and John as
-covered. Consumers should use `ChapterEntryResults.coverageStatus`; citation
-presence is never used to infer coverage.
+covered. Consumers should use `ChapterEntryResults.coverageStatus` and
+`PassageEntryResults.coverageSummary`; citation presence is never used to infer
+coverage.
 
 ## License
 

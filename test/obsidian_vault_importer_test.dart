@@ -82,9 +82,10 @@ Genesis 12:1-3
         contains('Ignored duplicate Bible reference "Genesis 12:1-3".'),
       );
 
-      final encyclopedia = await JsonEncyclopediaRepository.fromDirectory(
+      final artifact = await JsonEncyclopediaRepository.fromDirectory(
         outputDirectory,
       ).load();
+      final encyclopedia = artifact.dataset;
       final bundleFile = File(
         '${outputDirectory.path}${Platform.pathSeparator}'
         'encyclopedia.bundle.json',
@@ -171,9 +172,10 @@ id: con/lpt1
         isTrue,
       );
 
-      final restored = await JsonEncyclopediaRepository.fromDirectory(
+      final restoredArtifact = await JsonEncyclopediaRepository.fromDirectory(
         outputDirectory,
       ).load();
+      final restored = restoredArtifact.dataset;
       expect(restored['con/lpt1'], entry);
     });
 
@@ -445,9 +447,10 @@ An apostle to the nations.
         outputDirectory: outputDirectory,
       );
       final entry = second.entries.single;
-      final encyclopedia = await JsonEncyclopediaRepository.fromDirectory(
+      final artifact = await JsonEncyclopediaRepository.fromDirectory(
         outputDirectory,
       ).load();
+      final encyclopedia = artifact.dataset;
 
       expect(entry.id, 'person/paul-apostle');
       expect(entry.legacyIds, ['person/saul-apostle']);

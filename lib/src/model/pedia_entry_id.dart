@@ -97,3 +97,46 @@ final class PediaCategoryId implements Comparable<PediaCategoryId> {
   @override
   int get hashCode => value.hashCode;
 }
+
+/// A stable slug identifying one dataset-defined relationship meaning.
+///
+/// Relationship-kind IDs deliberately use the same URL-safe slug grammar as
+/// category IDs, while remaining a distinct type so the two namespaces cannot
+/// be mixed accidentally.
+final class PediaRelationshipKindId
+    implements Comparable<PediaRelationshipKindId> {
+  factory PediaRelationshipKindId(String value) {
+    if (!isValid(value)) {
+      throw ArgumentError.value(value, 'value', grammarDescription);
+    }
+    return PediaRelationshipKindId._(value);
+  }
+
+  const PediaRelationshipKindId._(this.value);
+
+  static const String grammarDescription =
+      'must contain lowercase ASCII letters or numbers separated by single '
+      'hyphens';
+
+  static final RegExp _pattern = RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$');
+
+  static bool isValid(String value) => _pattern.hasMatch(value);
+
+  final String value;
+
+  String toJson() => value;
+
+  @override
+  int compareTo(PediaRelationshipKindId other) => value.compareTo(other.value);
+
+  @override
+  String toString() => value;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PediaRelationshipKindId && value == other.value;
+
+  @override
+  int get hashCode => value.hashCode;
+}

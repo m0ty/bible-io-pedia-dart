@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 
+import '../model/bible_pedia_artifact.dart';
+import '../model/bible_pedia_bundle_codec.dart';
 import '../model/encyclopedia_bundle.dart';
 import '../model/model_support.dart';
 import 'json_encyclopedia_repository.dart';
@@ -42,13 +44,13 @@ final class RuntimeArtifact {
         sourceBundleFile.path,
       );
     }
-    final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+    final bundle = const BiblePediaBundleCodec().decodeUtf8(
       await sourceBundleFile.readAsBytes(),
     );
-    final repository = await JsonEncyclopediaRepository.fromDirectory(
+    final repositoryArtifact = await JsonEncyclopediaRepository.fromDirectory(
       sourceDirectory,
     ).load();
-    if (bundle.encyclopedia != repository.encyclopedia) {
+    if (!listValuesEqual(bundle.entries, repositoryArtifact.dataset.entries)) {
       throw const FormatException(
         'encyclopedia.bundle.json does not match manifest.json and its entry '
         'files; regenerate the source data before export',
@@ -66,28 +68,56 @@ final class RuntimeArtifact {
     var installed = false;
     try {
       final outputBundle = File(p.join(stagingDirectory.path, _bundleFileName));
-      await outputBundle.writeAsBytes(bundle.toUtf8Bytes(), flush: true);
+      await outputBundle.writeAsBytes(
+        const BiblePediaBundleCodec().encodeUtf8(bundle),
+        flush: true,
+      );
 
       final sourceImages = Directory(p.join(sourceDirectory.path, 'images'));
-      if (await sourceImages.exists()) {
-        await _copyImageTree(sourceImages, stagingDirectory);
+      final sourceImagesType = await FileSystemEntity.type(
+        sourceImages.path,
+        followLinks: false,
+      );
+      if (sourceImagesType == FileSystemEntityType.link) {
+        throw FileSystemException(
+          'The source image root must not be a symbolic link.',
+          sourceImages.path,
+        );
+      }
+      if (sourceImagesType != FileSystemEntityType.notFound &&
+          sourceImagesType != FileSystemEntityType.directory) {
+        throw FileSystemException(
+          'The source image root must be a directory.',
+          sourceImages.path,
+        );
+      }
+      if (sourceImagesType == FileSystemEntityType.directory) {
+        final canonicalSourcePath = p.normalize(
+          await sourceDirectory.resolveSymbolicLinks(),
+        );
+        final canonicalImagesPath = p.normalize(
+          await sourceImages.resolveSymbolicLinks(),
+        );
+        if (p.equals(canonicalSourcePath, canonicalImagesPath) ||
+            !p.isWithin(canonicalSourcePath, canonicalImagesPath)) {
+          throw FileSystemException(
+            'The source image root resolves outside the source data tree.',
+            sourceImages.path,
+          );
+        }
+        await _copyImageTree(
+          sourceImages,
+          stagingDirectory,
+          canonicalSourceRoot: canonicalImagesPath,
+        );
       }
 
       final files = await _hashPayloadFiles(stagingDirectory);
-      final manifest = <String, Object?>{
-        'schemaVersion': 1,
-        'datasetId': bundle.datasetId,
-        'languageCode': bundle.languageCode,
-        'contentVersion': bundle.contentVersion,
-        'coverage': bundle.coverage.toJson(),
-        'provenance': bundle.provenance.toJson(),
-        'rights': bundle.rights.toJson(),
-        'files': [for (final file in files) file.toJson()],
-      };
+      final manifest = BiblePediaManifest.forDataset(bundle, files: files);
       await File(
         p.join(stagingDirectory.path, _manifestFileName),
       ).writeAsString(
-        '${const JsonEncoder.withIndent('  ').convert(manifest)}\n',
+        '${const JsonEncoder.withIndent('  ').convert(manifest.toJson())}\n',
       );
       await File(
         p.join(stagingDirectory.path, _sentinelFileName),
@@ -98,8 +128,11 @@ final class RuntimeArtifact {
       installed = true;
       return RuntimeArtifactReport(
         directory: outputDirectory,
-        bundle: stagedReport.bundle,
-        files: stagedReport.files,
+        artifact: BiblePediaArtifact(
+          dataset: stagedReport.artifact.dataset,
+          manifest: stagedReport.artifact.manifest,
+          resourceRoot: BiblePediaResourceRoot(outputDirectory.absolute.uri),
+        ),
       );
     } finally {
       if (!installed && await stagingDirectory.exists()) {
@@ -154,8 +187,8 @@ final class RuntimeArtifact {
     } on FormatException catch (error) {
       throw FormatException('invalid runtime manifest JSON: ${error.message}');
     }
-    final manifest = requireJsonObject(decoded, 'runtime manifest');
-    final schemaVersion = readRequiredInt(manifest, 'schemaVersion');
+    final manifestJson = requireJsonObject(decoded, 'runtime manifest');
+    final schemaVersion = readRequiredInt(manifestJson, 'schemaVersion');
     if (schemaVersion != 1) {
       throw FormatException(
         'unsupported runtime manifest schema version $schemaVersion; expected 1',
@@ -164,11 +197,8 @@ final class RuntimeArtifact {
 
     final actualPayloadPaths = await _scanPayloadFiles(artifactDirectory);
 
-    final declaredFiles = readObjectList(
-      manifest,
-      'files',
-      RuntimeArtifactFile.fromJson,
-    );
+    final manifest = BiblePediaManifest.fromJson(manifestJson);
+    final declaredFiles = manifest.files;
     final declaredPaths = <String>{};
     final declaredPathsByWindowsKey = <String, String>{};
     for (final declared in declaredFiles) {
@@ -222,6 +252,11 @@ final class RuntimeArtifact {
         );
       }
       final bytes = await file.readAsBytes();
+      if (!declared.hasIntegrity) {
+        throw FormatException(
+          'runtime manifest file "${declared.path}" must declare integrity',
+        );
+      }
       if (bytes.length != declared.byteLength) {
         throw FormatException(
           'runtime artifact file "${declared.path}" has ${bytes.length} bytes; '
@@ -249,29 +284,32 @@ final class RuntimeArtifact {
       );
     }
 
-    final bundle = BibleEncyclopediaBundle.fromUtf8Bytes(
+    final bundle = const BiblePediaBundleCodec().decodeUtf8(
       await _artifactFile(artifactDirectory, _bundleFileName).readAsBytes(),
     );
     _validateBundleImages(bundle, {
-      for (final file in declaredFiles) file.path: file.sha256,
+      for (final file in declaredFiles) file.path: file.sha256!,
     });
-    _expectManifestValue(manifest, 'datasetId', bundle.datasetId);
-    _expectManifestValue(manifest, 'languageCode', bundle.languageCode);
-    _expectManifestValue(manifest, 'contentVersion', bundle.contentVersion);
-    if (!_jsonValuesEqual(manifest['coverage'], bundle.coverage.toJson()) ||
-        !_jsonValuesEqual(manifest['provenance'], bundle.provenance.toJson()) ||
-        !_jsonValuesEqual(manifest['rights'], bundle.rights.toJson())) {
-      throw const FormatException(
-        'runtime manifest metadata does not match the encyclopedia bundle',
+    try {
+      return RuntimeArtifactReport(
+        directory: artifactDirectory,
+        artifact: BiblePediaArtifact(
+          dataset: bundle,
+          manifest: manifest,
+          resourceRoot: BiblePediaResourceRoot(artifactDirectory.absolute.uri),
+        ),
+      );
+    } on ArgumentError catch (error) {
+      throw FormatException(
+        'runtime manifest metadata or resources do not match the '
+        'encyclopedia bundle: ${error.message}',
       );
     }
-
-    return RuntimeArtifactReport(
-      directory: artifactDirectory,
-      bundle: bundle,
-      files: declaredFiles,
-    );
   }
+
+  /// Verifies and loads a complete runtime artifact.
+  static Future<BiblePediaArtifact> load(Directory artifactDirectory) async =>
+      (await verify(artifactDirectory)).artifact;
 }
 
 void _validateBundleImages(
@@ -313,56 +351,49 @@ void _validateBundleImages(
   }
 }
 
-/// One file protected by a runtime artifact's SHA-256 manifest.
-final class RuntimeArtifactFile {
-  RuntimeArtifactFile({
-    required String path,
-    required String sha256,
-    required int byteLength,
-  }) : path = _validateArtifactPath(path),
-       sha256 = _validateSha256(sha256),
-       byteLength = _validateByteLength(byteLength);
-
-  factory RuntimeArtifactFile.fromJson(Map<String, Object?> json) {
-    try {
-      return RuntimeArtifactFile(
-        path: readRequiredString(json, 'path'),
-        sha256: readRequiredString(json, 'sha256'),
-        byteLength: readRequiredInt(json, 'bytes'),
-      );
-    } on ArgumentError catch (error) {
-      throw FormatException('invalid runtime file record: ${error.message}');
-    }
-  }
-
-  final String path;
-  final String sha256;
-  final int byteLength;
-
-  Map<String, Object?> toJson() => {
-    'path': path,
-    'sha256': sha256,
-    'bytes': byteLength,
-  };
-}
+/// Deprecated spelling for a file in [BiblePediaManifest].
+@Deprecated('Use BiblePediaManifestFile')
+typedef RuntimeArtifactFile = BiblePediaManifestFile;
 
 /// Successful runtime artifact export or verification details.
 final class RuntimeArtifactReport {
-  RuntimeArtifactReport({
+  factory RuntimeArtifactReport({
+    required Directory directory,
+    required BiblePediaArtifact artifact,
+  }) {
+    final dataset = artifact.dataset;
+    if (dataset is! BibleEncyclopediaBundle) {
+      throw ArgumentError.value(
+        dataset,
+        'artifact',
+        'must contain a BibleEncyclopediaBundle',
+      );
+    }
+    return RuntimeArtifactReport._(
+      directory: directory,
+      artifact: artifact,
+      bundle: dataset,
+    );
+  }
+
+  const RuntimeArtifactReport._({
     required this.directory,
+    required this.artifact,
     required this.bundle,
-    required Iterable<RuntimeArtifactFile> files,
-  }) : files = immutableList(files);
+  });
 
   final Directory directory;
+  final BiblePediaArtifact artifact;
   final BibleEncyclopediaBundle bundle;
-  final List<RuntimeArtifactFile> files;
+
+  List<BiblePediaManifestFile> get files => artifact.manifest.files;
 }
 
 Future<void> _copyImageTree(
   Directory sourceImages,
-  Directory stagingDirectory,
-) async {
+  Directory stagingDirectory, {
+  required String canonicalSourceRoot,
+}) async {
   await for (final entity in sourceImages.list(
     recursive: true,
     followLinks: false,
@@ -374,14 +405,33 @@ Future<void> _copyImageTree(
       );
     }
     if (entity is! File) continue;
+    final canonicalFilePath = p.normalize(await entity.resolveSymbolicLinks());
+    if (!p.isWithin(canonicalSourceRoot, canonicalFilePath)) {
+      throw FileSystemException(
+        'A source image resolves outside the source image tree.',
+        entity.path,
+      );
+    }
+    final canonicalType = await FileSystemEntity.type(
+      canonicalFilePath,
+      followLinks: false,
+    );
+    if (canonicalType != FileSystemEntityType.file) {
+      throw FileSystemException(
+        'A source image must resolve to a regular file.',
+        entity.path,
+      );
+    }
     final relative = p.relative(entity.path, from: sourceImages.path);
     final destination = File(p.join(stagingDirectory.path, 'images', relative));
     await destination.parent.create(recursive: true);
-    await entity.copy(destination.path);
+    await File(canonicalFilePath).copy(destination.path);
   }
 }
 
-Future<List<RuntimeArtifactFile>> _hashPayloadFiles(Directory directory) async {
+Future<List<BiblePediaManifestFile>> _hashPayloadFiles(
+  Directory directory,
+) async {
   final paths = <String>[];
   await for (final entity in directory.list(
     recursive: true,
@@ -398,11 +448,11 @@ Future<List<RuntimeArtifactFile>> _hashPayloadFiles(Directory directory) async {
     }
   }
   paths.sort();
-  final records = <RuntimeArtifactFile>[];
+  final records = <BiblePediaManifestFile>[];
   for (final relativePath in paths) {
     final bytes = await _artifactFile(directory, relativePath).readAsBytes();
     records.add(
-      RuntimeArtifactFile(
+      BiblePediaManifestFile(
         path: relativePath,
         sha256: sha256.convert(bytes).toString(),
         byteLength: bytes.length,
@@ -576,52 +626,3 @@ final RegExp _windowsReservedName = RegExp(
   r'^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$',
   caseSensitive: false,
 );
-
-String _validateSha256(String value) {
-  if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(value)) {
-    throw ArgumentError.value(
-      value,
-      'sha256',
-      'must be a lowercase SHA-256 digest',
-    );
-  }
-  return value;
-}
-
-int _validateByteLength(int value) {
-  if (value < 0) {
-    throw ArgumentError.value(value, 'byteLength', 'must not be negative');
-  }
-  return value;
-}
-
-void _expectManifestValue(
-  Map<String, Object?> manifest,
-  String key,
-  String expected,
-) {
-  final actual = readRequiredString(manifest, key);
-  if (actual != expected) {
-    throw FormatException(
-      'runtime manifest "$key" is "$actual"; bundle declares "$expected"',
-    );
-  }
-}
-
-bool _jsonValuesEqual(Object? left, Object? right) {
-  if (identical(left, right) || left == right) return true;
-  if (left is List && right is List) {
-    if (left.length != right.length) return false;
-    for (var index = 0; index < left.length; index++) {
-      if (!_jsonValuesEqual(left[index], right[index])) return false;
-    }
-    return true;
-  }
-  if (left is Map && right is Map) {
-    if (left.length != right.length || !left.keys.every(right.containsKey)) {
-      return false;
-    }
-    return left.keys.every((key) => _jsonValuesEqual(left[key], right[key]));
-  }
-  return false;
-}

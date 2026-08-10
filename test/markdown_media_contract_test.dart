@@ -3,6 +3,72 @@ import 'package:test/test.dart';
 
 void main() {
   group('BiblePediaMarkdown', () {
+    test('parses a platform-neutral block and inline document tree', () {
+      final document = BiblePediaMarkdown.parse('''
+# Witnesses
+
+Read **strong** and *emphasized* text, ~~removed~~, `code`, and
+[Abraham](entry://person/abraham "Profile").
+
+> A quoted [promise](https://example.test/promise).
+
+3. first
+4. second
+
+```dart
+print('hello');
+```
+''');
+
+      expect(document.blocks, [
+        isA<MarkdownHeading>(),
+        isA<MarkdownParagraph>(),
+        isA<MarkdownBlockQuote>(),
+        isA<MarkdownList>(),
+        isA<MarkdownCodeBlock>(),
+      ]);
+
+      final heading = document.blocks.first as MarkdownHeading;
+      expect(heading.level, 1);
+      expect(heading.children.single, isA<MarkdownText>());
+
+      final paragraph = document.blocks[1] as MarkdownParagraph;
+      expect(paragraph.children, contains(isA<MarkdownStrong>()));
+      expect(paragraph.children, contains(isA<MarkdownEmphasis>()));
+      expect(paragraph.children, contains(isA<MarkdownStrikethrough>()));
+      expect(paragraph.children, contains(isA<MarkdownCode>()));
+      expect(paragraph.children, contains(isA<MarkdownLink>()));
+
+      final list = document.blocks[3] as MarkdownList;
+      expect(list.ordered, isTrue);
+      expect(list.start, 3);
+      expect(list.items, hasLength(2));
+
+      final code = document.blocks.last as MarkdownCodeBlock;
+      expect(code.language, 'dart');
+      expect(code.code, "print('hello');");
+      expect(document.plainText, contains('Witnesses'));
+    });
+
+    test('extracts typed entry, remote, and image destinations', () {
+      final document = BiblePediaMarkdown.parse('''
+[Abraham][person] and [source](https://example.test/source "Source")
+![portrait](images/people/abraham.png "Portrait")
+
+[person]: entry://person/abraham
+''');
+
+      expect(document.links, hasLength(2));
+      expect(document.links.first.entryUri?.entryId, 'person/abraham');
+      expect(document.links.last.uri?.host, 'example.test');
+      expect(document.links.last.title, 'Source');
+      expect(BiblePediaMarkdown.extractLinks(document.source), hasLength(2));
+
+      expect(document.images, hasLength(1));
+      expect(document.images.single.altText, 'portrait');
+      expect(document.images.single.imageSource, isA<LocalImageSource>());
+    });
+
     test('produces canonical visible text without destinations or markup', () {
       const markdown = '''
 # **Witnesses**
@@ -28,6 +94,47 @@ See [Abraham](entry://person/abraham), ![portrait](images/abraham.png).
         ),
         'Visible and Alt',
       );
+    });
+
+    test('preserves literal angle brackets while ignoring raw HTML', () {
+      expect(
+        markdownToPlainText(
+          r'2 < 3 and 4 > 1; \<em>literal\</em>; '
+          '<em>formatted</em><!-- hidden -->.',
+        ),
+        '2 < 3 and 4 > 1; <em>literal</em>; formatted.',
+      );
+    });
+
+    test('distinguishes angle-bracket autolinks from explicit links', () {
+      final document = BiblePediaMarkdown.parse('''
+<https://example.test> [https://example.test](https://example.test)
+<entry://person/abraham> [entry://person/abraham](entry://person/abraham)
+''');
+
+      expect(document.links.map((link) => link.isAutolink), [
+        true,
+        false,
+        true,
+        false,
+      ]);
+      expect(document.plainText, 'https://example.test entry://person/abraham');
+    });
+
+    test('does not preprocess reference definitions inside code fences', () {
+      final document = BiblePediaMarkdown.parse('''
+```text
+line
+[proof]: https://inside.test
+```
+
+[Proof][proof]
+[proof]: https://outside.test
+''');
+
+      final code = document.blocks.first as MarkdownCodeBlock;
+      expect(code.code, 'line\n[proof]: https://inside.test');
+      expect(document.links.single.destination, 'https://outside.test');
     });
 
     test('retains escaped and code punctuation as visible text', () {
