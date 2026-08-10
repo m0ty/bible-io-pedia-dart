@@ -6,6 +6,7 @@ import 'bible_pedia_bundle_codec.dart';
 import 'bundle_metadata.dart';
 import 'category_descriptor.dart';
 import 'chapter_entry_results.dart';
+import 'dataset_identity.dart';
 import 'editorial_coverage.dart';
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
@@ -44,7 +45,12 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
       );
     }
 
-    final encyclopedia = BibleEncyclopedia(entries);
+    final identity = DatasetIdentity(
+      datasetId: datasetId,
+      languageCode: languageCode,
+      contentVersion: contentVersion,
+    );
+    final encyclopedia = BibleEncyclopedia(entries, identity: identity);
     _validateRelatedEntries(encyclopedia);
     final copiedCategories = immutableList(
       categories ?? _defaultCategoriesFor(encyclopedia),
@@ -60,9 +66,10 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
     );
     return BibleEncyclopediaBundle._(
       schemaVersion: schemaVersion,
-      datasetId: _validateDatasetId(datasetId),
-      languageCode: _normalizeLanguageCode(languageCode),
-      contentVersion: _validateContentVersion(contentVersion),
+      identity: identity,
+      datasetId: identity.datasetId,
+      languageCode: identity.languageCode,
+      contentVersion: identity.contentVersion,
       encyclopedia: encyclopedia,
       coverage: coverage ?? EditorialCoverage(),
       categories: copiedCategories,
@@ -76,6 +83,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
 
   const BibleEncyclopediaBundle._({
     required this.schemaVersion,
+    required this.identity,
     required this.datasetId,
     required this.languageCode,
     required this.contentVersion,
@@ -122,6 +130,10 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
 
   @override
   final int schemaVersion;
+
+  /// Stable identity for this exact language and content release.
+  @override
+  final DatasetIdentity identity;
 
   /// Stable identity shared by releases and translations of this dataset.
   @override
@@ -232,7 +244,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
       type: type,
       filter: filter,
     ),
-    coverageStatus: coverageStatus(book, chapter),
+    coverage: coverageStatus(book, chapter),
   );
 
   /// Returns entries whose citations overlap any part of [passage].
@@ -247,7 +259,7 @@ final class BibleEncyclopediaBundle implements BiblePediaDataset {
       type: type,
       filter: filter,
     ),
-    coverageSummary: coverage.summaryFor(passage),
+    coverage: coverage.summaryFor(passage),
   );
 
   /// Returns entries whose citations include one exact verse.
@@ -485,48 +497,3 @@ void _validateRelatedEntries(BibleEncyclopedia encyclopedia) {
     }
   }
 }
-
-String _normalizeLanguageCode(String value) {
-  final normalized = value.trim().toLowerCase();
-  if (!_languageCodePattern.hasMatch(normalized)) {
-    throw ArgumentError.value(
-      value,
-      'languageCode',
-      'must be a BCP-47-style language code such as "en", "he", '
-          '"en-us", or "und"',
-    );
-  }
-  return normalized;
-}
-
-String _validateContentVersion(String value) {
-  if (value != value.trim() || !_contentVersionPattern.hasMatch(value)) {
-    throw ArgumentError.value(
-      value,
-      'contentVersion',
-      'must be a non-blank version identifier containing only letters, '
-          'numbers, dots, underscores, plus signs, and hyphens',
-    );
-  }
-  return value;
-}
-
-String _validateDatasetId(String value) {
-  if (value != value.trim() || !_datasetIdPattern.hasMatch(value)) {
-    throw ArgumentError.value(
-      value,
-      'datasetId',
-      'must start with a lowercase letter or number and contain only '
-          'lowercase letters, numbers, dots, underscores, and hyphens',
-    );
-  }
-  return value;
-}
-
-final RegExp _languageCodePattern = RegExp(
-  r'^(?:[a-z]{2,3}|und)(?:-[a-z0-9]{2,8})*$',
-);
-final RegExp _contentVersionPattern = RegExp(
-  r'^[A-Za-z0-9]+(?:[._+-][A-Za-z0-9]+)*$',
-);
-final RegExp _datasetIdPattern = RegExp(r'^[a-z0-9][a-z0-9._-]*$');

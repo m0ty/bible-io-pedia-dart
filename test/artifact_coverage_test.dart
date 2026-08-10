@@ -53,16 +53,16 @@ void main() {
       );
 
       expect(reviewed.matches, isEmpty);
-      expect(reviewed.coverageSummary, CoverageStatus.covered);
+      expect(reviewed.coverage, CoverageStatus.covered);
       expect(unreviewed.matches, isEmpty);
-      expect(unreviewed.coverageSummary, CoverageStatus.notCovered);
+      expect(unreviewed.coverage, CoverageStatus.notCovered);
     });
 
     test('summarizes mixed passage coverage and preserves matches', () {
       final result = dataset.entriesForPassage(Passage.parse('John 3-5'));
 
       expect(result.matches.single.entry.id, 'concept/witness');
-      expect(result.coverageSummary, CoverageStatus.partiallyCovered);
+      expect(result.coverage, CoverageStatus.partiallyCovered);
       expect(result.matches.clear, throwsUnsupportedError);
     });
 
@@ -70,13 +70,13 @@ void main() {
       final result = dataset.entriesForPassage(Passage.parse('John 5:1-2'));
 
       expect(result.matches, isEmpty);
-      expect(result.coverageSummary, CoverageStatus.notCovered);
+      expect(result.coverage, CoverageStatus.notCovered);
     });
 
     test('ignores chapter overrides outside a bounded verse range', () {
       final result = dataset.entriesForPassage(Passage.parse('John 3:1-2'));
 
-      expect(result.coverageSummary, CoverageStatus.covered);
+      expect(result.coverage, CoverageStatus.covered);
     });
 
     test('validates exact verse coordinates through the dataset API', () {

@@ -105,6 +105,99 @@ void main() {
         ContentLintCode.missingEditorialCoverage,
       ]),
     );
+    final markdownIssue = report.issues.firstWhere(
+      (issue) => issue.code == ContentLintCode.invalidEntryLink,
+    );
+    expect(markdownIssue.sourceSpan?.startLine, 1);
+    expect(
+      markdownIssue.sourceSpan?.textIn(entry.descriptionMarkdown),
+      '[Missing](entry://person/missing)',
+    );
+  });
+
+  test('lints parsed unsafe links and undeclared Markdown images', () {
+    final entry = EncyclopediaEntry(
+      id: 'concept/example',
+      title: 'Example',
+      type: EntryType.concept,
+      descriptionMarkdown: '''
+An ordinary entry://person/prose mention.
+[Old transport](http://example.test/source)
+![missing](images/missing.png)
+''',
+      sourcePath: 'Concepts/Example.md',
+    );
+    final bundle = BibleEncyclopediaBundle(
+      languageCode: 'en',
+      contentVersion: 'test',
+      entries: [entry],
+      coverage: EditorialCoverage.gospels(),
+    );
+
+    final report = ContentLinter(
+      thresholds: ContentQualityThresholds(
+        minimumDescriptionRatio: 0,
+        minimumReferenceRatio: 0,
+      ),
+    ).lint(bundle);
+
+    expect(
+      report.issues.map((issue) => issue.code),
+      containsAll([
+        ContentLintCode.unsafeMarkdownLink,
+        ContentLintCode.undeclaredMarkdownImage,
+      ]),
+    );
+    expect(
+      report.issues.where(
+        (issue) => issue.code == ContentLintCode.invalidEntryLink,
+      ),
+      isEmpty,
+    );
+  });
+
+  test('entries cache their parsed description document', () {
+    final entry = EncyclopediaEntry(
+      id: 'concept/example',
+      title: 'Example',
+      type: EntryType.concept,
+      descriptionMarkdown: '**One** [link](entry://concept/example)',
+      sourcePath: 'Concepts/Example.md',
+    );
+
+    expect(identical(entry.document, entry.document), isTrue);
+    expect(entry.document.plainText, 'One link');
+    expect(entry.document.links.single.destination, 'entry://concept/example');
+  });
+
+  test('description completeness uses visible compiled-document text', () {
+    final entry = EncyclopediaEntry(
+      id: 'concept/invisible',
+      title: 'Invisible description',
+      type: EntryType.concept,
+      descriptionMarkdown: '<!-- authoring note only -->',
+      sourcePath: 'Concepts/Invisible.md',
+    );
+    final report =
+        ContentLinter(
+          thresholds: ContentQualityThresholds(
+            minimumDescriptionRatio: 1,
+            minimumReferenceRatio: 0,
+            requireDeclaredCoverage: false,
+          ),
+        ).lint(
+          BibleEncyclopediaBundle(
+            languageCode: 'en',
+            contentVersion: 'test',
+            entries: [entry],
+          ),
+        );
+
+    expect(report.descriptionRatio, 0);
+    expect(
+      report.issues.map((issue) => issue.code),
+      contains(ContentLintCode.insufficientDescriptions),
+    );
   });
 
   test('does not treat ordinary Spanish todo as an editorial marker', () {

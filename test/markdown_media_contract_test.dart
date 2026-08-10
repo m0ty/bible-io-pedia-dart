@@ -69,6 +69,63 @@ print('hello');
       expect(document.images.single.imageSource, isA<LocalImageSource>());
     });
 
+    test('maps exact authored link and image spans across CRLF input', () {
+      const markdown =
+          '```text\r\n'
+          '[not a link](entry://person/hidden)\r\n'
+          '```\r\n'
+          '[Abraham][person] and ![portrait](images/abraham.png)\r\n'
+          '\r\n'
+          '[person]: entry://person/abraham\r\n';
+
+      final document = BiblePediaMarkdown.parse(markdown);
+      final linkSpan = document.links.single.sourceSpan!;
+      final imageSpan = document.images.single.sourceSpan!;
+
+      expect(linkSpan.textIn(markdown), '[Abraham][person]');
+      expect(linkSpan.startLine, 4);
+      expect(linkSpan.startColumn, 1);
+      expect(imageSpan.textIn(markdown), '![portrait](images/abraham.png)');
+      expect(imageSpan.startLine, 4);
+      expect(imageSpan.startColumn, 23);
+    });
+
+    test('keeps nested link and image spans independently exact', () {
+      const markdown =
+          '[![Portrait](images/portrait.png)](entry://person/abraham)';
+      final document = BiblePediaMarkdown.parse(markdown);
+
+      expect(document.links.single.sourceSpan!.textIn(markdown), markdown);
+      expect(
+        document.images.single.sourceSpan!.textIn(markdown),
+        '![Portrait](images/portrait.png)',
+      );
+    });
+
+    test('does not map shortcut-link spans to their definitions', () {
+      const markdown = '''
+[proof]: https://example.test/proof
+
+Read [proof].
+''';
+      final link = BiblePediaMarkdown.parse(markdown).links.single;
+
+      expect(link.sourceSpan!.textIn(markdown), '[proof]');
+      expect(link.sourceSpan!.startLine, 3);
+      expect(link.sourceSpan!.startColumn, 6);
+    });
+
+    test('preserves authored local image paths used by the manifest', () {
+      const markdown = '![Portrait](<images/100% faith.png>)';
+      final image = BiblePediaMarkdown.parse(markdown).images.single;
+
+      expect(image.source, 'images/100% faith.png');
+      expect(
+        (image.imageSource! as LocalImageSource).portablePath,
+        'images/100% faith.png',
+      );
+    });
+
     test('produces canonical visible text without destinations or markup', () {
       const markdown = '''
 # **Witnesses**
@@ -106,6 +163,22 @@ See [Abraham](entry://person/abraham), ![portrait](images/abraham.png).
       );
     });
 
+    test('omits block-scope HTML comments from canonical text', () {
+      expect(markdownToPlainText('<!-- authoring note only -->'), isEmpty);
+      expect(
+        markdownToPlainText('<!-- hidden --> Visible prose'),
+        'Visible prose',
+      );
+      expect(
+        markdownToPlainText('<!-- hidden\nacross lines --> Still visible'),
+        'Still visible',
+      );
+      expect(
+        markdownToPlainText('<!-- a --> visible <!-- b --> tail'),
+        'visible tail',
+      );
+    });
+
     test('distinguishes angle-bracket autolinks from explicit links', () {
       final document = BiblePediaMarkdown.parse('''
 <https://example.test> [https://example.test](https://example.test)
@@ -118,7 +191,25 @@ See [Abraham](entry://person/abraham), ![portrait](images/abraham.png).
         true,
         false,
       ]);
+      expect(
+        document.links.map((link) => link.sourceSpan!.textIn(document.source)),
+        [
+          '<https://example.test>',
+          '[https://example.test](https://example.test)',
+          '<entry://person/abraham>',
+          '[entry://person/abraham](entry://person/abraham)',
+        ],
+      );
       expect(document.plainText, 'https://example.test entry://person/abraham');
+    });
+
+    test('omits scheme-case variants of angle-bracket autolinks', () {
+      final document = BiblePediaMarkdown.parse(
+        '<HTTPS://example.test/path> visible',
+      );
+
+      expect(document.links.single.isAutolink, isTrue);
+      expect(document.plainText, 'visible');
     });
 
     test('does not preprocess reference definitions inside code fences', () {
@@ -265,6 +356,42 @@ a_b
         'https://example.test/person/abraham',
       ]) {
         expect(PediaEntryUri.tryParse(source), isNull, reason: source);
+      }
+    });
+  });
+
+  group('SafeLinkTarget', () {
+    test('classifies canonical entry and credential-free HTTPS targets', () {
+      final entry = SafeLinkTarget.classify('entry://person/abraham');
+      final remote = SafeLinkTarget.classify(
+        'https://example.test/source?q=promise#details',
+      );
+
+      expect(entry.target, isA<SafeEntryLinkTarget>());
+      expect(
+        (entry.target! as SafeEntryLinkTarget).entryUri.entryId,
+        'person/abraham',
+      );
+      expect(remote.target, isA<SafeHttpsLinkTarget>());
+      expect((remote.target! as SafeHttpsLinkTarget).uri.host, 'example.test');
+    });
+
+    test('returns stable rejection reasons for unsafe destinations', () {
+      final cases = <String, SafeLinkRejection>{
+        'entry://person/abraham?from=history':
+            SafeLinkRejection.invalidEntryUri,
+        'http://example.test': SafeLinkRejection.insecureHttp,
+        'https://user@example.test': SafeLinkRejection.credentialsNotAllowed,
+        'https:///missing-host': SafeLinkRejection.missingHost,
+        'mailto:editor@example.test': SafeLinkRejection.unsupportedScheme,
+        'https://example.test/a b': SafeLinkRejection.controlOrWhitespace,
+      };
+
+      for (final MapEntry(key: destination, value: rejection)
+          in cases.entries) {
+        final result = SafeLinkTarget.classify(destination);
+        expect(result.isSafe, isFalse, reason: destination);
+        expect(result.rejection, rejection, reason: destination);
       }
     });
   });

@@ -74,6 +74,7 @@ void main() {
           CategoryDescriptor(
             id: 'person',
             label: 'People',
+            singularLabel: 'Person',
             entryType: EntryType.person,
           ),
         ],
@@ -93,6 +94,7 @@ void main() {
 
       expect(restored, bundle);
       expect(restored.categoryById('person')?.label, 'People');
+      expect(restored.categoryById('person')?.singularLabel, 'Person');
       expect(
         restored.coverageStatus(BibleBookEnum.matthew, 1),
         CoverageStatus.covered,
@@ -106,7 +108,7 @@ void main() {
         chapter: 3,
       );
       expect(results.matches, hasLength(1));
-      expect(results.coverageStatus, CoverageStatus.covered);
+      expect(results.coverage, CoverageStatus.covered);
     });
 
     test('old schema-1 bundles receive conservative metadata defaults', () {

@@ -300,12 +300,20 @@ void main() {
         throwsArgumentError,
       );
       expect(
-        () => EncyclopediaQuery(offset: 1, cursor: encodeSearchCursor(2)),
+        () => EncyclopediaQuery(offset: 1, cursor: 'opaque'),
         throwsArgumentError,
       );
       expect(
         () => EncyclopediaQuery(cursor: 'not-a-cursor'),
-        throwsFormatException,
+        throwsA(
+          isA<InvalidSearchCursorException>()
+              .having(
+                (error) => error.code,
+                'code',
+                BiblePediaErrorCode.invalidSearchCursor,
+              )
+              .having((error) => error.isRetryable, 'isRetryable', isFalse),
+        ),
       );
       expect(
         () => EncyclopediaQuery(
@@ -315,6 +323,197 @@ void main() {
         throwsArgumentError,
       );
     });
+  });
+
+  group('bound pagination cursors', () {
+    final firstIdentity = DatasetIdentity(
+      datasetId: 'test-pedia',
+      languageCode: 'en',
+      contentVersion: 'one',
+    );
+    final entries = [
+      _entry(
+        id: 'person/paul',
+        title: 'Caf\u00e9 Paul',
+        tags: const ['apostle', 'teacher'],
+      ),
+      _entry(
+        id: 'person/peter',
+        title: 'Cafe\u0301 Peter',
+        tags: const ['apostle', 'teacher'],
+      ),
+      _entry(id: 'person/john', tags: const ['disciple']),
+    ];
+
+    test('continues only the same normalized query and dataset release', () {
+      final encyclopedia = BibleEncyclopedia(entries, identity: firstIdentity);
+      final query = EncyclopediaQuery(
+        text: '  CAFE\u0301  ',
+        filter: EntryFilter(
+          tags: const ['APOSTLE', 'Teacher'],
+          tagMatch: TagMatch.all,
+        ),
+        limit: 1,
+        sort: SearchSort.titleAscending,
+      );
+      final first = encyclopedia.searchResult(query);
+      final cursor = first.nextCursor!;
+
+      final continuation = EncyclopediaQuery(
+        text: 'Caf\u00e9',
+        filter: EntryFilter(
+          tags: const ['teacher', 'apostle'],
+          tagMatch: TagMatch.all,
+        ),
+        limit: 2,
+        cursor: cursor,
+        sort: SearchSort.titleAscending,
+      );
+      expect(encyclopedia.searchResult(continuation).offset, 1);
+
+      final otherRelease = BibleEncyclopedia(
+        entries,
+        identity: DatasetIdentity(
+          datasetId: 'test-pedia',
+          languageCode: 'en',
+          contentVersion: 'two',
+        ),
+      );
+      expect(
+        () => otherRelease.searchResult(continuation),
+        throwsA(isA<InvalidSearchCursorException>()),
+      );
+    });
+
+    test('rejects changed text, filters, references, and sorting', () {
+      final encyclopedia = BibleEncyclopedia(entries, identity: firstIdentity);
+      final query = EncyclopediaQuery(limit: 1);
+      final cursor = encyclopedia.searchResult(query).nextCursor!;
+
+      for (final changed in [
+        EncyclopediaQuery(text: 'Paul', cursor: cursor),
+        EncyclopediaQuery(
+          filter: EntryFilter(tags: const ['apostle']),
+          cursor: cursor,
+        ),
+        EncyclopediaQuery(
+          bibleReference: Passage.parse('John 3'),
+          cursor: cursor,
+        ),
+        EncyclopediaQuery(cursor: cursor, sort: SearchSort.titleAscending),
+      ]) {
+        expect(
+          () => encyclopedia.searchResult(changed),
+          throwsA(isA<InvalidSearchCursorException>()),
+          reason: changed.toString(),
+        );
+      }
+    });
+
+    test('rejects modified cursor bytes before executing search', () {
+      final encyclopedia = BibleEncyclopedia(entries, identity: firstIdentity);
+      final cursor = encyclopedia
+          .searchResult(EncyclopediaQuery(limit: 1))
+          .nextCursor!;
+      final tampered = '${cursor.substring(0, cursor.length - 1)}A';
+
+      expect(
+        () => EncyclopediaQuery(cursor: tampered),
+        throwsA(isA<InvalidSearchCursorException>()),
+      );
+    });
+
+    test('rejects oversized untrusted cursor input before decoding', () {
+      expect(
+        () => EncyclopediaQuery(
+          cursor:
+              'bible-pedia:v2:'
+              '${List.filled(16 * 1024, 'A').join()}.digest',
+        ),
+        throwsA(isA<InvalidSearchCursorException>()),
+      );
+    });
+  });
+
+  group('query copying', () {
+    test('copies and explicitly clears nullable query fields', () {
+      final original = EncyclopediaQuery(
+        text: 'Paul',
+        filter: EntryFilter(tags: const ['apostle']),
+        bibleReference: Passage.parse('Acts 9'),
+        limit: 25,
+        offset: 10,
+      );
+
+      final changed = original.copyWith(
+        text: 'Peter',
+        filter: original.filter.copyWith(tags: const []),
+        clearBibleReference: true,
+        clearLimit: true,
+        sort: SearchSort.titleAscending,
+      );
+
+      expect(changed.text, 'Peter');
+      expect(changed.filter.tags, isEmpty);
+      expect(changed.bibleReference, isNull);
+      expect(changed.limit, isNull);
+      expect(changed.offset, 10);
+      expect(changed.sort, SearchSort.titleAscending);
+      expect(
+        () => original.copyWith(
+          bibleReference: Passage.parse('John 3'),
+          clearBibleReference: true,
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('new cursor and offset automatically replace each other', () {
+      final encyclopedia = BibleEncyclopedia(
+        [_entry(id: 'one'), _entry(id: 'two')],
+        identity: DatasetIdentity(
+          datasetId: 'copy-test',
+          languageCode: 'en',
+          contentVersion: 'one',
+        ),
+      );
+      final query = EncyclopediaQuery(limit: 1);
+      final cursor = encyclopedia.searchResult(query).nextCursor!;
+
+      final continuation = query.copyWith(cursor: cursor);
+      expect(continuation.offset, 0);
+      expect(continuation.cursor, cursor);
+      expect(encyclopedia.searchResult(continuation).offset, 1);
+
+      final restarted = continuation.copyWith(offset: 0);
+      expect(restarted.cursor, isNull);
+      expect(restarted.offset, 0);
+    });
+
+    test(
+      'EntryFilter copyWith preserves, replaces, and clears constraints',
+      () {
+        final original = EntryFilter(
+          types: const [EntryType.person],
+          categories: const ['people'],
+          tags: const ['Teacher'],
+        );
+        final changed = original.copyWith(
+          categoryIds: const [],
+          tags: const ['Apostle'],
+          tagMatch: TagMatch.all,
+        );
+
+        expect(changed.types, original.types);
+        expect(changed.categories, isEmpty);
+        expect(changed.tags, {'apostle'});
+        expect(changed.tagMatch, TagMatch.all);
+        expect(
+          () => original.copyWith(categories: const [], categoryIds: const []),
+          throwsArgumentError,
+        );
+      },
+    );
   });
 }
 

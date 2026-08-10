@@ -19,6 +19,11 @@ void main() {
           isA<UnsupportedEncyclopediaSchemaException>()
               .having((error) => error.artifact, 'artifact', 'bundle')
               .having((error) => error.actualVersion, 'actualVersion', 99)
+              .having(
+                (error) => error.code,
+                'code',
+                BiblePediaErrorCode.unsupportedSchema,
+              )
               .having((error) => error.isRetryable, 'isRetryable', isFalse),
         ),
       );
@@ -27,6 +32,11 @@ void main() {
         throwsA(
           isA<InvalidEncyclopediaContentException>()
               .having((error) => error.artifact, 'artifact', 'bundle')
+              .having(
+                (error) => error.code,
+                'code',
+                BiblePediaErrorCode.invalidContent,
+              )
               .having((error) => error.isRetryable, 'isRetryable', isFalse),
         ),
       );
@@ -47,6 +57,24 @@ void main() {
     setUp(() async {
       root = await Directory.systemTemp.createTemp('pedia-errors-');
       addTearDown(() => root.delete(recursive: true));
+    });
+
+    test('maps OS failures to stable retry policies', () {
+      final permission = EncyclopediaRepositoryException.fromOsError(
+        message: 'denied',
+        operation: 'read',
+        osErrorCode: Platform.isWindows ? 5 : 13,
+      );
+      final transient = EncyclopediaRepositoryException.fromOsError(
+        message: 'temporary I/O failure',
+        operation: 'read',
+        osErrorCode: null,
+      );
+
+      expect(permission.code, BiblePediaErrorCode.repositoryPermissionDenied);
+      expect(permission.isRetryable, isFalse);
+      expect(transient.code, BiblePediaErrorCode.repositoryIo);
+      expect(transient.isRetryable, isTrue);
     });
 
     test('distinguishes unsupported schemas from corrupt content', () async {
@@ -75,7 +103,7 @@ void main() {
       );
     });
 
-    test('reports missing files as retryable repository failures', () async {
+    test('reports missing files with a stable non-retryable code', () async {
       final missingRoot = p.join(root.path, 'missing');
 
       await expectLater(
@@ -84,7 +112,12 @@ void main() {
           isA<EncyclopediaRepositoryException>()
               .having((error) => error.operation, 'operation', 'resolve')
               .having((error) => error.path, 'path', missingRoot)
-              .having((error) => error.isRetryable, 'isRetryable', isTrue),
+              .having(
+                (error) => error.code,
+                'code',
+                BiblePediaErrorCode.repositoryNotFound,
+              )
+              .having((error) => error.isRetryable, 'isRetryable', isFalse),
         ),
       );
     });

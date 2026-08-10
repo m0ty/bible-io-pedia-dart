@@ -186,6 +186,7 @@ Future<void> main() async {
   final BiblePediaArtifact artifact =
       await JsonEncyclopediaRepository('data').load();
   final BiblePediaDataset dataset = artifact.dataset;
+  print(dataset.identity); // bible-pedia/en@1.0.0
   final abraham = dataset.entryById('person/abraham')!;
 
   print(abraham.descriptionMarkdown);
@@ -221,7 +222,7 @@ Future<void> main() async {
     chapter: 3,
     filter: EntryFilter(tags: const {'gospel'}),
   );
-  print(john3.coverageStatus);
+  print(john3.coverage);
   for (final match in john3.matches) {
     print(match.entry.title);
     print(match.matchingCitations.map((citation) => citation.sourceText));
@@ -238,9 +239,9 @@ Future<void> main() async {
     verse: 16,
   );
   print('${passageResults.matches.length} passage matches');
-  print(passageResults.coverageSummary);
+  print(passageResults.coverage);
   print('${verseResults.matches.length} verse matches');
-  print(verseResults.coverageSummary);
+  print(verseResults.coverage);
 
   final deepLink = PediaEntryUri.parse('entry://person/abraham');
   print(deepLink.resolve(dataset).kind); // EntryResolutionKind.canonical
@@ -289,10 +290,21 @@ type.
 Search text is Unicode-normalized and every whitespace-delimited token must
 match (tokens may occur in different indexed fields). Facets cover the full
 filtered result set before pagination. Pass `results.nextCursor` back as the
-next query's `cursor` with the same text, Bible reference, filter, and sort; do
-not combine a cursor with a nonzero offset. Highlight ranges are half-open
-UTF-16 offsets into the returned snippet, ready for Dart `substring` or Flutter
-`TextSpan` splitting.
+next query's `cursor` with the same text, Bible reference, filter, and sort.
+Cursors are integrity-checked and bound to `dataset.identity` plus the
+normalized query, filters, and ordering, so stale or modified cursors throw a
+non-retryable `InvalidSearchCursorException`. Use `query.copyWith(cursor: ...)`
+for continuation; supplying an explicit offset clears an inherited cursor.
+`EntryFilter.copyWith` retains omitted constraints and clears a constraint when
+given an empty iterable. Highlight ranges are half-open UTF-16 offsets into the
+returned snippet, ready for Dart `substring` or Flutter `TextSpan` splitting.
+
+Chapter, passage, and verse APIs all return result wrappers whose canonical
+editorial-status property is `coverage`. Their `matches` use the same
+`EntryReferenceMatch` type, so a consumer can render the responsible citations
+without separate chapter/passage branches. Category descriptors use `label`
+for plural browse headings and `singularLabel` for one entry's detail label
+(falling back to `label` when older JSON omits it).
 
 Or decode one page without using `dart:io`:
 
@@ -317,25 +329,41 @@ final john3 = dataset.entriesForChapter(
   book: BibleBookEnum.john,
   chapter: 3,
 );
-print(john3.coverageStatus); // CoverageStatus.covered
+print(john3.coverage); // CoverageStatus.covered
 final genesis1 = dataset.entriesForChapter(
   book: BibleBookEnum.genesis,
   chapter: 1,
 );
-print(genesis1.coverageStatus); // CoverageStatus.notCovered
+print(genesis1.coverage); // CoverageStatus.notCovered
 ```
 
 For a standalone, trusted bundle, `assetOrNetworkLoader` may return decoded
-text. A packaged or downloaded artifact should instead load the bundle as raw
-bytes, verify those bytes against `BiblePediaManifest`, and then call
-`BiblePediaBundleCodec.decodeUtf8`. The codec owns consolidated JSON encoding
-and decoding. Bundle
+text. A packaged or downloaded artifact should instead load both files as raw
+bytes and use the single artifact entry point:
+
+```dart
+final artifact = const BiblePediaArtifactCodec().decode(
+  manifestBytes: manifestBytes,
+  bundleBytes: bundleBytes,
+  resourceRoot: BiblePediaResourceRoot.parse(resourceRoot),
+);
+```
+
+This applies strict UTF-8 and manifest-schema validation, verifies the bundle
+length and SHA-256 digest, decodes its dataset, and checks manifest/dataset
+metadata in one operation. `decodeAsync` additionally accepts a
+`BiblePediaArtifactDecodeDelegate` so Flutter `compute` or a VM isolate can
+move decode and eager index construction off the UI isolate without a
+`dart:isolate` dependency in the core package. `BiblePediaBundleCodec` owns
+lower-level consolidated JSON encoding and decoding. Bundle
 convenience serializers remain as deprecated migration shims. Repository and
 runtime loaders expose `EncyclopediaLoadException` subtypes so
 callers can distinguish unsupported schemas, invalid content, and retryable
-repository I/O failures. A legacy manifest-only repository has no authored
-release metadata, so its dataset reports language `und` and content version
-`legacy-unspecified` instead of impersonating a real release.
+repository I/O failures. Consumer-facing failures expose a stable
+`BiblePediaErrorCode`; UI and telemetry should branch on that value rather
+than parsing diagnostic messages. A legacy manifest-only repository has no
+authored release metadata, so its dataset reports language `und` and content
+version `legacy-unspecified` instead of impersonating a real release.
 
 `BiblePediaResourceRoot` is a logical URI root rather than a Flutter or file
 system type. A Flutter asset loader can map an `asset:/...` URI to its
@@ -343,12 +371,24 @@ system type. A Flutter asset loader can map an `asset:/...` URI to its
 local resource is normalized, confined to that root, and declared by
 `BiblePediaManifest` before it can be resolved.
 
-Platform loaders should read payloads as bytes and enforce the manifest before
-decoding them. `manifest.verifyPayload('encyclopedia.bundle.json', bytes)`
-requires a matching declaration, byte length, and SHA-256 digest; it provides
-the same integrity boundary for Flutter assets and downloaded data without
-depending on `dart:io`. Unknown manifest schema versions are rejected rather
-than interpreted using the current contract.
+Platform transports implement `BiblePediaResourceByteLoader`; the artifact's
+`loadVerifiedBytes`/`loadVerifiedImageBytes` methods then apply the shared
+boundary before bytes reach an image decoder. Local resources require manifest
+length and SHA-256 integrity, HTTPS resources reject embedded credentials,
+data URIs are decoded with pre/post size limits, and callers can select a MIME
+allow-list and maximum payload size through `BiblePediaResourcePolicy`.
+`BiblePediaMemoryVerifiedByteCache` is an optional LRU cache that stores only
+successfully verified copies. The cache and transport stay replaceable so the
+same model works with Flutter assets, downloaded files, HTTPS, or a custom
+store without depending on `dart:io`.
+
+Dataset construction eagerly compiles Markdown and the search index. Passage
+lookups use a book-keyed citation index, while relationships use direct
+adjacency maps; `test/scalability_test.dart` exercises decode, both indexes,
+and search with 10,000 synthetic entries. Search still evaluates and orders
+the complete filtered match set so facets remain exact. For substantially
+larger downloadable datasets, use the `decodeAsync` isolate delegate and
+measure that workload before introducing a different paging/index strategy.
 
 ## Markdown and media contract
 
@@ -368,7 +408,7 @@ platform-neutral document tree so applications render the same syntax used by
 search, snippets, and accessibility text:
 
 ```dart
-final document = BiblePediaMarkdown.parse(entry.descriptionMarkdown);
+final document = entry.document; // compiled once when the entry is loaded
 final plainText = document.plainText;
 
 for (final block in document.blocks) {
@@ -378,22 +418,29 @@ for (final block in document.blocks) {
 
 for (final link in document.links) {
   print(link.destination);
-  print(link.entryUri); // non-null only for a safe canonical entry:// URI
-}
-
-final target = PediaEntryUri.tryParse(clickedDestination);
-if (target != null) {
-  final resolution = target.resolve(dataset);
-  // A safe canonical link resolves directly or reports a missing entry.
+  print(link.sourceSpan?.startLine); // exact authoring diagnostics when known
+  switch (link.safeTarget) {
+    case SafeEntryLinkTarget target:
+      print(target.entryUri.resolve(dataset));
+    case SafeHttpsLinkTarget target:
+      print(target.uri); // platform code chooses how to launch it
+    case null:
+      print(link.safeTargetResult.rejection); // stable rejection reason
+  }
 }
 ```
 
 Formatting punctuation, link/image destinations, reference definitions, and
 HTML tags are excluded from canonical plain text. Backslash-escaped punctuation
 and punctuation inside inline or fenced code remain literal visible text.
+`SafeLinkTarget.classify` is the shared navigation boundary: it accepts exact
+canonical `entry://` links and credential-free HTTPS links, and returns a
+typed rejection for insecure, malformed, or unsupported destinations.
 `PediaEntryUri` rejects encoded separators, queries, fragments, traversal, and
 non-canonical IDs; history values that may be legacy IDs should instead use
-`dataset.resolveEntry(storedId)`.
+`dataset.resolveEntry(storedId)`. Link and image source spans are half-open
+UTF-16 ranges with one-based line/column locations, so lint and authoring tools
+can report or rewrite the original source without reparsing it.
 
 Image sources use the same validation in the importer and runtime model. A UI
 can dispatch without inspecting string prefixes:
@@ -413,7 +460,9 @@ switch (image.imageSource) {
 aspect ratio, and SHA-256 metadata. Applications remain responsible for their
 own network policy, rendering sanitization, cache, and attribution display.
 `MarkdownImage.imageSource` applies the same typed-source validation to images
-extracted from description documents.
+extracted from description documents. Content lint checks parsed links and
+images (rather than regex approximations), and local Markdown images must also
+be declared by the entry and loaded artifact manifest.
 
 ## JSON contract
 
@@ -544,8 +593,8 @@ license is AGPL-3.0, which should be considered before distributing an
 application that depends on it.
 
 The checked-in bundle explicitly declares Matthew, Mark, Luke, and John as
-covered. Consumers should use `ChapterEntryResults.coverageStatus` and
-`PassageEntryResults.coverageSummary`; citation presence is never used to infer
+covered. Consumers should use the consistent `coverage` property on chapter,
+passage, and verse result wrappers; citation presence is never used to infer
 coverage.
 
 ## License

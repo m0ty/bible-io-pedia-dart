@@ -5,6 +5,7 @@ import 'bible_pedia_artifact.dart';
 import 'bundle_metadata.dart';
 import 'category_descriptor.dart';
 import 'chapter_entry_results.dart';
+import 'dataset_identity.dart';
 import 'editorial_coverage.dart';
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
@@ -26,6 +27,7 @@ import 'search_result.dart';
 /// entry collection.
 abstract interface class BiblePediaDataset {
   int get schemaVersion;
+  DatasetIdentity get identity;
   String get datasetId;
   String get languageCode;
   String get contentVersion;

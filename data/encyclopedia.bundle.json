@@ -32,26 +32,31 @@
     {
       "id": "person",
       "label": "People",
+      "singularLabel": "Person",
       "entryType": "person"
     },
     {
       "id": "location",
       "label": "Locations",
+      "singularLabel": "Location",
       "entryType": "location"
     },
     {
       "id": "event",
       "label": "Events",
+      "singularLabel": "Event",
       "entryType": "event"
     },
     {
       "id": "concept",
       "label": "Concepts",
+      "singularLabel": "Concept",
       "entryType": "concept"
     },
     {
       "id": "other",
       "label": "Other",
+      "singularLabel": "Other",
       "entryType": "other"
     }
   ],

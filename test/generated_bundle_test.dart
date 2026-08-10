@@ -30,6 +30,8 @@ void main() {
 
     expect(bundle.languageCode, 'en');
     expect(bundle.contentVersion, '1.0.0');
+    expect(bundle.categoryById('person')?.label, 'People');
+    expect(bundle.categoryById('person')?.singularLabel, 'Person');
     expect(
       bundle.provenance.generatorRevision,
       'a29da7b7a7e834ed9a293805dbc21d6a1a87fd96',

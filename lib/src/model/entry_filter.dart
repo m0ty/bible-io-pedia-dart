@@ -43,6 +43,29 @@ final class EntryFilter {
 
   bool get isEmpty => types.isEmpty && categories.isEmpty && tags.isEmpty;
 
+  /// Returns a filter with selected constraints replaced.
+  ///
+  /// Omitted values retain the current constraint. Passing an empty iterable
+  /// explicitly clears that constraint. [categories] and [categoryIds] are
+  /// aliases and therefore cannot both be supplied.
+  EntryFilter copyWith({
+    Iterable<EntryType>? types,
+    Iterable<String>? categories,
+    Iterable<String>? categoryIds,
+    Iterable<String>? tags,
+    TagMatch? tagMatch,
+  }) {
+    if (categories != null && categoryIds != null) {
+      throw ArgumentError('categories and categoryIds cannot both be provided');
+    }
+    return EntryFilter(
+      types: types ?? this.types,
+      categories: categories ?? categoryIds ?? this.categories,
+      tags: tags ?? this.tags,
+      tagMatch: tagMatch ?? this.tagMatch,
+    );
+  }
+
   /// Whether [entry] satisfies every configured facet constraint.
   bool matches(EncyclopediaEntry entry) {
     if (types.isNotEmpty && !types.contains(entry.type)) return false;

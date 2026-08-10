@@ -346,18 +346,36 @@ final class BiblePediaArtifact {
         'artifact manifest metadata must match the loaded dataset',
       );
     }
+    final validatedLocalFiles = <String, BiblePediaManifestFile>{};
+    BiblePediaManifestFile requireLocalFile(
+      LocalImageSource source, {
+      required String entryId,
+      required String origin,
+    }) {
+      final cached = validatedLocalFiles[source.portablePath];
+      if (cached != null) return cached;
+      final file = manifest.fileByPath(source.portablePath);
+      if (file == null) {
+        throw ArgumentError.value(
+          source.portablePath,
+          'manifest',
+          'does not declare a local image used by $origin in entry '
+              '"$entryId"',
+        );
+      }
+      validatedLocalFiles[source.portablePath] = file;
+      return file;
+    }
+
     for (final entry in dataset.entries) {
       for (final image in entry.images) {
         final source = image.imageSource;
         if (source is! LocalImageSource) continue;
-        final file = manifest.fileByPath(source.portablePath);
-        if (file == null) {
-          throw ArgumentError.value(
-            source.portablePath,
-            'manifest',
-            'does not declare a local image used by entry "${entry.id}"',
-          );
-        }
+        final file = requireLocalFile(
+          source,
+          entryId: entry.id,
+          origin: 'structured image metadata',
+        );
         if (image.sha256 != null &&
             file.sha256 != null &&
             image.sha256 != file.sha256) {
@@ -367,6 +385,23 @@ final class BiblePediaArtifact {
             'declares SHA-256 "${file.sha256}" but entry "${entry.id}" '
                 'declares "${image.sha256}"',
           );
+        }
+      }
+      for (final markdownImage in entry.document.images) {
+        final source = markdownImage.imageSource;
+        if (source == null) {
+          final location = markdownImage.sourceSpan == null
+              ? ''
+              : ' at offset ${markdownImage.sourceSpan!.startOffset}';
+          throw ArgumentError.value(
+            markdownImage.source,
+            'manifest',
+            'is not a safe Markdown image source$location in entry '
+                '"${entry.id}"',
+          );
+        }
+        if (source is LocalImageSource) {
+          requireLocalFile(source, entryId: entry.id, origin: 'Markdown');
         }
       }
     }

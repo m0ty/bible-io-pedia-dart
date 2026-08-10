@@ -16,6 +16,7 @@ import '../model/encyclopedia_entry.dart';
 import '../model/encyclopedia_image.dart';
 import '../model/entry_link.dart';
 import '../model/entry_type.dart';
+import '../model/markdown.dart';
 import '../model/pedia_entry_id.dart';
 import '../model/relationship_kind_descriptor.dart';
 
@@ -953,10 +954,7 @@ _ParsedNote _parseNote(
     images.add(_ImageLink(source: imageSource, altText: alt));
   }
 
-  for (final match in _markdownImageSyntax(
-    contentForLinksAndImages,
-    markdownLiterals,
-  )) {
+  for (final match in _parsedMarkdownImages(contentForLinksAndImages)) {
     final imageSource = _markdownDestination(match.destination);
     if (_isImagePath(imageSource) || _isRemoteImageUri(imageSource)) {
       images.add(
@@ -1873,8 +1871,7 @@ String _rewriteMarkdown(
   List<EntryLink> links,
   Map<String, EncyclopediaImage> imagesByOriginalSource,
 ) {
-  var markdownLiterals = _MarkdownLiteralMap(markdown);
-  var rewritten = _replaceMarkdownImages(markdown, markdownLiterals, (match) {
+  var rewritten = _replaceMarkdownImages(markdown, (match) {
     final alt = match.altText.trim();
     final source = _markdownDestination(match.destination);
     final image = imagesByOriginalSource[_imageSourceKey(source)];
@@ -1882,7 +1879,7 @@ String _rewriteMarkdown(
         ? (alt.isEmpty ? p.basenameWithoutExtension(source) : alt)
         : '![$alt](${_markdownImagePath(image.source)})';
   });
-  markdownLiterals = _MarkdownLiteralMap(rewritten);
+  final markdownLiterals = _MarkdownLiteralMap(rewritten);
   rewritten = rewritten.replaceAllMapped(RegExp(r'!\[\[([^\]]+)\]\]'), (match) {
     if (markdownLiterals.contains(match.start)) return match.group(0)!;
     final parts = match.group(1)!.split('|');
@@ -1927,12 +1924,11 @@ String _rewriteWikiLinks(String markdown, List<EntryLink> links) {
 
 String _replaceMarkdownImages(
   String markdown,
-  _MarkdownLiteralMap literals,
   String Function(_MarkdownImageSyntax match) replacement,
 ) {
   final output = StringBuffer();
   var cursor = 0;
-  for (final match in _markdownImageSyntax(markdown, literals)) {
+  for (final match in _parsedMarkdownImages(markdown)) {
     output
       ..write(markdown.substring(cursor, match.start))
       ..write(replacement(match));
@@ -1943,85 +1939,18 @@ String _replaceMarkdownImages(
   return output.toString();
 }
 
-Iterable<_MarkdownImageSyntax> _markdownImageSyntax(
-  String markdown,
-  _MarkdownLiteralMap literals,
-) sync* {
-  var searchStart = 0;
-  while (searchStart < markdown.length) {
-    final start = markdown.indexOf('![', searchStart);
-    if (start < 0) break;
-    searchStart = start + 2;
-    if (literals.contains(start)) continue;
-
-    final labelEnd = _markdownClosingBracket(markdown, start + 2, literals);
-    if (labelEnd < 0 ||
-        labelEnd + 1 >= markdown.length ||
-        markdown.codeUnitAt(labelEnd + 1) != 0x28 ||
-        literals.contains(labelEnd + 1)) {
-      continue;
-    }
-    final destinationStart = labelEnd + 2;
-    final destinationEnd = _markdownClosingParenthesis(
-      markdown,
-      destinationStart,
-      literals,
-    );
-    if (destinationEnd < 0) continue;
-
-    final end = destinationEnd + 1;
+Iterable<_MarkdownImageSyntax> _parsedMarkdownImages(String markdown) sync* {
+  final document = BiblePediaMarkdown.parse(markdown);
+  for (final image in document.images) {
+    final span = image.sourceSpan;
+    if (span == null) continue;
     yield _MarkdownImageSyntax(
-      start: start,
-      end: end,
-      altText: markdown.substring(start + 2, labelEnd),
-      destination: markdown.substring(destinationStart, destinationEnd),
+      start: span.startOffset,
+      end: span.endOffset,
+      altText: image.altText,
+      destination: image.source,
     );
-    searchStart = end;
   }
-}
-
-int _markdownClosingBracket(
-  String markdown,
-  int start,
-  _MarkdownLiteralMap literals,
-) {
-  var depth = 1;
-  for (var cursor = start; cursor < markdown.length; cursor++) {
-    if (literals.contains(cursor)) continue;
-    final code = markdown.codeUnitAt(cursor);
-    if (code == 0x5b) {
-      depth++;
-    } else if (code == 0x5d && --depth == 0) {
-      return cursor;
-    }
-  }
-  return -1;
-}
-
-int _markdownClosingParenthesis(
-  String markdown,
-  int start,
-  _MarkdownLiteralMap literals,
-) {
-  var depth = 1;
-  var insideAngleDestination =
-      start < markdown.length &&
-      markdown.codeUnitAt(start) == 0x3c &&
-      !literals.contains(start);
-  for (var cursor = start; cursor < markdown.length; cursor++) {
-    if (literals.contains(cursor)) continue;
-    final code = markdown.codeUnitAt(cursor);
-    if (insideAngleDestination) {
-      if (code == 0x3e) insideAngleDestination = false;
-      continue;
-    }
-    if (code == 0x28) {
-      depth++;
-    } else if (code == 0x29 && --depth == 0) {
-      return cursor;
-    }
-  }
-  return -1;
 }
 
 final class _MarkdownImageSyntax {

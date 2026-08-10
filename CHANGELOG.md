@@ -31,6 +31,23 @@
   plain text and search.
 - Fix local image discovery for percent-encoded extensions and trailing
   whitespace, including query and fragment suffixes in authored links.
+- Bind integrity-checked search cursors to dataset identity, normalized query
+  constraints, and ordering; add query/filter `copyWith` APIs and an immutable
+  `DatasetIdentity` release value.
+- Add a single strict `BiblePediaArtifactCodec` loading boundary with an
+  isolate-delegate hook, plus platform-neutral verified resource loading,
+  MIME/HTTPS/size policies, manifest hashing, and optional verified-byte
+  caching.
+- Compile each entry's Markdown document once for search, lint, media
+  discovery, authoring rewrites, and UI rendering; add exact link/image source
+  spans and a shared typed safe-link policy for canonical entry and HTTPS
+  destinations.
+- Unify chapter/passage matches as `EntryReferenceMatch`, standardize result
+  wrappers on `coverage`, add singular localized category labels, and expose
+  stable `BiblePediaErrorCode` values on consumer-facing failures.
+- Replace repeated passage and relationship scans with book-keyed citation and
+  direct adjacency indexes, and add a synthetic 10,000-entry decode/query
+  performance regression.
 
 ## 0.1.0
 

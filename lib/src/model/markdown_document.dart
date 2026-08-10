@@ -1,5 +1,6 @@
 import 'entry_uri.dart';
 import 'image_source.dart';
+import 'safe_link_target.dart';
 
 /// A platform-neutral, parsed representation of Bible Pedia Markdown.
 ///
@@ -22,21 +23,64 @@ final class BiblePediaDocument {
   final List<MarkdownBlock> blocks;
 
   /// Every link in the document, including links nested in formatted text.
-  List<MarkdownLink> get links =>
-      List.unmodifiable(blocks.expand(_linksInBlock));
+  late final List<MarkdownLink> links = List.unmodifiable(
+    blocks.expand(_linksInBlock),
+  );
 
   /// Every Markdown image in the document, in source order.
-  List<MarkdownImage> get images =>
-      List.unmodifiable(blocks.expand(_imagesInBlock));
+  late final List<MarkdownImage> images = List.unmodifiable(
+    blocks.expand(_imagesInBlock),
+  );
+}
+
+/// An exact half-open UTF-16 range in [BiblePediaDocument.source].
+///
+/// Line and column values are one-based. A span is optional on syntax nodes
+/// because the underlying CommonMark parser does not expose locations for
+/// every construct; links and images always receive one when their authored
+/// lexeme can be mapped without ambiguity.
+final class MarkdownSourceSpan {
+  const MarkdownSourceSpan({
+    required this.startOffset,
+    required this.endOffset,
+    required this.startLine,
+    required this.startColumn,
+    required this.endLine,
+    required this.endColumn,
+  });
+
+  final int startOffset;
+  final int endOffset;
+  final int startLine;
+  final int startColumn;
+  final int endLine;
+  final int endColumn;
+
+  /// Concise aliases matching common source-span terminology.
+  int get start => startOffset;
+  int get end => endOffset;
+
+  int get length => endOffset - startOffset;
+
+  String textIn(String source) {
+    if (startOffset < 0 ||
+        endOffset < startOffset ||
+        endOffset > source.length) {
+      throw RangeError.range(endOffset, startOffset, source.length, 'span');
+    }
+    return source.substring(startOffset, endOffset);
+  }
 }
 
 /// Base type for supported block-level Markdown constructs.
 sealed class MarkdownBlock {
-  const MarkdownBlock();
+  const MarkdownBlock({this.sourceSpan});
+
+  final MarkdownSourceSpan? sourceSpan;
 }
 
 final class MarkdownParagraph extends MarkdownBlock {
-  MarkdownParagraph(Iterable<MarkdownInline> children)
+  MarkdownParagraph(Iterable<MarkdownInline> children, {super.sourceSpan})
     : children = List.unmodifiable(children);
 
   final List<MarkdownInline> children;
@@ -46,6 +90,7 @@ final class MarkdownHeading extends MarkdownBlock {
   MarkdownHeading({
     required this.level,
     required Iterable<MarkdownInline> children,
+    super.sourceSpan,
   }) : assert(level >= 1 && level <= 6),
        children = List.unmodifiable(children);
 
@@ -54,7 +99,7 @@ final class MarkdownHeading extends MarkdownBlock {
 }
 
 final class MarkdownBlockQuote extends MarkdownBlock {
-  MarkdownBlockQuote(Iterable<MarkdownBlock> blocks)
+  MarkdownBlockQuote(Iterable<MarkdownBlock> blocks, {super.sourceSpan})
     : blocks = List.unmodifiable(blocks);
 
   final List<MarkdownBlock> blocks;
@@ -65,6 +110,7 @@ final class MarkdownList extends MarkdownBlock {
     required this.ordered,
     required Iterable<MarkdownListItem> items,
     this.start = 1,
+    super.sourceSpan,
   }) : assert(start >= 0),
        items = List.unmodifiable(items);
 
@@ -74,57 +120,64 @@ final class MarkdownList extends MarkdownBlock {
 }
 
 final class MarkdownListItem {
-  MarkdownListItem(Iterable<MarkdownBlock> blocks)
+  MarkdownListItem(Iterable<MarkdownBlock> blocks, {this.sourceSpan})
     : blocks = List.unmodifiable(blocks);
 
   final List<MarkdownBlock> blocks;
+  final MarkdownSourceSpan? sourceSpan;
 }
 
 final class MarkdownCodeBlock extends MarkdownBlock {
-  const MarkdownCodeBlock({required this.code, this.language});
+  const MarkdownCodeBlock({
+    required this.code,
+    this.language,
+    super.sourceSpan,
+  });
 
   final String code;
   final String? language;
 }
 
 final class MarkdownThematicBreak extends MarkdownBlock {
-  const MarkdownThematicBreak();
+  const MarkdownThematicBreak({super.sourceSpan});
 }
 
 /// Base type for supported inline Markdown constructs.
 sealed class MarkdownInline {
-  const MarkdownInline();
+  const MarkdownInline({this.sourceSpan});
+
+  final MarkdownSourceSpan? sourceSpan;
 }
 
 final class MarkdownText extends MarkdownInline {
-  const MarkdownText(this.text);
+  const MarkdownText(this.text, {super.sourceSpan});
 
   final String text;
 }
 
 final class MarkdownEmphasis extends MarkdownInline {
-  MarkdownEmphasis(Iterable<MarkdownInline> children)
+  MarkdownEmphasis(Iterable<MarkdownInline> children, {super.sourceSpan})
     : children = List.unmodifiable(children);
 
   final List<MarkdownInline> children;
 }
 
 final class MarkdownStrong extends MarkdownInline {
-  MarkdownStrong(Iterable<MarkdownInline> children)
+  MarkdownStrong(Iterable<MarkdownInline> children, {super.sourceSpan})
     : children = List.unmodifiable(children);
 
   final List<MarkdownInline> children;
 }
 
 final class MarkdownStrikethrough extends MarkdownInline {
-  MarkdownStrikethrough(Iterable<MarkdownInline> children)
+  MarkdownStrikethrough(Iterable<MarkdownInline> children, {super.sourceSpan})
     : children = List.unmodifiable(children);
 
   final List<MarkdownInline> children;
 }
 
 final class MarkdownCode extends MarkdownInline {
-  const MarkdownCode(this.code);
+  const MarkdownCode(this.code, {super.sourceSpan});
 
   final String code;
 }
@@ -135,7 +188,9 @@ final class MarkdownLink extends MarkdownInline {
     required Iterable<MarkdownInline> children,
     this.title,
     this.isAutolink = false,
-  }) : children = List.unmodifiable(children);
+    super.sourceSpan,
+  }) : children = List.unmodifiable(children),
+       safeTargetResult = SafeLinkTarget.classify(destination);
 
   final String destination;
   final String? title;
@@ -146,6 +201,11 @@ final class MarkdownLink extends MarkdownInline {
   /// This is syntactic information: an explicit link whose visible label
   /// happens to equal its destination is not an autolink.
   final bool isAutolink;
+
+  /// The package-wide safety classification for this destination.
+  final SafeLinkTargetResult safeTargetResult;
+
+  SafeLinkTarget? get safeTarget => safeTargetResult.target;
 
   /// A validated semantic entry link, or `null` for any other destination.
   PediaEntryUri? get entryUri => PediaEntryUri.tryParse(destination);
@@ -159,6 +219,7 @@ final class MarkdownImage extends MarkdownInline {
     required this.source,
     required this.altText,
     this.title,
+    super.sourceSpan,
   });
 
   final String source;
@@ -171,7 +232,7 @@ final class MarkdownImage extends MarkdownInline {
 }
 
 final class MarkdownLineBreak extends MarkdownInline {
-  const MarkdownLineBreak({required this.hard});
+  const MarkdownLineBreak({required this.hard, super.sourceSpan});
 
   final bool hard;
 }

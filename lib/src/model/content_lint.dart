@@ -1,6 +1,9 @@
 import 'encyclopedia_bundle.dart';
 import 'editorial_coverage.dart';
+import 'image_source.dart';
+import 'markdown_document.dart';
 import 'model_support.dart';
+import 'safe_link_target.dart';
 
 /// Stable machine-readable classifications emitted by [ContentLinter].
 enum ContentLintCode {
@@ -8,6 +11,9 @@ enum ContentLintCode {
   todoMarker,
   unresolvedEntryLink,
   invalidEntryLink,
+  unsafeMarkdownLink,
+  invalidMarkdownImage,
+  undeclaredMarkdownImage,
   knownSpellingMistake,
   insufficientEntries,
   insufficientDescriptions,
@@ -17,16 +23,25 @@ enum ContentLintCode {
 
 /// One actionable content-quality failure.
 final class ContentLintIssue {
-  ContentLintIssue({required this.code, required String message, this.entryId})
-    : message = requireNonBlankArgument(message, 'message');
+  ContentLintIssue({
+    required this.code,
+    required String message,
+    this.entryId,
+    this.sourceSpan,
+  }) : message = requireNonBlankArgument(message, 'message');
 
   final ContentLintCode code;
   final String message;
   final String? entryId;
+  final MarkdownSourceSpan? sourceSpan;
 
   @override
-  String toString() =>
-      [code.name, if (entryId != null) entryId, message].join(': ');
+  String toString() => [
+    code.name,
+    if (entryId != null) entryId,
+    if (sourceSpan case final span?) '${span.startLine}:${span.startColumn}',
+    message,
+  ].join(': ');
 }
 
 /// Explicit release thresholds for content completeness.
@@ -90,11 +105,11 @@ final class ContentLinter {
     var entriesWithReferences = 0;
 
     for (final entry in bundle.entries) {
-      final description = entry.descriptionMarkdown.trim();
+      final description = entry.document.plainText.trim();
       if (description.isNotEmpty) entriesWithDescriptions++;
       if (entry.bibleReferences.isNotEmpty) entriesWithReferences++;
 
-      if (_todoPattern.hasMatch(entry.descriptionMarkdown)) {
+      if (_todoPattern.hasMatch(entry.document.plainText)) {
         issues.add(
           ContentLintIssue(
             code: ContentLintCode.todoMarker,
@@ -127,16 +142,65 @@ final class ContentLinter {
           );
         }
       }
-      for (final match in _entryLinkPattern.allMatches(
-        entry.descriptionMarkdown,
-      )) {
-        final target = match.group(1)!;
-        if (bundle.entryById(target) == null) {
+      for (final link in entry.document.links) {
+        switch (link.safeTargetResult.target) {
+          case SafeEntryLinkTarget(:final entryUri):
+            if (!entryUri.resolve(bundle).isResolved) {
+              issues.add(
+                ContentLintIssue(
+                  code: ContentLintCode.invalidEntryLink,
+                  entryId: entry.id,
+                  sourceSpan: link.sourceSpan,
+                  message:
+                      'Markdown points to unknown entry ID '
+                      '"${entryUri.entryId}"',
+                ),
+              );
+            }
+          case SafeHttpsLinkTarget():
+            break;
+          case null:
+            issues.add(
+              ContentLintIssue(
+                code: link.destination.toLowerCase().startsWith('entry:')
+                    ? ContentLintCode.invalidEntryLink
+                    : ContentLintCode.unsafeMarkdownLink,
+                entryId: entry.id,
+                sourceSpan: link.sourceSpan,
+                message:
+                    'Markdown link "${link.destination}" is unsafe: '
+                    '${link.safeTargetResult.rejection!.name}',
+              ),
+            );
+        }
+      }
+
+      final declaredLocalImages = <String>{
+        for (final image in entry.images)
+          if (image.imageSource case final LocalImageSource local)
+            local.portablePath,
+      };
+      for (final image in entry.document.images) {
+        final imageSource = image.imageSource;
+        if (imageSource == null) {
           issues.add(
             ContentLintIssue(
-              code: ContentLintCode.invalidEntryLink,
+              code: ContentLintCode.invalidMarkdownImage,
               entryId: entry.id,
-              message: 'Markdown points to unknown entry ID "$target"',
+              sourceSpan: image.sourceSpan,
+              message: 'Markdown image source "${image.source}" is invalid',
+            ),
+          );
+        } else if (imageSource is LocalImageSource &&
+            !declaredLocalImages.contains(imageSource.portablePath)) {
+          issues.add(
+            ContentLintIssue(
+              code: ContentLintCode.undeclaredMarkdownImage,
+              entryId: entry.id,
+              sourceSpan: image.sourceSpan,
+              message:
+                  'Markdown image "${imageSource.portablePath}" is not '
+                  'declared in entry.images',
             ),
           );
         }
@@ -234,7 +298,6 @@ final RegExp _todoPattern = RegExp(
   r'(?:#\s*TODO\b|\bTODO\s*:)',
   caseSensitive: false,
 );
-final RegExp _entryLinkPattern = RegExp(r'entry://([a-z0-9/-]+)');
 final Map<RegExp, String> _knownSpellingMistakes = {
   RegExp('Crucifiction', caseSensitive: false): 'Crucifixion',
   RegExp(r'\blerper\b', caseSensitive: false): 'leper',

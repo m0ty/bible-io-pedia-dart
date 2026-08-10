@@ -404,6 +404,9 @@ final class _DatasetProxy implements BiblePediaDataset {
   int get schemaVersion => delegate.schemaVersion;
 
   @override
+  DatasetIdentity get identity => delegate.identity;
+
+  @override
   String get datasetId => delegate.datasetId;
 
   @override

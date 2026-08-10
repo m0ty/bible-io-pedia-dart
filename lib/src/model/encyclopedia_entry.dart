@@ -3,6 +3,8 @@ import 'encyclopedia_image.dart';
 import 'encyclopedia_errors.dart';
 import 'entry_link.dart';
 import 'entry_type.dart';
+import 'markdown.dart';
+import 'markdown_document.dart';
 import 'model_support.dart';
 import 'pedia_entry_id.dart';
 
@@ -22,7 +24,8 @@ final class EncyclopediaEntry {
     Iterable<EntryLink> relatedEntries = const [],
     Iterable<String> tags = const [],
     required String sourcePath,
-  }) : pediaId = _requireEntryId(id, 'id'),
+  }) : document = BiblePediaMarkdown.parse(descriptionMarkdown),
+       pediaId = _requireEntryId(id, 'id'),
        legacyIds = _immutableLegacyIds(id, legacyIds),
        title = requireNonBlankArgument(title, 'title'),
        pediaCategoryId = _requireCategoryId(
@@ -110,6 +113,12 @@ final class EncyclopediaEntry {
   String get categoryId => pediaCategoryId.value;
 
   final String descriptionMarkdown;
+
+  /// The immutable description document compiled once with this entry.
+  ///
+  /// Search, linting, media discovery, and UI rendering should consume this
+  /// instance instead of parsing [descriptionMarkdown] independently.
+  final BiblePediaDocument document;
   final List<String> aliases;
   final List<EncyclopediaImage> images;
   final List<BibleCitation> bibleReferences;

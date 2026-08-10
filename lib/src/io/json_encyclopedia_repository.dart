@@ -73,9 +73,10 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
         cause: error,
       );
     } on FileSystemException catch (error) {
-      throw EncyclopediaRepositoryException(
+      throw EncyclopediaRepositoryException.fromOsError(
         message: error.message,
         operation: 'load',
+        osErrorCode: error.osError?.errorCode,
         path: error.path,
         cause: error,
       );
@@ -413,9 +414,10 @@ final class JsonEncyclopediaRepository implements BiblePediaSource {
     try {
       return p.normalize(await entity.resolveSymbolicLinks());
     } on FileSystemException catch (error) {
-      throw EncyclopediaRepositoryException(
+      throw EncyclopediaRepositoryException.fromOsError(
         message: 'could not resolve $description: ${error.message}',
         operation: 'resolve',
+        osErrorCode: error.osError?.errorCode,
         path: entity.path,
         cause: error,
       );

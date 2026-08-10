@@ -1,15 +1,19 @@
-import 'package:bible_io_references/bible_io_references.dart';
+import 'dart:convert';
 
-import 'chapter_entry_match.dart';
+import 'package:bible_io_references/bible_io_references.dart';
+import 'package:crypto/crypto.dart';
+
+import 'bible_citation.dart';
+import 'dataset_identity.dart';
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
 import 'encyclopedia_search_index.dart';
 import 'entry_filter.dart';
+import 'entry_reference_match.dart';
 import 'entry_relationship.dart';
 import 'entry_resolution.dart';
 import 'entry_type.dart';
 import 'model_support.dart';
-import 'passage_entry_match.dart';
 import 'passage_traversal.dart';
 import 'search_hit.dart';
 import 'search_result.dart';
@@ -20,8 +24,12 @@ import 'search_result.dart';
 /// never become detached from metadata, coverage, and localized descriptors.
 @Deprecated('Use BiblePediaDataset')
 final class BibleEncyclopedia {
-  factory BibleEncyclopedia(Iterable<EncyclopediaEntry> entries) {
+  factory BibleEncyclopedia(
+    Iterable<EncyclopediaEntry> entries, {
+    DatasetIdentity? identity,
+  }) {
     final copiedEntries = immutableList(entries);
+    final resolvedIdentity = identity ?? _legacyIdentity(copiedEntries);
     final canonicalEntriesById = <String, EncyclopediaEntry>{};
 
     for (final entry in copiedEntries) {
@@ -52,17 +60,19 @@ final class BibleEncyclopedia {
     }
 
     final graph = _buildEntryGraph(copiedEntries, entriesById);
+    final passageIndex = _PassageCitationIndex(copiedEntries);
 
     return BibleEncyclopedia._(
       copiedEntries,
       Map<String, EncyclopediaEntry>.unmodifiable(entriesById),
-      EncyclopediaSearchIndex(copiedEntries),
+      EncyclopediaSearchIndex(copiedEntries, identity: resolvedIdentity),
       graph.outgoingById,
       graph.backlinksById,
       graph.neighborsById,
       graph.outgoingRelationshipsById,
       graph.incomingRelationshipsById,
       graph.relationshipsById,
+      passageIndex,
     );
   }
 
@@ -76,6 +86,7 @@ final class BibleEncyclopedia {
     this._outgoingRelationshipsById,
     this._incomingRelationshipsById,
     this._relationshipsById,
+    this._passageIndex,
   );
 
   final List<EncyclopediaEntry> entries;
@@ -87,10 +98,17 @@ final class BibleEncyclopedia {
   final Map<String, List<EntryRelationship>> _outgoingRelationshipsById;
   final Map<String, List<EntryRelationship>> _incomingRelationshipsById;
   final Map<String, List<EntryRelationship>> _relationshipsById;
+  final _PassageCitationIndex _passageIndex;
 
   int get length => entries.length;
   bool get isEmpty => entries.isEmpty;
   bool get isNotEmpty => entries.isNotEmpty;
+
+  /// Identity used to bind continuation cursors.
+  ///
+  /// Aggregate datasets supply their declared identity. Direct legacy
+  /// construction derives a deterministic identity from the entry content.
+  DatasetIdentity get identity => _searchIndex.identity;
 
   /// Cached entry totals by broad type.
   Map<EntryType, int> get typeCounts => _searchIndex.typeCounts;
@@ -156,10 +174,10 @@ final class BibleEncyclopedia {
   /// Returns entries whose citations overlap [chapter] in [book].
   ///
   /// Each entry appears at most once and remains in its original manifest
-  /// order. Its [ChapterEntryMatch.matchingCitations] contains every matching
+  /// order. Its [EntryReferenceMatch.matchingCitations] contains every matching
   /// citation in source order. When [type] is provided, entries of other types
   /// are excluded.
-  List<ChapterEntryMatch> entriesForChapter({
+  List<EntryReferenceMatch> entriesForChapter({
     required BibleBookEnum book,
     required int chapter,
     EntryType? type,
@@ -172,49 +190,27 @@ final class BibleEncyclopedia {
       'chapter',
     );
 
-    final matches = <ChapterEntryMatch>[];
-    for (final entry in entries) {
-      if (!_matchesFilter(entry, type: type, filter: filter)) continue;
-
-      final matchingCitations = entry.bibleReferences.where(
-        (citation) => citation.overlapsChapter(book: book, chapter: chapter),
-      );
-      if (matchingCitations.isEmpty) continue;
-
-      matches.add(
-        ChapterEntryMatch(entry: entry, matchingCitations: matchingCitations),
-      );
-    }
-
-    return List<ChapterEntryMatch>.unmodifiable(matches);
+    return _passageIndex.forChapter(
+      book: book,
+      chapter: chapter,
+      type: type,
+      filter: filter,
+    );
   }
 
   /// Returns entries whose citations overlap any part of [passage].
   ///
   /// Entries and their citations preserve source order and appear only once.
-  List<PassageEntryMatch> entriesForPassage(
+  List<EntryReferenceMatch> entriesForPassage(
     Passage passage, {
     EntryType? type,
     EntryFilter? filter,
   }) {
-    final matches = <PassageEntryMatch>[];
-    for (final entry in entries) {
-      if (!_matchesFilter(entry, type: type, filter: filter)) continue;
-
-      final matchingCitations = entry.bibleReferences.where(
-        (citation) => citation.overlapsPassage(passage),
-      );
-      if (matchingCitations.isEmpty) continue;
-
-      matches.add(
-        PassageEntryMatch(entry: entry, matchingCitations: matchingCitations),
-      );
-    }
-    return List<PassageEntryMatch>.unmodifiable(matches);
+    return _passageIndex.forPassage(passage, type: type, filter: filter);
   }
 
   /// Returns entries whose citations include one exact verse.
-  List<PassageEntryMatch> entriesForVerse({
+  List<EntryReferenceMatch> entriesForVerse({
     required BibleBookEnum book,
     required int chapter,
     required int verse,
@@ -227,7 +223,7 @@ final class BibleEncyclopedia {
   );
 
   /// [entriesForVerse] variant for an existing [VerseRef].
-  List<PassageEntryMatch> entriesForVerseReference(
+  List<EntryReferenceMatch> entriesForVerseReference(
     VerseRef reference, {
     EntryType? type,
     EntryFilter? filter,
@@ -318,6 +314,133 @@ bool _matchesFilter(
   required EntryFilter? filter,
 }) => (type == null || entry.type == type) && (filter?.matches(entry) ?? true);
 
+/// Book-keyed citation candidates shared by chapter, passage, and verse
+/// queries. Results are regrouped by source indexes to preserve deterministic
+/// entry and citation order without scanning every dataset citation.
+final class _PassageCitationIndex {
+  _PassageCitationIndex(List<EncyclopediaEntry> entries)
+    : _byBook = _build(entries);
+
+  final Map<BibleBookEnum, List<_IndexedCitation>> _byBook;
+
+  List<EntryReferenceMatch> forChapter({
+    required BibleBookEnum book,
+    required int chapter,
+    EntryType? type,
+    EntryFilter? filter,
+  }) => _query(
+    books: [book],
+    matchesCitation: (citation) =>
+        citation.overlapsChapter(book: book, chapter: chapter),
+    type: type,
+    filter: filter,
+  );
+
+  List<EntryReferenceMatch> forPassage(
+    Passage passage, {
+    EntryType? type,
+    EntryFilter? filter,
+  }) => _query(
+    books: passage.books,
+    matchesCitation: (citation) => citation.overlapsPassage(passage),
+    type: type,
+    filter: filter,
+  );
+
+  List<EntryReferenceMatch> _query({
+    required Iterable<BibleBookEnum> books,
+    required bool Function(BibleCitation citation) matchesCitation,
+    required EntryType? type,
+    required EntryFilter? filter,
+  }) {
+    final matchesByEntry = <int, Map<int, _IndexedCitation>>{};
+    for (final book in books) {
+      for (final indexed in _byBook[book] ?? const <_IndexedCitation>[]) {
+        if (!_matchesFilter(indexed.entry, type: type, filter: filter) ||
+            !matchesCitation(indexed.citation)) {
+          continue;
+        }
+        matchesByEntry
+            .putIfAbsent(indexed.entryIndex, () => <int, _IndexedCitation>{})
+            .putIfAbsent(indexed.citationIndex, () => indexed);
+      }
+    }
+
+    final entryIndexes = matchesByEntry.keys.toList()..sort();
+    return List<EntryReferenceMatch>.unmodifiable([
+      for (final entryIndex in entryIndexes)
+        _matchFor(matchesByEntry[entryIndex]!),
+    ]);
+  }
+
+  static EntryReferenceMatch _matchFor(
+    Map<int, _IndexedCitation> indexedCitations,
+  ) {
+    final citationIndexes = indexedCitations.keys.toList()..sort();
+    final first = indexedCitations[citationIndexes.first]!;
+    return EntryReferenceMatch(
+      entry: first.entry,
+      matchingCitations: [
+        for (final index in citationIndexes) indexedCitations[index]!.citation,
+      ],
+    );
+  }
+
+  static Map<BibleBookEnum, List<_IndexedCitation>> _build(
+    List<EncyclopediaEntry> entries,
+  ) {
+    final mutable = <BibleBookEnum, List<_IndexedCitation>>{};
+    for (var entryIndex = 0; entryIndex < entries.length; entryIndex++) {
+      final entry = entries[entryIndex];
+      for (
+        var citationIndex = 0;
+        citationIndex < entry.bibleReferences.length;
+        citationIndex++
+      ) {
+        final citation = entry.bibleReferences[citationIndex];
+        final indexed = _IndexedCitation(
+          entryIndex: entryIndex,
+          citationIndex: citationIndex,
+          entry: entry,
+          citation: citation,
+        );
+        for (final book in citation.books) {
+          mutable.putIfAbsent(book, () => <_IndexedCitation>[]).add(indexed);
+        }
+      }
+    }
+    return Map<BibleBookEnum, List<_IndexedCitation>>.unmodifiable({
+      for (final bucket in mutable.entries)
+        bucket.key: List<_IndexedCitation>.unmodifiable(bucket.value),
+    });
+  }
+}
+
+final class _IndexedCitation {
+  const _IndexedCitation({
+    required this.entryIndex,
+    required this.citationIndex,
+    required this.entry,
+    required this.citation,
+  });
+
+  final int entryIndex;
+  final int citationIndex;
+  final EncyclopediaEntry entry;
+  final BibleCitation citation;
+}
+
+DatasetIdentity _legacyIdentity(List<EncyclopediaEntry> entries) {
+  final digest = sha256.convert(
+    utf8.encode(jsonEncode([for (final entry in entries) entry.toJson()])),
+  );
+  return DatasetIdentity(
+    datasetId: 'legacy-bible-encyclopedia',
+    languageCode: 'und',
+    contentVersion: digest.toString(),
+  );
+}
+
 ({
   Map<String, List<EncyclopediaEntry>> outgoingById,
   Map<String, List<EncyclopediaEntry>> backlinksById,
@@ -367,10 +490,17 @@ _buildEntryGraph(
     }
   }
 
-  List<EncyclopediaEntry> select(Set<String> ids) =>
-      List<EncyclopediaEntry>.unmodifiable(
-        entries.where((entry) => ids.contains(entry.id)),
+  final entryOrder = <String, int>{
+    for (var index = 0; index < entries.length; index++)
+      entries[index].id: index,
+  };
+  List<EncyclopediaEntry> select(Set<String> ids) {
+    final selected = <EncyclopediaEntry>[for (final id in ids) ?entriesById[id]]
+      ..sort(
+        (left, right) => entryOrder[left.id]!.compareTo(entryOrder[right.id]!),
       );
+    return List<EncyclopediaEntry>.unmodifiable(selected);
+  }
 
   final outgoingById = <String, List<EncyclopediaEntry>>{};
   final backlinksById = <String, List<EncyclopediaEntry>>{};

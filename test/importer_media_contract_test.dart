@@ -29,6 +29,7 @@ Father of Isaac.
                 CategoryDescriptor(
                   id: 'person',
                   label: 'אנשים',
+                  singularLabel: 'אדם',
                   entryType: EntryType.person,
                 ),
               ],
@@ -45,6 +46,7 @@ Father of Isaac.
           ).readAsString(),
         );
         expect(bundle.categoryById('person')?.label, 'אנשים');
+        expect(bundle.categoryById('person')?.singularLabel, 'אדם');
       },
     );
   });
@@ -175,6 +177,39 @@ id: concept/balanced
       expect(
         entry.descriptionMarkdown,
         contains('![Angle](<images/concept/balanced/angle)two.png>)'),
+      );
+    });
+
+    test('rewrites reference images through compiled source spans', () async {
+      final fixture = await _ImportFixture.create();
+      addTearDown(fixture.dispose);
+      await fixture.writeBytes('Concepts/reference portrait.png', [1, 2]);
+      await fixture.writeNote('Concepts/Reference.md', '''
+---
+id: concept/reference
+---
+Before ![Reference portrait][portrait] after.
+
+[portrait]: <reference portrait.png> "Authored title"
+''');
+
+      final entry = (await fixture.runImport()).entries.single;
+
+      expect(entry.images, hasLength(1));
+      expect(
+        entry.images.single.source,
+        'images/concept/reference/reference portrait.png',
+      );
+      expect(
+        entry.descriptionMarkdown,
+        contains(
+          'Before ![Reference portrait]'
+          '(<images/concept/reference/reference portrait.png>) after.',
+        ),
+      );
+      expect(
+        entry.descriptionMarkdown,
+        contains('[portrait]: <reference portrait.png> "Authored title"'),
       );
     });
 

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
+import 'dataset_identity.dart';
 import 'encyclopedia_entry.dart';
 import 'encyclopedia_query.dart';
 import 'entry_type.dart';
-import 'markdown.dart';
 import 'passage_traversal.dart';
 import 'search_hit.dart';
 import 'search_normalization.dart';
@@ -11,7 +11,10 @@ import 'search_result.dart';
 
 /// Internal, immutable search index built once per encyclopedia instance.
 final class EncyclopediaSearchIndex {
-  factory EncyclopediaSearchIndex(Iterable<EncyclopediaEntry> entries) {
+  factory EncyclopediaSearchIndex(
+    Iterable<EncyclopediaEntry> entries, {
+    required DatasetIdentity identity,
+  }) {
     final copiedEntries = List<EncyclopediaEntry>.of(entries);
     final typeCounts = <EntryType, int>{
       for (final type in EntryType.values) type: 0,
@@ -38,6 +41,7 @@ final class EncyclopediaSearchIndex {
       Map<EntryType, int>.unmodifiable(typeCounts),
       Map<String, int>.unmodifiable(categoryCounts),
       Map<String, int>.unmodifiable(tagCounts),
+      identity,
     );
   }
 
@@ -46,6 +50,7 @@ final class EncyclopediaSearchIndex {
     this.typeCounts,
     this.categoryCounts,
     this.tagCounts,
+    this.identity,
   );
 
   final List<_SearchDocument> _documents;
@@ -58,6 +63,9 @@ final class EncyclopediaSearchIndex {
 
   /// Cached number of entries for each canonical lowercase tag that occurs.
   final Map<String, int> tagCounts;
+
+  /// Content identity used to validate and create continuation cursors.
+  final DatasetIdentity identity;
 
   /// Backward-compatible hit-only view of [searchResult].
   List<SearchHit> search(EncyclopediaQuery query) => searchResult(query).hits;
@@ -86,7 +94,7 @@ final class EncyclopediaSearchIndex {
     _sortMatches(matches, query.sort, hasText: normalizedText.isNotEmpty);
     final facets = _buildFacets(matches);
     final totalCount = matches.length;
-    final start = query.resolvedOffset;
+    final start = query.resolveOffset(identity);
     final limit = query.limit;
     final end = start >= totalCount
         ? start
@@ -101,7 +109,9 @@ final class EncyclopediaSearchIndex {
       facets: facets,
       offset: start,
       sort: query.sort,
-      nextCursor: end < totalCount ? encodeSearchCursor(end) : null,
+      nextCursor: end < totalCount
+          ? encodeSearchCursor(end, identity: identity, query: query)
+          : null,
     );
   }
 }
@@ -153,7 +163,7 @@ SearchFacets _buildFacets(
 
 final class _SearchDocument {
   factory _SearchDocument(int sourceIndex, EncyclopediaEntry entry) {
-    final description = markdownToPlainText(entry.descriptionMarkdown);
+    final description = entry.document.plainText;
     final title = _SearchField(SearchMatchedField.title, entry.title);
     final aliases = [
       for (final alias in entry.aliases)
